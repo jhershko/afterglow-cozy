@@ -4,6 +4,9 @@ from PIL import Image
 SKIN=dict(f='983358',h='fcc295',e='e28876')
 SOLE={'front':[".fhahef","fhahaef","fhhhhf.",".oooo.."],'side':["..fehahhhfhahhhf","..fhhhahhhfoooo.","..ofhhhhhhf.....","...oooooooo....."],'back':[".fhhhhef",".fhaahef",".fhhhhef",".oooooo."]}
 SHOES={
+ 'socks':(dict(o='4d1d45',a='ba7462',c='8f3342',g='e28876',b='ffa9cb',w='ffd3e2',r='ee86ad'),dict(front=[".obbbbo",".orbrbo","..owwwo",".oaaooo",".occaco","oagaaco","oaaaco.",".oooo.."],
+   side=["..obbbbbbobbbo..","..orbrbrborbro..","...owwwwwowwo...","..ocooaaoccccoo.","..occacccoocaggo","..occaaaagaocaao","..ooocaaaaaoooo.",".....oooooo....."],
+   back=[".obbbbbo",".orbrbro","..owwwwo",".ocaoooo","occaaaco","ocaaaaco","occaaaco",".oooooo."])),
  'sandals':(dict(o='5c2b3c',a='8f4a3c'),dict(front=["..fhhhf","..fhhhf","..oaaao","..fhhef"]+SOLE['front'],
    side=["...feehhhfeef...","...fehhhhfeef...","...oaaaaaoaao...","...fehhhfeaheff."]+SOLE['side'],back=["..fhhhef","..fhhhhf","..oaaaao","..fhhhef"]+SOLE['back'])),
  'vines':(dict(o='5c2b3c',a='2f8f6c',p='ff7fb8'),dict(front=["..fhaaf","..faahf","..fhhaf","..paahf"]+SOLE['front'],
