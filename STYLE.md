@@ -21,7 +21,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Thing | Size |
 |---|---|
 | Ground tile | 32 by 32 |
-| Faerie | about 64 tall, inside a 64 wide by 80 tall frame, feet 4 pixels above the bottom |
+| Faerie | about 54 tall without wings, inside a 64 wide by 80 tall frame, feet 4 pixels above the bottom |
 | Firefly | 6 tall, not counting its glow |
 | Flower | 20 to 40 tall |
 | Tree trunk | 24 to 40 wide |
@@ -38,6 +38,12 @@ The code does all lighting: day and night, glow, sunrays and shadows on the grou
 - Flower glow: pink `#ff5fa8`, gold `#ffd84a`, mint `#7dffb4`
 - Faerie wings glow softly at night and light their owner and the ground nearby: `#ffc6ee`, reaching about 58 game pixels
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
+
+## Wings and idle movement
+- Claude draws and animates wings with `tools/wing_flap.py`. The first faerie's are heart-shaped pink petals on top, with lower petals that narrow into a hanging tail.
+- Top and bottom wings must look like a pair. Each wing is one shape, moved by one smooth rule. The bottom follows just after the top.
+- One flap takes about 1.1 seconds. Wings never reach the ground.
+- Idle movement is small and slow: one gentle float, an occasional blink, no jiggle or flickering pixels.
 
 ## Screen
 - Talking: a band across the bottom in `#ffd9d6` with a petal edge. The portrait rises out of it on the left, words in the middle, replies on the right. The chosen reply is `#d92f63` with `#fff6e6` text.

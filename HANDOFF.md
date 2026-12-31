@@ -9,8 +9,9 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 
 ## Where things stand
 - Decided: the look (Petalstorm), day and night lighting, sizes, screen layout.
+- **The first faerie passed her test** and is finished from the front. See `faerie-1.png`.
 - Not built yet: the game itself.
-- Now: **one art test**. Please don't make more art until it has worked in the game.
+- Now: the second faerie, then side and back views of both.
 
 ## How art gets made
 1. The person draws something on paper and gives you a photo of it.
@@ -26,31 +27,34 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 - Use the colors in `palette.png`.
 - PNG, as large as you can make it.
 
-## The test: one faerie
-Two pictures.
+- **No wings.** Claude draws and animates all wings.
+- One picture for each request, so every pixel block stays the same size.
 
-**Picture 1, the faerie without wings.** Standing, facing the viewer, arms a little away from the body, feet level, mouth closed. About 64 game pixels tall, with a head about a third of the height.
+## Next, in this order
 
-**Picture 2, one wing.** The left one as the viewer sees it, open, at the same scale. Claude mirrors it and makes it flutter.
+**1. The second faerie, front view.** A new paper drawing, turned into pixels. Attach the drawing plus `faerie-1.png` and `palette.png`, then use:
 
-Message to use, with the paper drawing plus `sizes.png`, `palette.png` and `scene-day.png` attached:
+> Turn my drawing into a pixel art game character, keeping my design. Match the style, pixel size, height and pose of the finished faerie in the other picture, but don't copy her hair, face or clothes. Draw it on a grid 64 squares wide and 80 squares tall, with the character about 54 squares from head to feet, then enlarge it so each square is a crisp block of one flat color. Front view, standing, arms slightly away from the body, no wings. Plain even daylight from the upper left, no glow and no shadow on the ground. One-pixel outlines in a dark shade of the color they surround, not black. Flat pure blue #0000ff background with nothing else in it.
 
-> Turn my drawing into a pixel art game character, keeping my design. The style, sizes and colors to match are in the other three pictures; the faeries in them are only placeholders, so don't copy them. Draw the faerie as if on a grid 64 squares wide and 80 squares tall, about 64 squares from head to feet, then enlarge it so each square is a crisp block of one flat color. Front view, standing, arms slightly away from the body, no wings. Plain even daylight from the upper left, no glow and no shadow on the ground. One-pixel outlines in a dark shade of the color they surround, not black. Flat pure blue #0000ff background with nothing else in it.
+**2. Side view of each faerie.** Attach that faerie's finished front picture. Claude mirrors it for the other direction.
 
-Then, in the same chat:
+> This is my finished game character. Draw the same character from the side, facing right, standing, with exactly the same height, proportions, colors, clothes and pixel size. No wings. Same flat blue background, nothing else in it.
 
-> Now draw just the left wing from my drawing, in the same style and at the same scale, on the same flat blue background.
+**3. Back view of each faerie.** In the same chat:
 
-## What passes the test
-- It still looks like the paper drawing.
-- The face reads clearly at 64 pixels tall.
+> Now draw the same character from behind, standing, with the same height, colors, clothes and pixel size. No wings. Same flat blue background.
+
+Walking frames come after these work in the game.
+
+## What passes
+- It still looks like the paper drawing, and side and back views are clearly the same character.
+- The face reads clearly at 54 pixels tall.
 - The pixels sit on one even grid.
-- It fits beside the placeholder scene by day and at night.
+- It fits in the valley by day and at night.
 
-## After the test passes
-Not yet, but good to know:
-- Both player faeries share one body shape and one set of poses. Hair, outfit and wings become separate layers, so a character creator can be added later.
-- Then come back and side views, a short walk, a portrait, and flowers with their glowing parts as separate pictures.
+## Later
+- Both player faeries share one body shape and one set of poses. Hair and outfit become separate layers, so a character creator can be added.
+- Portraits, and flowers with their glowing parts as separate pictures.
 - Music: three different directions get compared before one is picked.
 
 ## Please don't
