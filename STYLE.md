@@ -1,0 +1,77 @@
+# Afterglow style guide
+
+Picked Dec 30, 2026: the **Petalstorm** look, with talking shown in a **band across the bottom**. Music and sound are not decided yet.
+
+Pictures to compare against are in `art/reference/`: `scene-day.png`, `scene-night.png`, `sizes.png`, `palette.png`. The drawings in them are placeholders. The color, light and sizes are the target.
+
+## Feeling
+An enchanted valley at peak bloom. Whimsical, lush and a little moody, most of all at night. Blossom in the trees, petals in the air, sunrays through the forest, flowers that glow after dark, fireflies.
+
+## Drawing
+- Pixel art, seen from above at an angle, like Stardew Valley but with about twice the detail.
+- Light comes from the upper left.
+- Outlines are one pixel wide and take a dark shade of the color they surround. Never plain black.
+- Six shades per color. Shadows lean berry (`#4d1545`), highlights lean butter (`#fff5c8`).
+- A little dotted shading is fine on big surfaces. Keep faces clean.
+- Rounded, petal-like shapes. Buildings borrow from flowers, seed pods and acorns.
+
+## Sizes, in game pixels
+The game screen is 640 by 360 and is shown at 2 times or more.
+
+| Thing | Size |
+|---|---|
+| Ground tile | 32 by 32 |
+| Faerie | about 64 tall, inside a 64 wide by 80 tall frame, feet 4 pixels above the bottom |
+| Firefly | 6 tall, not counting its glow |
+| Flower | 20 to 40 tall |
+| Tree trunk | 24 to 40 wide |
+| Small cottage | up to 176 by 176 |
+| Portrait | 112 by 112, head and shoulders |
+
+Inside the valley, plants and trees are to a faerie what they are to a human. Anything outside the valley is much bigger.
+
+## Light
+The code does all lighting: day and night, glow, sunrays and shadows on the ground. So the art itself is drawn in plain daylight.
+
+- Day light `#d6c3cc`, sun patches `#fff3c9`, sunrays `#fff0b8`
+- Night light `#542a68`, moonlight `#8d4c86`
+- Flower glow: pink `#ff5fa8`, gold `#ffd84a`, mint `#7dffb4`
+- Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
+
+## Screen
+- Talking: a band across the bottom in `#ffd9d6` with a petal edge. The portrait rises out of it on the left, words in the middle, replies on the right. The chosen reply is `#d92f63` with `#fff6e6` text.
+- Spells: petal-shaped tabs down the left edge.
+- Day and time: a small leaf-shaped tag at the top left.
+- Text color `#4f1236`.
+- Lettering: Sansita Swashed for titles and names, Delius for everything people read.
+- Avoid: Inter, Roboto, Arial, Space Grotesk, system fonts, purple gradients, cream with serif and terracotta, black with neon, grids of identical rounded cards, all-caps mini labels, emoji as art.
+
+## Colors, dark to light
+The fourth shade is the main color. New colors can be added; build their shades the same way.
+
+| Color | 1 | 2 | 3 | Main | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Grass | #593646 | #685e46 | #798d47 | #8abb48 | #b2cf74 | #d5e09a |
+| Leaves | #4c314b | #4a5253 | #48795b | #46a064 | #85bd86 | #bcd6a4 |
+| Blossom | #6f2d5a | #984974 | #c76a92 | #f78bb0 | #faafb8 | #fccfbf |
+| Bark | #5b214a | #6c3050 | #7f4158 | #93525f | #b88983 | #d8baa2 |
+| Dirt path | #6d3755 | #936068 | #bf907e | #ecc094 | #f2d2a6 | #f8e2b5 |
+| Stone | #653059 | #835071 | #a5758c | #c79aa8 | #dab9b3 | #ebd4bc |
+| Water | #4d3761 | #4d6082 | #4c90a8 | #4cc0cf | #89d2cd | #bfe2cb |
+| Walls | #713f5c | #9b7178 | #cdab98 | #ffe6b8 | #ffebbd | #fff0c2 |
+| Red roof | #6e2250 | #95325d | #c2456d | #f0587c | #f58d96 | #fabcad |
+| Wood | #5f2144 | #743042 | #8c4241 | #a5533f | #c48a6e | #dfbb97 |
+| Coral flower | #71244f | #9b375b | #cd4c69 | #ff6277 | #ff9493 | #ffc0ab |
+| Yellow flower | #713941 | #9b643c | #cd9737 | #ffc931 | #ffd864 | #ffe592 |
+| Pink flower | #713161 | #9b5283 | #cd78ab | #ff9fd2 | #ffbccf | #ffd6cc |
+| Dark hair | #4e1844 | #501b42 | #521e41 | #54223f | #8e6a6e | #c1a997 |
+| Red hair | #692541 | #8b393b | #b24f35 | #d9662f | #e69763 | #f1c291 |
+| Fair hair | #713c53 | #9b6b63 | #cda277 | #ffd98a | #ffe39f | #ffebb2 |
+| Teal cloth | #4a3453 | #475863 | #438377 | #3fae8a | #80c69f | #badbb2 |
+| Orange cloth | #71294a | #9b424f | #cd5e56 | #ff7b5c | #ffa481 | #ffc9a1 |
+| Gold cloth | #713843 | #9b6140 | #cd923d | #ffc23a | #ffd36a | #ffe395 |
+| Skin light | #6e3958 | #96646f | #c59789 | #f3c9a4 | #f7d8b0 | #fbe5bb |
+| Skin mid | #6c3553 | #915b64 | #bd8778 | #e8b48c | #f0caa0 | #f7deb2 |
+| Skin deep | #5f2746 | #753d48 | #8f564a | #a86f4c | #c69d76 | #e0c59b |
+| Wings | #713e68 | #9b7091 | #cda9c2 | #ffe3f2 | #ffe9e4 | #ffefd7 |
+| Lamp light | #713c4c | #9b6a55 | #cda160 | #ffd76a | #ffe18a | #ffeaa6 |
