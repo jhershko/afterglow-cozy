@@ -36,6 +36,7 @@ The code does all lighting: day and night, glow, sunrays and shadows on the grou
 - Day light `#d6c3cc`, sun patches `#fff3c9`, sunrays `#fff0b8`
 - Night light `#542a68`, moonlight `#8d4c86`
 - Flower glow: pink `#ff5fa8`, gold `#ffd84a`, mint `#7dffb4`
+- Faerie wings glow softly at night and light their owner and the ground nearby: `#ffc6ee`, reaching about 58 game pixels
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
 
 ## Screen

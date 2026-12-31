@@ -10,6 +10,9 @@ FORE=[(54,195),(66,150),(102,104),(156,68),(208,48),(250,48),(276,72),(281,112),
 HIND=[(54,195),(100,200),(155,208),(210,222),(238,246),(246,280),(240,316),(248,352),(270,392),(286,430),(284,462),(262,472),(243,448),(216,404),(174,368),(126,342),(88,308),(64,254)]
 VF=[[(54,195),(98,140),(150,104),(204,84),(250,80)],[(54,195),(106,164),(166,142),(222,126),(262,122)],[(54,195),(110,188),(172,184),(228,178)]]
 VH=[[(54,195),(100,236),(158,262),(222,276)],[(54,195),(92,262),(142,310),(204,350),(250,406),(270,452)]]
+# The lower wings are drawn shorter than the original so the tails end above her feet.
+SHORT=lambda P:[(54+(x-54)*.96,195+(y-195)*.64) for x,y in P]
+HIND=SHORT(HIND);VH=[SHORT(v) for v in VH]
 STOPS=[(0,'#a9659a'),(.14,'#c98bbb'),(.3,'#e6b4d8'),(.5,'#f8cfe8'),(.72,'#ffe2f0'),(.9,'#fff0dc')]
 rgb=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)],float)
 def curve(p,n=500,closed=False):
@@ -38,6 +41,7 @@ def frame(p):
         for A,v in ((n,1.),(D,d),(L,l)):np.add.at(A,(iy[ok],ix[ok]),v if np.isscalar(v) else v[ok])
         f=nd.binary_closing(np.pad(n>0,4),np.ones((3,3)))[4:-4,4:-4];g=lambda q:q.reshape(Ht,ss,Wd,ss).sum((1,3))
         N=np.maximum(g(n),1);dd=g(D)/N;ll=g(L)/N;s=(g(f.astype(float))/ss**2>=.45)&(g(n)>0)
+        for _ in range(2):e=np.pad(s,1).astype(int);s=s&(e[:-2,1:-1]+e[2:,1:-1]+e[1:-1,:-2]+e[1:-1,2:]>=2)   # drop stray single pixels
         lay=np.zeros((Ht,Wd,3))
         for t,c in STOPS:lay[dd>=t]=rgb(c)
         for lim,q in ((.9,.12),(.78,.3)):                                 # turned away from the light: two darker steps
