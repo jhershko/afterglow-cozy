@@ -4,8 +4,9 @@ usage: wing_flap.py outputfolder"""
 import sys,json,os,numpy as np
 from PIL import Image
 from scipy import ndimage as nd
+# ribbon_*: tails are springy ribbons. A low tip number makes the end looser and later; more damping makes it calmer.
 # Motion. Times are fractions of one flap. follow = how long the bottom wing waits after the top one.
-S=dict(frames=16,secondsPerFlap=.8,back=56,forward=-16,lift=10,tip_lag=.13,follow=.085,tilt=.5,tail_wave=1.3)
+S=dict(frames=24,secondsPerFlap=.8,back=56,forward=-16,lift=10,tip_lag=.13,follow=.085,tilt=.5,ribbon_base=34,ribbon_tip=8.5,ribbon_damping=.62)
 TOP=dict(angle=-31,length=31,width=8.2,widest=.60,tip=.55,bend=-1.5);BOT=dict(angle=33,length=27,width=7.0,widest=.60,tip=.55,bend=1.5)
 PINK=[(0,'#a9659a'),(.2,'#c98bbb'),(.38,'#e6b4d8'),(.55,'#f8cfe8'),(.74,'#ffe2f0'),(.9,'#fff0dc')]
 BLOOM=[(0,'#d98a4a'),(.17,'#ffcf6e'),(.32,'#fff0c4'),(.47,'#ffdfe0'),(.64,'#ffbfd3'),(.8,'#ff9cbf'),(.93,'#f4739f')]
@@ -14,17 +15,15 @@ GOLD,MINT,WHITE='#ffe06a','#a8ffd0','#fffbe6'
 # lobes: a petal can be split into two halves for a heart-shaped tip. tail: points in game pixels from the shoulder, then its width at each end.
 # stars: how far out, how far across, size, color, when it twinkles.
 WINGS={
- 'curls':dict(colors=PINK,line='#7d4675',vein='#b877aa',
-   top=dict(TOP,length=29,tail=[(18,-11.5),(25,-17),(30,-19.5),(34.2,-17.6),(34.6,-13.2),(31.2,-11.4),(29,-13.6)],thick=(6,2.7)),
-   bottom=dict(BOT,angle=30,length=25,tail=[(14,9),(21,14),(27,17),(33,16),(35.4,11.4),(32.2,7.6),(28.2,9),(29,12)],thick=(6,2.7))),
  'blossom':dict(colors=BLOOM,line='#963a68',vein='#f08fb0',
    top=dict(TOP,length=31,lobes=[(-11,.66),(11,.66)],tip=.42,widest=.68),bottom=dict(BOT,length=26,lobes=[(-12,.66),(12,.66)],tip=.42,widest=.68)),
- 'starlight':dict(colors=STAR,line='#5c4796',vein=None,
-   top=dict(TOP,length=32,stars=[(.80,-.05,2,GOLD,0),(.60,-.5,1,WHITE,.35),(.62,.45,1,MINT,.6),(.9,.5,0,GOLD,.2),(.86,-.6,0,WHITE,.8),(.45,.05,0,GOLD,.5)]),
-   bottom=dict(BOT,length=28,stars=[(.78,.05,2,GOLD,.5),(.58,-.45,1,MINT,.1),(.6,.5,0,WHITE,.75),(.9,-.45,0,GOLD,.4)])),
+ 'blossomtails':dict(colors=BLOOM,line='#963a68',vein='#f08fb0',
+   top=dict(TOP,length=31,lobes=[(-11,.66),(11,.66)],tip=.42,widest=.68),
+   bottom=dict(BOT,angle=22,length=24,width=7.4,lobes=[(-11,.66),(11,.66)],tip=.42,widest=.66,tails=[
+     dict(points=[(7,5),(12,10.5),(16,14.2),(20.6,17.4),(25.6,18.6),(30.4,16.2)],thick=(12,2.8),petal=1.5)])),
  'tails':dict(colors=PINK,line='#7d4675',vein='#b877aa',
-   top=dict(TOP,length=29,tail=[(15,-9.5),(22,-14.5),(27,-18.5),(31,-22.5)],thick=(11,2.8)),
-   bottom=dict(BOT,angle=31,length=24,tail=[(11,7.5),(18,12.5),(23,17),(28,20),(33.5,19.6),(38,17)],thick=(11,2.8),bead=(38.6,16.6,1.7,GOLD))),
+   top=dict(TOP,length=30,tails=[dict(points=[(13,-8),(20,-12.6),(26,-17),(31,-21.5)],thick=(12,2.6))]),
+   bottom=dict(BOT,angle=31,length=22,tails=[dict(points=[(7,5),(13,10.6),(18,14.4),(23.4,17.8),(29,18.8),(34.6,16)],thick=(12,2.6),spark=(1.7,GOLD))])),
 }
 rgb=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)],float)
 Wd,Ht,ox,oy,ss=52,80,2,40,4
@@ -44,35 +43,53 @@ def smooth(P,n=300):
     for t in np.linspace(0,N-1,n):
         i=min(int(t),N-2);f=t-i;a,b,c,d=P[max(i-1,0)],P[i],P[i+1],P[min(i+2,N-1)];o.append(.5*(2*b+(c-a)*f+(2*a-5*b+4*c-d)*f*f+(3*b-a-3*c+d)*f**3))
     return np.array(o)
-def wave(s,p):return S['tail_wave']*s**1.3*np.sin(2*np.pi*(p-.55*s))
 def splat(x,y,u,p,part,cut=.45,at3=None):
     X,Y,l=at3 if at3 else place(x,y,u,p,part);ix=np.floor((X+ox)*ss).astype(int);iy=np.floor((Y+oy)*ss).astype(int);ok=(ix>=0)&(iy>=0)&(ix<Wd*ss)&(iy<Ht*ss)
     n=np.zeros((Ht*ss,Wd*ss));D=n.copy();L=n.copy();at=(iy[ok],ix[ok]);np.add.at(n,at,1);np.add.at(D,at,u[ok]);np.add.at(L,at,l[ok])
     f=nd.binary_closing(np.pad(n>0,4),np.ones((3,3)))[4:-4,4:-4];g=lambda q:q.reshape(Ht,ss,Wd,ss).sum((1,3));N=np.maximum(g(n),1)
     return (g(f.astype(float))/ss**2>=cut)&(g(n)>0),g(D)/N,g(L)/N
-def trail(x,y,sv,A,p,part):
-    u=.62+.75*sv;AX,AY,l=place(np.full_like(x,A[0]),np.full_like(x,A[1]),u,p,part);return AX+(x-A[0])*(.5+.5*l),AY+(y-A[1]),l
+def ribbon(t,part,N=48):
+    """Runs a springy ribbon through several flaps until it repeats, and returns where its middle line is in every frame."""
+    rx,ry=ROOT[part];c=smooth(t['points'],N)+[rx,ry];s=np.linspace(0,1,N);A=c[0];soft=np.clip((s-.12)/.5,0,1);soft=soft*soft*(3-2*soft);u=.35+.3*np.minimum(1,s*2)
+    def aim(p):
+        X,Y,l=place(c[:,0],c[:,1],u,p,part);AX,AY,la=place(np.full(N,A[0]),np.full(N,A[1]),u,p,part)
+        th=np.arccos(np.clip(la,-1,1));fx=AX+(c[:,0]-A[0])*(.45+.55*la);fy=AY+(c[:,1]-A[1])-(c[:,0]-A[0])*np.sin(th)*.22
+        return np.c_[X+(fx-X)*soft,Y+(fy-Y)*soft],la
+    F=S['frames'];sub=24;dt=S['secondsPerFlap']/F/sub;w=S['ribbon_base']*(S['ribbon_tip']/S['ribbon_base'])**np.clip((s-.1)/.9,0,1)**.8;w=w[:,None];z=S['ribbon_damping'];x,_=aim(0);v=np.zeros_like(x);seg=np.hypot(*np.diff(c,axis=0).T);out=[]
+    for k in range(7*F*sub):
+        p=k/(F*sub);g,la=aim(p%1)
+        if k>=6*F*sub and k%sub==0:
+            q=x.copy();q[s<.1]=g[s<.1]                                        # the base stays fixed to the wing
+            for i in range(1,N):                                              # keep the ribbon close to its true length
+                d=q[i]-q[i-1];n=np.hypot(*d)+1e-9;lim=np.clip(n,seg[i-1]*(.6+.3*la[i]),seg[i-1]*1.08);q[i]=q[i-1]+d/n*lim
+            q=nd.gaussian_filter1d(q,1.6,axis=0,mode='nearest');out.append((q,la.copy()))
+        v+=dt*(w*w*(g-x)-2*z*w*v);x=x+dt*v
+    return out
+def tail_shape(t,line,la):
+    """Gives the middle line its width. Returns many points covering the ribbon, how far along each one is, and how much it faces us."""
+    s=np.linspace(0,1,len(line));S2=np.linspace(0,1,300);c=np.c_[np.interp(S2,s,line[:,0]),np.interp(S2,s,line[:,1])];l=np.interp(S2,s,la)
+    d=np.gradient(c,axis=0);d/=np.hypot(*d.T)[:,None]+1e-9;n=np.c_[-d[:,1],d[:,0]];h=(t['thick'][0]+(t['thick'][1]-t['thick'][0])*S2**.62)/2+t.get('petal',0)*np.exp(-((S2-.88)/.09)**2);h=np.maximum(h*(.6+.4*l),1.15)
+    P=[];
+    for q in np.linspace(-1,1,44):P.append(c+n*(h*q)[:,None])
+    P=np.concatenate(P);return P[:,0],P[:,1],np.tile(S2,44),np.tile(l,44)
 def disc(cx,cy,r):
     a,b=np.meshgrid(np.linspace(-1,1,40),np.linspace(-1,1,40));k=a*a+b*b<=1;return cx+a[k]*r,cy+b[k]*r
-def frame(W,p):
+def frame(W,f):
+    p=f/S['frames']
     out=np.zeros((Ht,Wd,4))
     for part in ('bottom','top'):
         w=W[part];rx,ry=ROOT[part];U,V=np.meshgrid(np.linspace(0,1,560),np.linspace(-1,1,320));U=U.ravel();V=V.ravel();xs=[];ys=[];us=[]
         for turn,slim in w.get('lobes',[(0,1)]):x,y=local(w,U,V,turn,slim);xs.append(x+rx);ys.append(y+ry);us.append(U)
-        bead=None;TL=[]
-        if 'tail' in w:
-            c=smooth(w['tail']);s=np.linspace(0,1,len(c));d=np.gradient(c,axis=0);d/=np.hypot(*d.T)[:,None]+1e-9;nrm=np.c_[-d[:,1],d[:,0]];wv=wave(s,p)
-            h=(w['thick'][0]+(w['thick'][1]-w['thick'][0])*s**.7)/2
-            for q in np.linspace(-1,1,40):z=c+nrm*(h*q)[:,None];TL.append((z[:,0]+rx,z[:,1]+ry+wv,s))
-        x,y,u=map(np.concatenate,(xs,ys,us));pos=place(x,y,u,p,part)
-        if TL:
-            tx,ty,ts=map(np.concatenate,zip(*TL));A=(w['tail'][0][0]+rx,w['tail'][0][1]+ry);q=trail(tx,ty,ts,A,p,part);pos=tuple(np.concatenate(z) for z in zip(pos,q));u=np.concatenate((u,.62+.4*ts))
-        s,dd,ll=splat(None,None,u,p,part,at3=pos)
-        if 'bead' in w:
-            bx,by,br,bc=w['bead'];M=[]
+        x,y,u=map(np.concatenate,(xs,ys,us));pos=place(x,y,u,p,part);sparks=[]
+        for t in w.get('tails',[]):
+            line,la=t['sim'][f];tx,ty,ts,tl=tail_shape(t,line,la);pos=tuple(np.concatenate(z) for z in zip(pos,(tx,ty,tl)));u=np.concatenate((u,.5+.46*ts))
+            if 'spark' in t:sparks.append((line[-1],t['spark']))
+        s,dd,ll=splat(None,None,u,p,part,at3=pos);gold=np.zeros_like(s)
+        for (bx,by),(br,bc) in sparks:
             for rr in (br,br+1):
-                q=disc(bx+rx,by+ry+wave(1,p),rr);one=np.ones_like(q[0]);X,Y,l=trail(np.full_like(q[0],bx+rx),np.full_like(q[0],by+ry+wave(1,p)),one,A,p,part);M.append(splat(None,None,one,p,part,.4,at3=(X+q[0]-bx-rx,Y+q[1]-by-ry-wave(1,p),l))[0])
-            bead,o2=M;s=s|o2
+                q=disc(bx,by,rr);one=np.ones_like(q[0]);k=splat(None,None,one,p,part,.4,at3=(q[0],q[1],one))[0]
+                if rr==br:gold|=k
+                s=s|k
         for _ in range(2):e=np.pad(s,1).astype(int);s=s&(e[:-2,1:-1]+e[2:,1:-1]+e[1:-1,:-2]+e[1:-1,2:]>=2)   # drop stray single pixels
         lay=np.zeros((Ht,Wd,3));line=rgb(W['line'])
         for t,c in W['colors']:lay[dd>=t]=rgb(c)
@@ -95,12 +112,16 @@ def frame(W,p):
                 for dy in range(-R,R+1):
                     if (dx==0 or dy==0) and 0<=cy+dy<Ht and 0<=cx+dx<Wd and s[cy+dy,cx+dx] and not edge[cy+dy,cx+dx]:lay[cy+dy,cx+dx]=rgb(WHITE) if dx==dy==0 and R else rgb(c)
         lay[edge]=line
-        if bead is not None:lay[bead&s]=rgb(w['bead'][3])
+        if sparks:lay[gold&s]=rgb(sparks[0][1][1])
         out[s]=np.dstack([lay,np.full((Ht,Wd),255.)])[s]
     return out.astype('uint8')
 if __name__=='__main__':
     O=sys.argv[1];os.makedirs(O,exist_ok=True)
     for name,W in WINGS.items():
-        fr=np.hstack([frame(W,i/S['frames']) for i in range(S['frames'])]);Image.fromarray(fr,'RGBA').save(f'{O}/{name}.png')
+        for part in ('top','bottom'):
+            for t in W[part].get('tails',[]):t['sim']=ribbon(t,part)
+        fr=np.hstack([frame(W,i) for i in range(S['frames'])]);Image.fromarray(fr,'RGBA').save(f'{O}/{name}.png')
         print(name,'lowest point vs feet:',max(np.where(fr[...,3].any(1))[0])-oy+25-53,' widest:',max(np.where(fr[...,3].reshape(Ht,S['frames'],Wd).any((0,1)))[0]))
+        for part in ('top','bottom'):
+            for t in W[part].get('tails',[]):t.pop('sim')
     json.dump(dict(frames=S['frames'],frameWidth=Wd,frameHeight=Ht,shoulder=[ox,oy],secondsPerFlap=S['secondsPerFlap'],motion=S,shapes=WINGS),open(f'{O}/wings.json','w'),indent=1)
