@@ -16,7 +16,7 @@ An enchanted valley at peak bloom. Whimsical, lush and a little moody, most of a
 - Rounded, petal-like shapes. Buildings borrow from flowers, seed pods and acorns.
 
 ## Sizes, in game pixels
-The game screen is 640 by 360 and is shown at 2 times or more.
+The art is drawn at these sizes no matter how far the camera is zoomed out. The camera starts at about 960 by 540 game pixels, which shows more of the valley than the reference scenes (640 by 360). The final zoom gets picked by trying it in the game.
 
 | Thing | Size |
 |---|---|
