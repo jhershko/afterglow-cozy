@@ -1,10 +1,10 @@
 {
  "frames": 32,
- "frameWidth": 52,
- "frameHeight": 80,
- "shoulder": [
-  2,
-  40
+ "frameWidth": 108,
+ "frameHeight": 96,
+ "shoulders": [
+  54,
+  55
  ],
  "secondsPerFlap": 1.1,
  "motion": {

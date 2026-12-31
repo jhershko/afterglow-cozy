@@ -9,9 +9,9 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 
 ## Where things stand
 - Decided: the look (Petalstorm), day and night lighting, sizes, screen layout.
-- **Both player faeries are finished from the front.** See `faerie-1.png` and `faerie-2.png`.
-- Not built yet: the game itself.
-- Now: side and back views of both faeries.
+- **Both player faeries are finished from the front, side and back.** See `faerie-1.png` and `faerie-2.png`.
+- Not built yet: the game itself. Claude is working on walking around the valley next.
+- **Nothing is needed from you right now.**
 
 ## How art gets made
 1. The person draws something on paper and gives you a photo of it.
@@ -30,17 +30,12 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 - **No wings.** Claude draws and animates all wings.
 - One picture for each request, so every pixel block stays the same size.
 
-## Next, in this order
+## Adding another view of a finished character
+Attach the finished front picture and use:
 
-**1. Side view of each faerie.** Start a new chat for each one and attach their finished front picture (`faerie-1.png` or `faerie-2.png`). Claude mirrors it for the other direction.
+> This is my finished game character. Draw the same character from the side, facing right, standing, on the same grid of 64 by 80 squares. The character must be exactly 54 squares from head to feet, the same as in the picture, with the same short body and legs. Same colors, clothes and pixel size. No wings. Same flat blue background, nothing else in it.
 
-> This is my finished game character. Draw the same character from the side, facing right, standing, with exactly the same height, proportions, colors, clothes and pixel size. No wings. Same flat blue background, nothing else in it.
-
-**2. Back view of each faerie.** In the same chat:
-
-> Now draw the same character from behind, standing, with the same height, colors, clothes and pixel size. No wings. Same flat blue background.
-
-Walking frames come after these work in the game.
+Last time the side and back views came out about 67 squares tall, with longer bodies and legs. Claude could fix it, but please check the height.
 
 ## What passes
 - Side and back views are clearly the same character as the front.

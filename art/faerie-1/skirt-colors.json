@@ -1,5 +1,5 @@
 {
-  "about": "Swap these four colors in rows 36 and below of body-front.png. Order: main, shade, deep shade, outline. Marigold is the original drawing.",
+  "about": "Swap these four colors in rows 36 and below of original-front.png. Order: main, shade, deep shade, outline. Marigold is the original drawing.",
   "picked": "Coral",
   "skirts": {
     "Marigold": ["#fbb530", "#e2872e", "#bc5a38", "#8e3840"],

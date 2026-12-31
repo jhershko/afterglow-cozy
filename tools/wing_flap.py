@@ -58,21 +58,26 @@ DESIGNS={
    bottom=dict(shape=fill([(0,0),(6,-2.2),(12.6,-2),(17.8,.6),(20.4,4.6),(19.6,8.8),(17.4,12),(17.4,15),(19.6,18),(22.4,20),(21.6,21.2),(17.6,20.6),(13.4,17.4),(9.8,12.6),(6.2,7.6),(2.8,3.6)]),veins=[line([(2.6,1.4),(8.4,5.8),(12.6,11),(15,15.6),(19,19)]),line([(3,.4),(10,.8),(16.6,3.4)])])),
 }
 ease=lambda p:.5-.5*np.cos(2*np.pi*(p-.06*np.sin(2*np.pi*p)))
-def place(x,y,p,part):
-    """The one rule that moves every point of a wing. x,y are resting positions from the wing's own root."""
+def place(x,y,p,part,view='front'):
+    """The one rule that moves every point of a wing. x,y are resting positions from the wing's own root.
+    The swing is the same in every view; only where we look from changes."""
     M=MOTION[part];u=np.hypot(x,y)/REACH[part];e=ease(p-M['wait']-M['tip_lag']*u**1.5)
     th=np.radians(M['forward']+(M['back']-M['forward'])*e);ph=np.radians(M['lift']*(e-.35))
     X=x*np.cos(ph)+y*np.sin(ph);Y=y*np.cos(ph)-x*np.sin(ph);rx,ry=ROOT[part]
-    return X*np.cos(th)+rx,Y-X*np.sin(th)*M['tilt']+ry,np.cos(th)
+    if view=='front':return X*np.cos(th)+rx,Y-X*np.sin(th)*M['tilt']+ry,np.cos(th)
+    if view=='back':return X*np.cos(th)+rx,Y+X*np.sin(th)*M['tilt']*.6+ry,np.cos(th)
+    s2=th*.75+np.radians(SIDE_OPEN);near=view=='near'                       # from the side, wings point backward and look widest when swung back
+    return X*np.sin(s2)+rx+(0 if near else -2),Y+X*np.cos(s2)*(.12 if near else -.16)+ry-(0 if near else 1),np.sin(s2)*.35+.65
+SIDE_OPEN=46
 cells=lambda q:q.reshape(Ht,ss,Wd,ss).sum((1,3))
-def frame(name,p,cache={}):
+def frame(name,p,view='front',cache={}):
     W=DESIGNS[name];COL=W['colors'];LINE,VEIN,SH=W['line'],W['vein'],W.get('shade',SHADE)
     out=np.zeros((Ht,Wd,4))
     for part in ('bottom','top'):
         key=(name,part)
         if key not in cache:
             x,y=paint(W[part]['shape'],3);far=np.percentile(np.hypot(x,y),99.7);u=np.hypot(x,y)/(REACH[part] if name=='blossomtails' else far);cache[key]=(x,y,np.searchsorted([t for t,_ in COL],u,side='right')-1)
-        x,y,band=cache[key];X,Y,l=place(x,y,p,part);ix=((X+ox)*ss).astype(int);iy=((Y+oy)*ss).astype(int);ok=(ix>=0)&(iy>=0)&(ix<Wd*ss)&(iy<Ht*ss);at=(iy[ok],ix[ok])
+        x,y,band=cache[key];X,Y,l=place(x,y,p,part,view);ix=((X+ox)*ss).astype(int);iy=((Y+oy)*ss).astype(int);ok=(ix>=0)&(iy>=0)&(ix<Wd*ss)&(iy<Ht*ss);at=(iy[ok],ix[ok])
         n=np.zeros((Ht*ss,Wd*ss));L=n.copy();np.add.at(n,at,1);np.add.at(L,at,l[ok]);votes=[]
         for b in range(len(COL)):q=np.zeros_like(n);k=band[ok]==b;np.add.at(q,(at[0][k],at[1][k]),1);votes.append(cells(q))
         s=cells((n>0).astype(float))/ss**2>=.5;ll=cells(L)/np.maximum(cells(n),1)
@@ -81,7 +86,7 @@ def frame(name,p,cache={}):
         for lim,q in ((.88,.1),(.76,.16)):z=ll<lim;lay[z]=lay[z]*(1-q)+rgb(SH)*q
         e=np.pad(s,1);edge=s&~(e[:-2,1:-1]&e[2:,1:-1]&e[1:-1,:-2]&e[1:-1,2:]);vein=np.zeros_like(s)
         for a,b in W[part]['veins']:
-            VX,VY,_=place(np.asarray(a),np.asarray(b),p,part);path=[]
+            VX,VY,_=place(np.asarray(a),np.asarray(b),p,part,view);path=[]
             for z in zip(np.floor(VY+oy).astype(int),np.floor(VX+ox).astype(int)):
                 if not path or path[-1]!=z:
                     if len(path)>1 and abs(path[-2][0]-z[0])==1 and abs(path[-2][1]-z[1])==1:path.pop()
@@ -98,8 +103,33 @@ def steady(fr):
                 a,b=A[i-1],A[(i+gap-1)%n]
                 for k in range(gap-1):m=same(a,b)&~same(A[(i+k)%n],a);A[(i+k)%n][m]=a[m]
     return list(A)
+FW,FH,CX,CY=108,96,54,55                                                     # finished frame size, and where the shoulders sit in it
+def paste(o,w,flip,dx=0,dim=0):
+    """Puts one wing into the finished frame. flip mirrors it to the other side of the body."""
+    w=w.astype(float)
+    if dim:k=w[...,3]>0;w[k,:3]=w[k,:3]*(1-dim)+rgb('#5a3a78')*dim
+    if flip:w=w[:,::-1]
+    x0=(CX-Wd+ox-0 if flip else CX-ox)+dx;y0=CY-oy
+    for y in range(Ht):
+        if not 0<=y+y0<FH:continue
+        for x in range(Wd):
+            if w[y,x,3] and 0<=x+x0<FW:o[y+y0,x+x0]=w[y,x]
+def views(name,n):
+    """All frames for the front, back and right-facing side. The game mirrors the side for facing left."""
+    out={}
+    for view in ('front','back','side'):
+        fr=[]
+        parts=[steady([frame(name,i/n,v) for i in range(n)]) for v in (('far','near') if view=='side' else (view,))]
+        for i in range(n):
+            o=np.zeros((FH,FW,4))
+            if view=='side':paste(o,parts[0][i],True,SIDE_ROOT,.22);paste(o,parts[1][i],True,SIDE_ROOT)
+            else:paste(o,parts[0][i],False);paste(o,parts[0][i],True)
+            fr.append(o.astype('uint8'))
+        out[view]=np.hstack(fr)
+    return out
+SIDE_ROOT=-2
 if __name__=='__main__':
     O=sys.argv[1];os.makedirs(O,exist_ok=True);n=MOTION['frames']
-    for name in DESIGNS:
-        strip=np.hstack(steady([frame(name,i/n) for i in range(n)]));Image.fromarray(strip,'RGBA').save(f'{O}/{name}.png');print(name,'lowest point vs feet:',max(np.where(strip[...,3].any(1))[0])-oy+25-53)
-    json.dump(dict(frames=n,frameWidth=Wd,frameHeight=Ht,shoulder=[ox,oy],secondsPerFlap=MOTION['secondsPerFlap'],motion=MOTION),open(f'{O}/wings.json','w'),indent=1)
+    for name in (sys.argv[2:] or DESIGNS):
+        for view,strip in views(name,n).items():Image.fromarray(strip,'RGBA').save(f'{O}/{name}-{view}.png');print(name,view,'lowest point vs feet:',max(np.where(strip[...,3].any(1))[0])-CY+25-53)
+    json.dump(dict(frames=n,frameWidth=FW,frameHeight=FH,shoulders=[CX,CY],secondsPerFlap=MOTION['secondsPerFlap'],motion=MOTION),open(f'{O}/wings.json','w'),indent=1)
