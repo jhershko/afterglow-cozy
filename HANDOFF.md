@@ -9,9 +9,9 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 
 ## Where things stand
 - Decided: the look (Petalstorm), day and night lighting, sizes, screen layout.
-- **The first faerie passed her test** and is finished from the front. See `faerie-1.png`.
+- **Both player faeries are finished from the front.** See `faerie-1.png` and `faerie-2.png`.
 - Not built yet: the game itself.
-- Now: the second faerie, then side and back views of both.
+- Now: side and back views of both faeries.
 
 ## How art gets made
 1. The person draws something on paper and gives you a photo of it.
@@ -32,22 +32,18 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 
 ## Next, in this order
 
-**1. The second faerie, front view.** A new paper drawing, turned into pixels. Attach the drawing plus `faerie-1.png` and `palette.png`, then use:
-
-> Turn my drawing into a pixel art game character, keeping my design. Match the style, pixel size, height and pose of the finished faerie in the other picture, but don't copy her hair, face or clothes. Draw it on a grid 64 squares wide and 80 squares tall, with the character about 54 squares from head to feet, then enlarge it so each square is a crisp block of one flat color. Front view, standing, arms slightly away from the body, no wings. Plain even daylight from the upper left, no glow and no shadow on the ground. One-pixel outlines in a dark shade of the color they surround, not black. Flat pure blue #0000ff background with nothing else in it.
-
-**2. Side view of each faerie.** Attach that faerie's finished front picture. Claude mirrors it for the other direction.
+**1. Side view of each faerie.** Start a new chat for each one and attach their finished front picture (`faerie-1.png` or `faerie-2.png`). Claude mirrors it for the other direction.
 
 > This is my finished game character. Draw the same character from the side, facing right, standing, with exactly the same height, proportions, colors, clothes and pixel size. No wings. Same flat blue background, nothing else in it.
 
-**3. Back view of each faerie.** In the same chat:
+**2. Back view of each faerie.** In the same chat:
 
 > Now draw the same character from behind, standing, with the same height, colors, clothes and pixel size. No wings. Same flat blue background.
 
 Walking frames come after these work in the game.
 
 ## What passes
-- It still looks like the paper drawing, and side and back views are clearly the same character.
+- Side and back views are clearly the same character as the front.
 - The face reads clearly at 54 pixels tall.
 - The pixels sit on one even grid.
 - It fits in the valley by day and at night.
