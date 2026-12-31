@@ -1,4 +1,4 @@
-"""Hand edits after the automatic steps: his friendlier side face, and sealing tiny gaps where the body peeks between back-view wings."""
+"""Hand edits after the automatic steps: his side face matching his front, and sealing tiny gaps where the body peeks between back-view wings."""
 import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
@@ -8,22 +8,11 @@ m=Image.open('him-side-stern.png')
 for y in range(9,20):
     for x in range(15,21):
         if not(y==9 and x<16) and not(x==20 and y<12):m.putpixel((x,y),S)
-face={(16,10):B,(17,10):B,(18,10):B,(19,10):B, (16,12):D,(17,12):D,(18,12):D, (15,13):D,(16,13):D,(17,13):W,(18,13):D, (16,14):D,(17,14):D,(18,14):D, (16,15):W,(17,15):D,(18,15):P,
- (14,16):K,(15,16):K,(16,16):K,(14,17):K,(15,17):K, (18,17):M,(19,18):M,(20,18):M}
+# His side face copies the features of his front view: same narrow eye and shine, same level brow one row above, same soft straight mouth.
+F,L=h('4a2430'),h('e58471')
+face={(15,10):F,(16,10):F,(17,10):F,(18,10):F, (17,12):D,(18,12):D, (17,13):W,(18,13):D, (17,14):D,(18,14):D, (17,15):D,(18,15):P, (18,18):L,(19,18):L,(20,18):L}
 for q,c in face.items():m.putpixel(q,c)
 m.save('him-side-fit.png')
-# The same friendly face from the front: rounder eyes, softer brows, a smile and a little blush.
-import os,shutil
-if not os.path.exists('him-front-plain.png'):shutil.copy('him.png','him-front-plain.png')
-f=Image.open('him-front-plain.png')
-eye={(10,12):D,(11,12):D,(12,12):D,(10,13):D,(11,13):W,(12,13):D,(10,14):D,(11,14):D,(12,14):D,(10,15):S,(11,15):D,(12,15):P,
- (19,12):D,(20,12):D,(21,12):D,(19,13):D,(20,13):W,(21,13):D,(19,14):D,(20,14):D,(21,14):D,(19,15):P,(20,15):D,(21,15):S}
-for x in (10,11,12,19,20,21):eye[(x,10)]=B
-for x in (14,15,16,17):eye[(x,18)]=M
-for q in ((13,17),(18,17)):eye[q]=M
-for q in ((9,16),(10,16),(11,16),(10,17),(20,16),(21,16),(22,16),(21,17)):eye[q]=K
-for q,c in eye.items():f.putpixel(q,c)
-f.save('him.png')
 def seal(body,strip,line,root):
     b=Image.open(body);s=Image.open(strip);n=s.width//108;A=np.asarray(s).copy();t=0
     B=Image.new('RGBA',(108,96));B.paste(b,(54-b.width//2,84-b.height));ba=np.asarray(B)[...,3]>0
