@@ -40,7 +40,7 @@ The code does all lighting: day and night, glow, sunrays and shadows on the grou
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
 
 ## Wings and idle movement
-- Claude draws and animates wings with `tools/wing_flap.py`. The first faerie's are heart-shaped pink petals on top, with lower petals that narrow into a hanging tail.
+- Claude draws and animates wings with `tools/wing_flap.py`. The first faerie's are heart-shaped pink petals on top, with lower petals that narrow into a hanging tail. The second faerie's are long and swept, from peach at the shoulder to evening blue, with gold tips.
 - Top and bottom wings must look like a pair. Each wing is one shape, moved by one smooth rule. The bottom follows just after the top.
 - One flap takes about 1.1 seconds. Wings never reach the ground.
 - Idle movement is small and slow: one gentle float, an occasional blink, no jiggle or flickering pixels.
