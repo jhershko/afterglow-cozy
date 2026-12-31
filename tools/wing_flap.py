@@ -6,7 +6,13 @@ from PIL import Image
 from scipy import ndimage as nd
 # ribbon_*: tails are springy ribbons. A low tip number makes the end looser and later; more damping makes it calmer.
 # Motion. Times are fractions of one flap. follow = how long the bottom wing waits after the top one.
-S=dict(frames=24,secondsPerFlap=.8,back=56,forward=-16,lift=10,tip_lag=.13,follow=.085,tilt=.5,ribbon_base=34,ribbon_tip=8.5,ribbon_damping=.62)
+S=dict(frames=30,secondsPerFlap=1.1,back=40,forward=-10,lift=6,tip_lag=.08,follow=.07,tilt=.4,ribbon_base=26,ribbon_tip=9,ribbon_damping=1.0)
+# Three amounts of movement to choose from. follow is the bottom wing's wait, about 0.08 seconds in each.
+MOTIONS={
+ 'gentle':dict(frames=30,secondsPerFlap=1.1,back=40,forward=-10,lift=6,follow=.072,ribbon_tip=9),
+ 'calm':dict(frames=38,secondsPerFlap=1.5,back=29,forward=-7,lift=4,follow=.055,ribbon_tip=7),
+ 'drifting':dict(frames=50,secondsPerFlap=2.2,back=21,forward=-5,lift=3,follow=.038,ribbon_tip=5),
+}
 TOP=dict(angle=-31,length=31,width=8.2,widest=.60,tip=.55,bend=-1.5);BOT=dict(angle=33,length=27,width=7.0,widest=.60,tip=.55,bend=1.5)
 PINK=[(0,'#a9659a'),(.2,'#c98bbb'),(.38,'#e6b4d8'),(.55,'#f8cfe8'),(.74,'#ffe2f0'),(.9,'#fff0dc')]
 BLOOM=[(0,'#d98a4a'),(.17,'#ffcf6e'),(.32,'#fff0c4'),(.47,'#ffdfe0'),(.64,'#ffbfd3'),(.8,'#ff9cbf'),(.93,'#f4739f')]
@@ -93,9 +99,9 @@ def frame(W,f):
         for _ in range(2):e=np.pad(s,1).astype(int);s=s&(e[:-2,1:-1]+e[2:,1:-1]+e[1:-1,:-2]+e[1:-1,2:]>=2)   # drop stray single pixels
         lay=np.zeros((Ht,Wd,3));line=rgb(W['line'])
         for t,c in W['colors']:lay[dd>=t]=rgb(c)
-        for lim,q in ((.9,.12),(.76,.18)):z=ll<lim;lay[z]=lay[z]*(1-q)+rgb('#8a4f92')*q                      # turned away from the light: darker
+        for lim,q in ((.88,.1),(.76,.16)):z=ll<lim;lay[z]=lay[z]*(1-q)+rgb('#8a4f92')*q                      # turned away from the light: darker
         e=np.pad(s,1);edge=s&~(e[:-2,1:-1]&e[2:,1:-1]&e[1:-1,:-2]&e[1:-1,2:])
-        if W['vein']:
+        if W['vein'] and not w.get('tails'):
             vein=np.zeros((Ht,Wd),bool);t=np.linspace(.1,.9,400);cols=[(tn,sl,v) for tn,sl in w.get('lobes',[(0,1)]) for v in ((0,) if 'lobes' in w else (-.5,0,.5))]
             for tn,sl,v in cols:
                 a,b=local(w,t,np.full_like(t,v)*np.minimum(1,t*2),tn,sl);VX,VY,_=place(a+rx,b+ry,t,p,part);path=[]
@@ -115,13 +121,31 @@ def frame(W,f):
         if sparks:lay[gold&s]=rgb(sparks[0][1][1])
         out[s]=np.dstack([lay,np.full((Ht,Wd),255.)])[s]
     return out.astype('uint8')
+def steady(fr):
+    """Removes pixels that pop on or off for only a frame or two, which the eye reads as jitter."""
+    A=np.stack(fr);n=len(A);same=lambda a,b:(a==b).all(-1)
+    for _ in range(3):
+        for gap in (2,3):
+            for i in range(n):
+                a,b=A[i-1],A[(i+gap-1)%n]
+                for k in range(gap-1):
+                    m=same(a,b)&~same(A[(i+k)%n],a);A[(i+k)%n][m]=a[m]
+    return list(A)
+def flicker(fr):
+    """How many pixels change and change straight back within three frames, per second."""
+    A=np.stack(fr);n=len(A);t=0
+    for g in (2,3):t+=((A==np.roll(A,-g,0)).all(-1)&~(A==np.roll(A,-1,0)).all(-1)).sum()
+    return t/S['secondsPerFlap']
+def render(name):
+    W=WINGS[name];parts=[t for p in ('top','bottom') for t in W[p].get('tails',[])]
+    for p in ('top','bottom'):
+        for t in W[p].get('tails',[]):t['sim']=ribbon(t,p)
+    fr=[frame(W,i) for i in range(S['frames'])]
+    for t in parts:t.pop('sim')
+    return fr
 if __name__=='__main__':
-    O=sys.argv[1];os.makedirs(O,exist_ok=True)
-    for name,W in WINGS.items():
-        for part in ('top','bottom'):
-            for t in W[part].get('tails',[]):t['sim']=ribbon(t,part)
-        fr=np.hstack([frame(W,i) for i in range(S['frames'])]);Image.fromarray(fr,'RGBA').save(f'{O}/{name}.png')
-        print(name,'lowest point vs feet:',max(np.where(fr[...,3].any(1))[0])-oy+25-53,' widest:',max(np.where(fr[...,3].reshape(Ht,S['frames'],Wd).any((0,1)))[0]))
-        for part in ('top','bottom'):
-            for t in W[part].get('tails',[]):t.pop('sim')
-    json.dump(dict(frames=S['frames'],frameWidth=Wd,frameHeight=Ht,shoulder=[ox,oy],secondsPerFlap=S['secondsPerFlap'],motion=S,shapes=WINGS),open(f'{O}/wings.json','w'),indent=1)
+    O=sys.argv[1];os.makedirs(O,exist_ok=True);name=sys.argv[2] if len(sys.argv)>2 else 'blossomtails';info={}
+    for m,change in MOTIONS.items():
+        S.update(change);raw=render(name);fr=steady(raw);strip=np.hstack(fr);Image.fromarray(strip,'RGBA').save(f'{O}/{name}-{m}.png')
+        info[m]=dict(S);print(m,'flicker before and after cleanup: %d, %d'%(flicker(raw),flicker(fr)),' lowest vs feet:',max(np.where(strip[...,3].any(1))[0])-oy+25-53)
+    json.dump(dict(frameWidth=Wd,frameHeight=Ht,shoulder=[ox,oy],motions=info,shapes=WINGS),open(f'{O}/wings.json','w'),indent=1)

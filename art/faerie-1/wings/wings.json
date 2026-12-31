@@ -1,24 +1,50 @@
 {
- "frames": 24,
  "frameWidth": 52,
  "frameHeight": 80,
  "shoulder": [
   2,
   40
  ],
- "secondsPerFlap": 0.8,
- "motion": {
-  "frames": 24,
-  "secondsPerFlap": 0.8,
-  "back": 56,
-  "forward": -16,
-  "lift": 10,
-  "tip_lag": 0.13,
-  "follow": 0.085,
-  "tilt": 0.5,
-  "ribbon_base": 34,
-  "ribbon_tip": 8.5,
-  "ribbon_damping": 0.62
+ "motions": {
+  "gentle": {
+   "frames": 30,
+   "secondsPerFlap": 1.1,
+   "back": 40,
+   "forward": -10,
+   "lift": 6,
+   "tip_lag": 0.08,
+   "follow": 0.072,
+   "tilt": 0.4,
+   "ribbon_base": 26,
+   "ribbon_tip": 9,
+   "ribbon_damping": 1.0
+  },
+  "calm": {
+   "frames": 38,
+   "secondsPerFlap": 1.5,
+   "back": 29,
+   "forward": -7,
+   "lift": 4,
+   "tip_lag": 0.08,
+   "follow": 0.055,
+   "tilt": 0.4,
+   "ribbon_base": 26,
+   "ribbon_tip": 7,
+   "ribbon_damping": 1.0
+  },
+  "drifting": {
+   "frames": 50,
+   "secondsPerFlap": 2.2,
+   "back": 21,
+   "forward": -5,
+   "lift": 3,
+   "tip_lag": 0.08,
+   "follow": 0.038,
+   "tilt": 0.4,
+   "ribbon_base": 26,
+   "ribbon_tip": 5,
+   "ribbon_damping": 1.0
+  }
  },
  "shapes": {
   "blossom": {
