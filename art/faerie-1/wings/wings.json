@@ -1,0 +1,94 @@
+{
+ "frames": 16,
+ "frameWidth": 40,
+ "frameHeight": 80,
+ "shoulder": [
+  2,
+  40
+ ],
+ "secondsPerFlap": 0.8,
+ "motion": {
+  "frames": 16,
+  "secondsPerFlap": 0.8,
+  "back": 56,
+  "forward": -16,
+  "lift": 10,
+  "tip_lag": 0.15,
+  "follow": 0.17,
+  "tilt": 0.5
+ },
+ "shapes": {
+  "petal": {
+   "top": {
+    "angle": -31,
+    "length": 31,
+    "width": 8.2,
+    "widest": 0.6,
+    "tip": 0.55,
+    "bend": -1.5
+   },
+   "bottom": {
+    "angle": 33,
+    "length": 27,
+    "width": 7.0,
+    "widest": 0.6,
+    "tip": 0.55,
+    "bend": 1.5
+   }
+  },
+  "ribbon": {
+   "top": {
+    "angle": -28,
+    "length": 34,
+    "width": 7.6,
+    "widest": 0.48,
+    "tip": 0.78,
+    "bend": -5
+   },
+   "bottom": {
+    "angle": 27,
+    "length": 31,
+    "width": 6.8,
+    "widest": 0.48,
+    "tip": 0.78,
+    "bend": 5
+   }
+  },
+  "round": {
+   "top": {
+    "angle": -32,
+    "length": 28,
+    "width": 11,
+    "widest": 0.62,
+    "tip": 0.5,
+    "bend": 0
+   },
+   "bottom": {
+    "angle": 35,
+    "length": 23,
+    "width": 9.2,
+    "widest": 0.62,
+    "tip": 0.5,
+    "bend": 0
+   }
+  },
+  "dragonfly": {
+   "top": {
+    "angle": -27,
+    "length": 35,
+    "width": 4.9,
+    "widest": 0.66,
+    "tip": 0.42,
+    "bend": -1
+   },
+   "bottom": {
+    "angle": 14,
+    "length": 32,
+    "width": 4.6,
+    "widest": 0.66,
+    "tip": 0.42,
+    "bend": 1
+   }
+  }
+ }
+}
