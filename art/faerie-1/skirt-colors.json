@@ -1,0 +1,14 @@
+{
+  "about": "Swap these four colors in rows 36 and below of body-front.png. Order: main, shade, deep shade, outline. Marigold is the original drawing.",
+  "picked": null,
+  "skirts": {
+    "Marigold": ["#fbb530", "#e2872e", "#bc5a38", "#8e3840"],
+    "Blossom pink": ["#ffa6cf", "#e873ae", "#b84a8c", "#7a2f6a"],
+    "Coral": ["#ff8a7d", "#e55b66", "#b23a58", "#7a2449"],
+    "Berry": ["#c8447f", "#9c2c6a", "#742058", "#4b1646"],
+    "Lilac": ["#c9a2ec", "#a074cf", "#744da3", "#4c2f72"],
+    "Pond blue": ["#7cc8ea", "#4a97cf", "#3467a3", "#273f74"],
+    "Leaf green": ["#b4d95f", "#84b04a", "#577f47", "#35543f"],
+    "Pale petal": ["#fff0dc", "#e8c6c0", "#b98fa0", "#7c5576"]
+  }
+}
