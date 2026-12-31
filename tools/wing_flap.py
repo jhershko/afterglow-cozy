@@ -5,7 +5,7 @@ import sys,json,os,numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as nd
 # Motion. Times are fractions of one flap. follow = how long the bottom wing waits after the top one.
-S=dict(frames=16,secondsPerFlap=.8,back=56,forward=-16,lift=10,tip_lag=.15,follow=.17,tilt=.5)
+S=dict(frames=16,secondsPerFlap=.8,back=56,forward=-16,lift=10,tip_lag=.15,follow=.085,tilt=.5)
 # Shape. angle: 0 is straight out, minus is up. widest: 0 near the body, 1 near the tip. tip: small is blunt and round, large is slim. bend: how far the tip curls.
 WINGS={
  'petal':   dict(top=dict(angle=-31,length=31,width=8.2,widest=.60,tip=.55,bend=-1.5),bottom=dict(angle=33,length=27,width=7.0,widest=.60,tip=.55,bend=1.5)),

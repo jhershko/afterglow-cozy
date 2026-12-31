@@ -14,7 +14,7 @@
   "forward": -16,
   "lift": 10,
   "tip_lag": 0.15,
-  "follow": 0.17,
+  "follow": 0.085,
   "tilt": 0.5
  },
  "shapes": {
