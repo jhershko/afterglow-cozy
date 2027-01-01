@@ -25,7 +25,8 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Firefly | 6 tall, not counting its glow |
 | Flower | 20 to 40 tall |
 | Tree trunk | 24 to 40 wide |
-| Forest stone | about 30 by 24 |
+| Mossy boulder | 50 by 36 |
+| Small mossy stone | 31 by 22 |
 | Crystal cluster | about 30 by 38 |
 | Fallen log | about 60 by 28 |
 | Forest tree | about 112 by 168 |
