@@ -1,7 +1,7 @@
 """Builds the asset sheet page from art/assets.json and the real art files. Run it from the repository's main folder."""
 import json,base64,io,html
 from PIL import Image,ImageChops
-K=3                                                                      # every picture is shown at 3 times its game size
+K=3                                                                      # pictures are shown at 3 times their game size, unless a section says otherwise
 D=json.load(open('art/assets.json'))
 def uri(im):b=io.BytesIO();im.save(b,'PNG');return 'data:image/png;base64,'+base64.b64encode(b.getvalue()).decode()
 def load(i):
@@ -11,10 +11,10 @@ def load(i):
     o=Image.alpha_composite(b,w) if i.get('over') else Image.alpha_composite(w,b);return o.crop(o.getbbox()[:1]+(o.getbbox()[1],o.getbbox()[2],84)),m.size
 def fig(im,name,small='',cls=''):return f'<figure{cls}><img src="{uri(im)}" width="{im.width*K}" alt="{html.escape(name)}"><figcaption><b>{html.escape(name)}</b>{small}</figcaption></figure>'
 def tint(g):                                                             # each thing glows in the color of its own lit parts
-    p=[q[:3] for q in g.getdata() if q[3]];return '#%02x%02x%02x'%tuple(sum(c)//len(p) for c in zip(*p))
+    p=[q[:3] for q in g.get_flattened_data() if q[3]];return '#%02x%02x%02x'%tuple(sum(c)//len(p) for c in zip(*p))
 body='';night='';count=0
 for s in D['sections']:
-    f=''
+    f='';K=s.get('zoom',3)                                                # big places are shown smaller
     for i in s['items']:
         im,(w,h)=load(i);only=i.get('scale_only');count+=not only
         f+=fig(im,i['name'],f'<span>{h} tall</span>' if only else f'<span>{w} by {h}</span><span>{html.escape(i["file"].replace("art/",""))}</span>')
@@ -52,7 +52,7 @@ figcaption b{{display:block}}figcaption span{{display:block;font-size:14px;color
 ul{{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 34px}}li{{border-bottom:3px solid #d92f63;padding-bottom:2px}}
 #need{{padding-bottom:60px}}
 </style></head><body>
-<header><h1>Afterglow asset sheet</h1><p>{count} finished pictures, all at the same scale. Sizes are in game pixels, width by height. For the faeries, sizes leave out the wings.</p></header>
+<header><h1>Afterglow asset sheet</h1><p>{count} finished pictures. Each one is shown at 3 times its game size, except the big places, which are at 1. Sizes are in game pixels, width by height. For the faeries, sizes leave out the wings.</p></header>
 {body}
 <section id="night"><h2>At night</h2><p>Only these parts light up. The game adds the glow and the light around them.</p><div class="shelf">{night}</div></section>
 <section id="need"><h2>Still needed</h2><p>The game uses simple stand-ins for these until the real art is ready.</p><ul>{need}</ul></section>

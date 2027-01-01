@@ -13,7 +13,7 @@
       {"name": "Blossom cottage", "file": "art/village/cottage-blossom.png", "glow": "art/village/cottage-blossom-glow.png"},
       {"name": "Toadstool cottage", "file": "art/village/cottage-toadstool.png", "glow": "art/village/cottage-toadstool-glow.png"},
       {"name": "Acorn cottage", "file": "art/village/cottage-acorn.png", "glow": "art/village/cottage-acorn-glow.png"}]},
-    {"title": "Places in the valley", "note": "Landmarks from the approved map. The three entrances lead to separate areas that come later.", "items": [
+    {"title": "Places in the valley", "zoom": 1, "note": "Landmarks from the approved map. The three entrances lead to separate areas that come later.", "items": [
       {"name": "Great blossom tree", "file": "art/valley/blossom-tree-great.png", "glow": "art/valley/blossom-tree-great-glow.png"},
       {"name": "Misty forest entrance", "file": "art/valley/entrance-misty-forest.png", "glow": "art/valley/entrance-misty-forest-glow.png"},
       {"name": "Firefly hollow entrance", "file": "art/valley/entrance-firefly-hollow.png", "glow": "art/valley/entrance-firefly-hollow-glow.png"},
