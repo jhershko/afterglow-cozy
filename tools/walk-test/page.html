@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afterglow walk test</title>
+<meta name="claude:search" content="A small test meadow for Afterglow, a cozy pixel art faerie game. Walk either of two winged faeries around with the arrow keys or WASD, past a petal roofed cottage, a pond and glowing flowers, by day or night, and change the walking speed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Delius&family=Sansita+Swashed:wght@700&display=swap">
+<style>
+body{--bg:#ffc2cf;--ink:#4f1236;--key:#d92f63;--keyink:#fff6e6;--soft:#7d2f58}
+body.night{--bg:#4a1638;--ink:#ffdfe2;--key:#ff7fa6;--keyink:#3c0f2c;--soft:#eda9bd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Delius,Verdana,sans-serif;transition:background 1.4s,color 1.4s;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;width:min(1280px,100%);margin:auto;padding:12px 16px}
+h1{font:700 36px/1 "Sansita Swashed",Georgia,serif;margin:0 auto 0 0}
+button{font:inherit;color:inherit;background:none;border:0;border-bottom:3px solid transparent;cursor:pointer;min-height:44px;padding:0 6px}
+button[aria-pressed=true]{border-color:var(--key)}
+#time{background:var(--key);color:var(--keyink);padding:0 20px}
+#view{outline:0}button:focus-visible,input:focus-visible{outline:3px solid var(--key);outline-offset:3px}
+label{display:flex;gap:10px;align-items:center}input{accent-color:var(--key);width:170px;min-height:44px}
+output{display:inline-block;width:2.2em}
+#view{display:block;margin:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#542a68}
+p{width:min(1280px,100%);margin:auto;padding:10px 16px 30px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Walk test</h1>
+  <button id="her" aria-pressed="true">Play as her</button><button id="him" aria-pressed="false">Play as him</button>
+  <label for="speed">Walking speed <input id="speed" type="range" min="40" max="170" step="5" value="110"><output id="shown">110</output></label>
+  <button id="time">Show night</button>
+</header>
+<canvas id="view" width="640" height="360" tabindex="0" role="img" aria-label="Two winged faeries in a flowering meadow with a cottage and a pond"></canvas>
+<p>Arrow keys or WASD to walk. Space swaps faeries. N switches day and night.</p>
+<script>
+/*RIGJS*/
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const W=1000,H=760,VW=640,VH=360;      // size of the meadow, and how much of it the screen shows
+const LOOKS={petal:/*LOOK*/};
+const RIG_DATA=/*RIGDATA*/;
+const ART=/*ART*/;
+const WING_GLOW={wings:.8,light:.5,reach:58,color:'#ffc6ee'};
+const IM={},cam={x:0,y:0},PEOPLE=[];
+// Turns a finished picture, and its glow picture, into the same kind of sprite the scene code draws.
+function fromImages(pic,glow){const w=pic.width,h=pic.height,s=new Sprite(w,h),read=i=>{const c=canvas(w,h),x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,w,h).data};s.a.set(read(pic));s.e.set(read(glow));return s}
+
+/*SCENE*/
+
+/* ---------- Walking ---------- */
+// Places a faerie's feet can't go: the woods at the top, the cottage, the pond, the lamp posts and the edges.
+const blocked=(x,y)=>x<30||x>W-30||y<192||y>H-12||(Math.abs(x-236)<62&&y<222)||pondD(x,y)<1.16||[[180,240],[500,262],[372,470]].some(([a,b])=>Math.hypot(x-a,(y-b)*1.6)<11);
+const KEYS={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'},held=new Set();
+let me=0,speed=110,night=0,now=0;
+function move(p,dt,vx,vy){
+  // Try both directions together, then each alone, so walking into something slides along it.
+  const x=p.x+vx*dt,y=p.y+vy*dt;
+  if(!blocked(x,y)){p.x=x;p.y=y}else if(vx&&!blocked(x,p.y)){p.x=x;vy=0}else if(vy&&!blocked(p.x,y)){p.y=y;vx=0}else vx=vy=0;
+  p.actor.update(dt,vx,vy);
+}
+function step(dt){
+  let dx=held.has('right')-held.has('left'),dy=held.has('down')-held.has('up');const k=dx&&dy?Math.SQRT1_2:1;
+  PEOPLE.forEach((p,i)=>i===me?move(p,dt,dx*speed*k,dy*speed*k):p.actor.update(dt,0,0));
+  const p=PEOPLE[me],tx=clamp(p.x-VW/2,0,W-VW),ty=clamp(p.y-30-VH/2,0,H-VH),e=1-Math.exp(-dt*9);cam.x+=(tx-cam.x)*e;cam.y+=(ty-cam.y)*e;
+}
+function play(i){me=i;$('#her').setAttribute('aria-pressed',i===0);$('#him').setAttribute('aria-pressed',i===1)}
+function setNight(v){night=v;document.body.classList.toggle('night',!!v);$('#time').textContent=v?'Show day':'Show night'}
+$('#her').onclick=()=>play(0);$('#him').onclick=()=>play(1);$('#time').onclick=()=>setNight(night?0:1);
+$('#speed').oninput=e=>{speed=+e.target.value;$('#shown').textContent=speed};$('#speed').onchange=()=>$('#view').focus();
+addEventListener('keydown',v=>{if(v.ctrlKey||v.metaKey||v.altKey)return;
+  if(v.target.id==='speed'&&v.key.startsWith('Arrow'))return;
+  const k=KEYS[v.code];if(k){v.preventDefault();held.add(k)}
+  else if(v.code==='Space'&&v.target.tagName!=='BUTTON'){v.preventDefault();if(!v.repeat)play(1-me)}
+  else if(v.code==='KeyN'&&!v.repeat)setNight(night?0:1)});
+addEventListener('keyup',v=>held.delete(KEYS[v.code]));addEventListener('blur',()=>held.clear());
+// Keep the picture at a whole number of screen pixels per game pixel when there is room.
+function fit(){const d=devicePixelRatio||1,room=Math.min(document.documentElement.clientWidth,Math.max(640,(innerHeight-130)*16/9)),z=Math.floor(room*d/VW);$('#view').style.width=(z>=1?z*VW/d:room)+'px'}
+addEventListener('resize',fit);fit();
+const load=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u}),view=$('#view').getContext('2d');
+Promise.all(Object.entries(ART).map(async([k,u])=>[k,await load(u)])).then(list=>{
+  const images={her:{},him:{}};for(const[k,i]of list){const[w,n]=k.split('.');n?images[w][n]=i:IM[k]=i}
+  const rig=FaerieRig.load({data:RIG_DATA,images});
+  PEOPLE.push({x:330,y:330,actor:rig.actor('her')},{x:430,y:350,actor:rig.actor('him')});
+  const B=build('petal');cam.x=10;cam.y=130;let last=performance.now();
+  function tick(ms){const dt=Math.min(.05,Math.max(0,(ms-last)/1000));last=ms;now+=clamp(night-now,-dt/2.4,dt/2.4);step(dt);frame(view,B,now,ms/1000);requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);$('#view').focus({preventScroll:true});
+  window.walkTest={PEOPLE,cam,step,draw:t=>frame(view,B,now,t),setNow:v=>{night=now=v},blocked};   // used by my own checks
+});
+}
+</script>
+</body>
+</html>

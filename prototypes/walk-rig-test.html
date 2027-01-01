@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Faerie walk and wings test</title>
+<style>body{margin:0;background:#4f1236;color:#ffd9d6;font:18px/1.5 Delius,Georgia,serif;text-align:center}canvas{display:block;margin:auto;width:min(100%,1280px);image-rendering:pixelated}</style></head><body>
+<canvas id="c" width="480" height="270"></canvas>
+<p>Arrow keys walk (two at once for diagonals). Speed <input id="s" type="range" min="25" max="130"> <span id="n"></span> <label><input id="g" type="checkbox"> night glow</label><br>Needs a web address to run; opening the file directly will not load the pictures.</p>
+<script src="../game/faerie-rig.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// The scripted path used by tools/check.py: [seconds, direction x, direction y]
+const r=Math.SQRT1_2,PATH=[[1.5,0,0],[1.6,0,1],[1.6,1,0],[1.6,0,-1],[1.6,-1,0],[1,r,r],[.8,-r,r],[.6,-r,-r],[.15,1,0],[.1,-1,0],[.1,0,1],[.1,0,-1],[.12,1,0],[.7,-1,0],[1.2,0,0],[.5,0,-1],[.3,0,0],[.04,1,0],[.3,0,0],[.9,1,0],[.05,0,0],[.5,1,0],[2.5,0,0]];
+const file=(who,n)=>{const[,kind,v]=n.match(/^(walk|wings|trail)?(.+)$/),view=v.toLowerCase();return`../art/faerie-${who==='her'?1:2}/`+(kind==='trail'?`wings/trail-${view}`:kind?`${kind}/${view}`:view)+'.png'};
+const picture=src=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>no(src);i.src=src});
+window.ready=(async()=>{
+ const data=await(await fetch('../game/faerie-rig.json')).json(),images={},names=[...data.images.required,...data.images.extra];
+ for(const who of['her','him']){images[who]={};await Promise.all(names.map(async n=>{images[who][n]=await picture(file(who,n))}))}
+ return window.rig=FaerieRig.load({data,images});
+})();
+ready.then(rig=>{
+ if(location.hash==='#check')return;
+ const c=$('c').getContext('2d'),glow=document.createElement('canvas');glow.width=480;glow.height=270;const e=glow.getContext('2d');
+ const two=['her','him'].map((n,i)=>({a:rig.actor(n),x:180+i*120,y:150})),keys={};let last=0;
+ $('s').value=rig.data.walk.testSpeed;
+ onkeydown=onkeyup=q=>{if(q.key.startsWith('Arrow')){keys[q.key]=q.type==='keydown';q.preventDefault()}};onblur=()=>{for(const k in keys)keys[k]=false};
+ requestAnimationFrame(function go(t){
+  const dt=Math.min(.1,(t-last)/1000),v=+$('s').value;last=t;$('n').textContent=v;
+  let x=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0),y=(keys.ArrowDown?1:0)-(keys.ArrowUp?1:0);const m=Math.hypot(x,y)||1;x*=v/m;y*=v/m;
+  const night=$('g').checked;c.fillStyle=night?'#3d3a5c':'#8abb48';c.fillRect(0,0,480,270);e.clearRect(0,0,480,270);
+  c.fillStyle=night?'#4d4a6c':'#7dad41';for(let i=0;i<480;i+=32)for(let j=(i/32%2)*16;j<270;j+=32)c.fillRect(i,j,3,2);
+  for(const p of two){p.x=(p.x+x*dt+480)%480;p.y=Math.max(90,Math.min(262,p.y+y*dt));p.a.update(dt,x,y);c.fillStyle='#4d154566';c.beginPath();c.ellipse(Math.round(p.x),Math.round(p.y),13-p.a.lift*.4,4.2,0,0,7);c.fill()}
+  for(const p of[...two].sort((a,b)=>a.y-b.y))p.a.draw(c,e,p.x,p.y);
+  if(night){c.globalCompositeOperation='lighter';c.drawImage(glow,0,0);c.globalCompositeOperation='source-over'}
+  requestAnimationFrame(go)});
+});
+</script></body></html>
