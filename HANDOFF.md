@@ -1,4 +1,4 @@
-# Afterglow: handoff for Gemini (updated Dec 30, 2026)
+# Afterglow: handoff for Gemini (updated Jan 1, 2027)
 
 You are helping with the art, and later the music. Claude writes the code and is the only one who edits this file. Read `STYLE.md` too; it has the colors and sizes.
 
@@ -11,7 +11,8 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 - Decided: the look (Petalstorm), day and night lighting, sizes, screen layout.
 - **Both player faeries are finished from the front, side and back.** See `faerie-1.png` and `faerie-2.png`.
 - Not built yet: the game itself. Claude is working on walking around the valley next.
-- **Nothing is needed from you right now.**
+- **Now: materials for the misty forest.** The full request is in `art/prompts/misty-forest.md`.
+- The misty forest gets a new, randomly made layout every day. It's one of the main places players collect materials such as flowers, stone, wood and crystals. The details are still open.
 
 ## How art gets made
 1. The person draws something on paper and gives you a photo of it.
@@ -26,7 +27,6 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 - Outlines are a dark shade of the color beside them, not black.
 - Use the colors in `palette.png`.
 - PNG, as large as you can make it.
-
 - **No wings.** Claude draws and animates all wings.
 - One picture for each request, so every pixel block stays the same size.
 

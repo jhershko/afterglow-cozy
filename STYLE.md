@@ -2,7 +2,7 @@
 
 Picked Dec 30, 2026: the **Petalstorm** look, with talking shown in a **band across the bottom**. Music and sound are not decided yet.
 
-Pictures to compare against are in `art/reference/`: `scene-day.png`, `scene-night.png`, `sizes.png`, `palette.png`. The drawings in them are placeholders. The color, light and sizes are the target.
+Pictures to compare against are in `art/reference/`: `scene-day.png`, `scene-night.png`, `sizes.png`, `palette.png`. The plants, buildings and ground in them are placeholders. The color, light and sizes are the target.
 
 ## Feeling
 An enchanted valley at peak bloom. Whimsical, lush and a little moody, most of all at night. Blossom in the trees, petals in the air, sunrays through the forest, flowers that glow after dark, fireflies.
@@ -25,6 +25,10 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Firefly | 6 tall, not counting its glow |
 | Flower | 20 to 40 tall |
 | Tree trunk | 24 to 40 wide |
+| Forest stone | about 30 by 24 |
+| Crystal cluster | about 30 by 38 |
+| Fallen log | about 60 by 28 |
+| Forest tree | about 112 by 168 |
 | Small cottage | up to 176 by 176 |
 | Portrait | 112 by 112, head and shoulders |
 
