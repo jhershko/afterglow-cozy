@@ -5,7 +5,7 @@ R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/art/'
 SHEETS={ # name: (screen pixels per game pixel, columns, pictures)
  '1-flowers':(8,3,['flowers/tulip-pink','flowers/daisy-white','flowers/spire-gold','flowers/peony-coral','flowers/bell-butter','flowers/meadow-pink']),
  '2-pond':(8,2,['pond/water-lily-pink','pond/lily-pad-large','pond/cattails','pond/lily-pad-small']),
- '3-gate-and-lamp':(4,2,['valley/valley-gate','village/lamp-options/lamp-firefly-jar']),
+ '3-gate':(4,1,['valley/valley-gate']),
  '4-bridges':(3,2,['valley/bridge-across','valley/bridge-updown']),
  '5-misty-forest':(3,1,['valley/entrance-misty-forest']),
  '6-firefly-hollow':(3,1,['valley/entrance-firefly-hollow']),

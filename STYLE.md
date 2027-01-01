@@ -24,7 +24,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Faerie | about 54 tall without wings, inside a 64 wide by 80 tall frame, feet 4 pixels above the bottom |
 | Firefly | 6 tall, not counting its glow |
 | Flower | 18 to 28 wide, 24 to 28 tall |
-| Lamp post | about 50 by 95 |
+| Lamp post | 43 by 97, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
 | Misty forest entrance | 284 by 248 |

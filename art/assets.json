@@ -45,10 +45,11 @@
       {"name": "Lily pad large", "file": "art/pond/lily-pad-large.png"},
       {"name": "Lily pad small", "file": "art/pond/lily-pad-small.png"},
       {"name": "Cattails", "file": "art/pond/cattails.png"}]},
-    {"title": "Lamp posts, pick one", "note": "Three options.", "items": [
-      {"name": "A Bellflower", "file": "art/village/lamp-options/lamp-bellflower.png", "glow": "art/village/lamp-options/lamp-bellflower-glow.png"},
-      {"name": "B Firefly jar", "file": "art/village/lamp-options/lamp-firefly-jar.png", "glow": "art/village/lamp-options/lamp-firefly-jar-glow.png"},
-      {"name": "C Blossom bud", "file": "art/village/lamp-options/lamp-blossom-bud.png", "glow": "art/village/lamp-options/lamp-blossom-bud-glow.png"}]},
+    {"title": "Lamp post", "note": "A flower that is closed by day. At dusk it opens in 12 pictures, then its light comes on.", "items": [
+      {"name": "Day, picture 1", "file": "art/village/lamp/lamp-01.png"},
+      {"name": "Opening, picture 5", "file": "art/village/lamp/lamp-05.png"},
+      {"name": "Opening, picture 8", "file": "art/village/lamp/lamp-08.png"},
+      {"name": "Night, picture 12", "file": "art/village/lamp/lamp-12.png", "glow": "art/village/lamp/lamp-12-glow.png"}]},
     {"title": "Blossom trees", "note": "Pink versions of the forest trees, for the valley.", "items": [
       {"name": "Mature", "file": "art/valley/tree-blossom-1.png"},
       {"name": "Forked", "file": "art/valley/tree-blossom-forked-1.png"},
@@ -78,5 +79,5 @@
       {"name": "Lace up boots", "file": "art/faerie-1/shoes/boots-front.png"},
       {"name": "Petal boots", "file": "art/faerie-1/shoes/petalboots-front.png"}]}
   ],
-  "still_needed": ["Your lamp post pick", "Gemini versions of the flowers and entrances (optional)"]
+  "still_needed": ["Nothing for the first map", "Gemini versions of the valley art (optional)"]
 }

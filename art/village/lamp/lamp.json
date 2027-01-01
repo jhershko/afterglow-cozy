@@ -1,0 +1,10 @@
+{
+ "about": "The village lamp post. Picture 01 is the closed bud, shown all day. At dusk play 01 to 12, then hold 12 all night. At dawn play them backward. The -glow pictures are the light; they are partly see-through so it fades in.",
+ "pictures": 12,
+ "openSeconds": 2.2,
+ "closeSeconds": 2.2,
+ "delayBetweenLamps": 0.5,
+ "lightColor": "#ffd98a",
+ "lightReach": 64,
+ "lightStartsAtPicture": 7
+}

@@ -9,7 +9,7 @@ How it works:
 
 If one thing on a sheet is weak, ask Gemini: "Redo only the daisy. Keep everything else exactly the same."
 
-The lamp post on sheet 3 is the firefly jar until the owner picks. The great blossom tree and the waterfall stay with Claude: the tree is too big for Gemini's pixels, and the waterfall moves.
+The lamp post, the great blossom tree and the waterfall stay with Claude: the lamp and the waterfall move, and the tree is too big for Gemini's pixels.
 
 ## The rules
 
@@ -43,12 +43,10 @@ Top row, left to right: 1. a pink water lily open on its leaf. 2. a large lily p
 Bottom row: 3. a stand of cattails. 4. a small lily pad with a notch.
 ```
 
-## Sheet 3: gate and lamp post (`3-gate-and-lamp.png`)
+## Sheet 3: valley gate (`3-gate.png`)
 
 ```
-This sheet has two items on a 256 by 256 pixel grid.
-Left: 1. the closed gate of the valley. Two old, living trees curve together into an arch with leaves and pink blossoms, around tall wooden double doors with a big heart-shaped leaf carved across both. Small plain black hinges. Welcoming, not scary.
-Right: 2. a crooked twig lamp post with a glass jar of fireflies hanging from it.
+This sheet has one big item on a 256 by 256 pixel grid: the closed gate of the valley. Two old, living trees curve together into an arch with leaves and pink blossoms, around tall wooden double doors with a big heart-shaped leaf carved across both. Small plain black hinges. Welcoming, not scary.
 ```
 
 ## Sheet 4: bridges (`4-bridges.png`)
