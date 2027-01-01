@@ -11,7 +11,8 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 - Decided: the look (Petalstorm), day and night lighting, sizes, screen layout.
 - **Both player faeries are finished from the front, side and back.** See `faerie-1.png` and `faerie-2.png`.
 - Not built yet: the game itself. Claude is working on walking around the valley next.
-- **Now: materials for the misty forest.** The full request is in `art/prompts/misty-forest.md`. The first set is done: see `forest-set.png`. The extra versions are done too, so the forest is complete for now. The village comes next.
+- **Now: materials for the misty forest.** The full request is in `art/prompts/misty-forest.md`. The first set is done: see `forest-set.png`. The extra versions are done too, so the forest is complete for now. 
+- **Next: three starting cottages** (Blossom, Toadstool, Acorn), all the same size. The full request is in `art/prompts/cottages.md`.
 - The misty forest gets a new, randomly made layout every day. It's one of the main places players collect materials such as flowers, stone, wood and crystals. The details are still open.
 
 **Every finished picture is in `art/reference/asset-sheet.png`,** at the same scale, with a list of what's still needed.

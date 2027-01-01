@@ -35,7 +35,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Young forest tree | 66 by 98 |
 | Mature forest tree | 136 by 176 |
 | Forked mature tree | 142 by 176 |
-| Small cottage | up to 176 by 176 |
+| Starting cottage | about 150 by 170, door 36 by 62 in the middle |
 | Portrait | 112 by 112, head and shoulders |
 
 Inside the valley, plants and trees are to a faerie what they are to a human. Anything outside the valley is much bigger.
