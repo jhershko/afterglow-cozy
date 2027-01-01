@@ -35,7 +35,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Young forest tree | 66 by 98 |
 | Mature forest tree | 136 by 176 |
 | Forked mature tree | 142 by 176 |
-| Starting cottage | Blossom 149 by 170, Toadstool 161 by 159; door about 41 by 59 in the middle of each |
+| Starting cottage | Blossom 149 by 170, Toadstool 161 by 159, Acorn 142 by 167; all share one door, 42 by 59 in the middle, with two small black hinges and its own carving at the top center (flower, mushroom, oak leaf) |
 | Portrait | 112 by 112, head and shoulders |
 
 Inside the valley, plants and trees are to a faerie what they are to a human. Anything outside the valley is much bigger.
