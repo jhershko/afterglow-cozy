@@ -28,10 +28,10 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
 | Misty forest entrance | 284 by 248 |
-| Firefly hollow entrance | 268 by 255 |
-| Royal lake entrance | 189 by 228 |
+| Firefly hollow entrance | 272 by 285 |
+| Royal lake entrance | 176 by 259 |
 | Waterfall | 244 by 208, 12 pictures that repeat |
-| Valley gate | 190 by 150 |
+| Valley gate | 157 by 187 |
 | Bridge, left to right | 184 by 128, walk on 4,33 to 180,97; draw the -front picture over the faeries |
 | Bridge, up and down | 104 by 176, walk on 16,24 to 88,164; draw the -front picture over the faeries |
 | Tree trunk | 24 to 40 wide |
@@ -104,4 +104,4 @@ The fourth shade is the main color. New colors can be added; build their shades 
 | Lamp light | #713c4c | #9b6a55 | #cda160 | #ffd76a | #ffe18a | #ffeaa6 |
 
 ## Entrances: which way they face
-All entrance pictures are drawn to be walked up into, from the bottom. On the map, only the misty forest's path comes from below. The valley gate (path heads left), the firefly hollow (right) and the royal lake (right and a little down) come in from the side. While building, try curving the last few tiles of those paths so they end below the picture. If a place still feels wrong to walk into, it gets a new picture drawn for its real direction. Do not ask Gemini for entrance sheets (5, 6 and 7) or the gate (3) until this is settled.
+Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The gate, the hollow and the lake use the `-angled` pictures. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The angled ones are rough.
