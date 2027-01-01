@@ -11,7 +11,8 @@
     {"title": "Cottages", "note": "Each player picks one to start. They look different, but the door is the same size and in the middle of each.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Blossom cottage", "file": "art/village/cottage-blossom.png", "glow": "art/village/cottage-blossom-glow.png"},
-      {"name": "Toadstool cottage", "file": "art/village/cottage-toadstool.png", "glow": "art/village/cottage-toadstool-glow.png"}]},
+      {"name": "Toadstool cottage", "file": "art/village/cottage-toadstool.png", "glow": "art/village/cottage-toadstool-glow.png"},
+      {"name": "Acorn cottage", "file": "art/village/cottage-acorn.png", "glow": "art/village/cottage-acorn-glow.png"}]},
     {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Mature tree", "file": "art/forest/tree-mature-1.png"},

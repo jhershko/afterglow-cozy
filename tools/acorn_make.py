@@ -7,11 +7,6 @@ def A():                                            # mossy old acorn
     put(d,s,OX,OY,door)
     R=ramp('#54292f #713a36 #8d4c3b #a86243 #c27d50 #d99c68')
     hw=lambda t:70*math.sin(min(1,t/.86)*math.pi/2)**.62*(1 if t<.86 else 1-.1*((t-.86)/.14)**2)
-    stroke(d,[(CX+40,62),(CX+41,46),(CX+44,34)],[6,5,5],wood,hx('#3f2530'));
-    for a in range(-5,6):                           # open chimney top
-        for b in range(-2,3):
-            e=(a/5.4)**2+(b/2.4)**2
-            if e<=1.1:d[31+b,CX+44+a]=[*(wood[3] if e>.5 else hx('#34202b')),255]
     roof(d,40,112,hw,0,8,lambda t,u,r:R,hx('#43222c'),per=13,seed=4)
     stroke(d,[(CX,46),(CX-2,34),(CX-7,25)],[6,4.2,3.6],wood,hx('#3f2530'))
     yy,xx=np.mgrid[:H,:W];n=N.gaussian_filter(rng(8).normal(size=(H,W)),(1.6,1.6));n/=n.std();al=d[...,3]>0
