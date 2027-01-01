@@ -26,8 +26,8 @@ RULES FOR EVERY PICTURE
 
 THE COTTAGES, IN ORDER
 1. Blossom (done and approved; Gemini drew it at 189 by 218 on a 256 by 256 grid, and Claude shrank it to 149 by 170 with tools/resize_lines.py): the roof is a big upside-down flower, with layers of overlapping coral pink petals hanging down like shingles and a green stem curling up at the very top. Cream plaster walls with a low stone base, two round windows with tiny flower boxes, and a round-topped wooden door. The petal tips are bright pink, because they glow at night.
-2. Toadstool: the roof is one wide, low mushroom cap in deep berry red, drooping softly at the edges, with raised round spots in bright mint that glow at night. The walls are the mushroom's chubby cream stem, slightly wider at the bottom. Two small windows at different heights, and a mossy wooden door.
+2. Toadstool (done; 161 by 159): the roof is one wide, low mushroom cap in deep berry red, drooping softly at the edges, with raised round spots in bright mint that glow at night. The walls are the mushroom's chubby cream stem, slightly wider at the bottom. Two small windows at different heights, and a mossy wooden door.
 3. Acorn: tall and snug. The roof is a bumpy, scaly acorn cap in warm brown, with a short stem on top and a little twig chimney on one side. The walls are smooth, rounded golden-brown wood, like the acorn's shell. Two narrow arched windows, and a sturdy door with a leaf carved on it. The windows are its main light at night, so make them bright gold.
 
 HOW WE'LL WORK
-Make only number 2 now, then stop and wait for me. I'll tell you what to change or say "next." When you start the next cottage, keep the size and the door's place, but don't reuse the last cottage's roof, walls, or windows. If anything is unclear, ask me before drawing.
+Make only number 3 now, then stop and wait for me. I'll tell you what to change or say "next." When you start the next cottage, keep the size and the door's place, but don't reuse the last cottage's roof, walls, or windows. If anything is unclear, ask me before drawing.
