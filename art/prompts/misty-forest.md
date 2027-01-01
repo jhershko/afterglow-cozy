@@ -29,7 +29,7 @@ The grid is listed for each item. A smaller grid means bigger, chunkier blocks.
 2. Crystal cluster (done and approved): 24 wide and 30 tall on a 40 by 40 grid. Three to five crystals growing from a small rock, in pink and lilac with mint highlights.
 3. Forest flower (done and approved): 39 wide and 67 tall on an 80 by 80 grid. Claude shortened the stem to 59 tall. A small common flower (18 by 27 on a 40 by 40 grid) is done too. One whimsical flower that could only grow somewhere magical, with a stem and leaves.
 4. Fallen log (done and approved): 66 wide and 38 tall on an 80 by 80 grid. Lying on its side, with rings showing at one end, moss, and a couple of tiny mushrooms.
-5. Misty forest tree: on a grid 132 wide and 176 tall. The tree is about 112 wide and 168 tall, with a trunk about 28 wide. Old and slightly twisted, with visible roots and a full, rounded top in deep teal green.
+5. Misty forest tree (done and approved as the small tree): 88 wide and 113 tall on a 96 by 128 grid. A larger one comes next: on a 144 by 192 grid, about 130 wide and 176 tall, with a trunk about 28 wide. Old and slightly twisted, with visible roots and a full, rounded top in deep teal green.
 
 HOW WE'LL WORK
-Make only number 5 now, then stop and wait for me. I'll tell you what to change or say "next." Once I approve an item, I may ask for two more versions of it, so the forest doesn't look repetitive. Keep those the same size and style, with a different shape. If anything is unclear, ask me before drawing.
+Make one picture at a time, then stop and wait for me. I'll tell you what to change or say "next." Once I approve an item, I may ask for two more versions of it, so the forest doesn't look repetitive. Keep those the same size and style, with a different shape. If anything is unclear, ask me before drawing.

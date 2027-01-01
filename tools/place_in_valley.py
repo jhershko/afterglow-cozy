@@ -1,4 +1,4 @@
-# Puts new item pictures into the valley, lit like the game, for a day and night look. usage: place.py out.png file:x:y[:glowfile] ...
+# Puts new item pictures into the valley, lit like the game, for a day and night look. set VIEW=x,y,wide,tall to change the part shown. usage: place.py out.png file:x:y[:glowfile] ...
 import sys,base64,io
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -10,8 +10,8 @@ s=s.replace(q,"for(const[im,x,y,gl]of window.ITEMS||[])if(gl){const K=gl.mean||=
 open('t6.html','w').write(s)
 with sync_playwright() as p:
     b=p.chromium.launch();pg=b.new_page(viewport={'width':1300,'height':820});pg.on('pageerror',lambda e:print('ERR',e));pg.route('https://fonts.g**/**',lambda r:r.abort())
-    pg.goto('file:///home/claude/art/t6.html');pg.evaluate("async l=>{window.ITEMS=await Promise.all(l.map(async([u,x,y,g])=>{const L=async q=>{const i=new Image();i.src=q;await i.decode();return i};return[await L(u),+x,+y,g?await L(g):null]}))}",[[b64(f[0]),f[1],f[2],b64(f[3]) if len(f)>3 else None] for f in items]);pg.wait_for_timeout(2500);o=Image.new('RGB',(1560,1060))
+    pg.goto('file:///home/claude/art/t6.html');pg.evaluate("async l=>{window.ITEMS=await Promise.all(l.map(async([u,x,y,g])=>{const L=async q=>{const i=new Image();i.src=q;await i.decode();return i};return[await L(u),+x,+y,g?await L(g):null]}))}",[[b64(f[0]),f[1],f[2],b64(f[3]) if len(f)>3 else None] for f in items]);pg.wait_for_timeout(2500);import os;cx,cy,cw,ch=map(int,os.environ.get('VIEW','130,185,390,132').split(','));H=round(1560*ch/cw);o=Image.new('RGB',(1560,H*2+4))
     for r in (0,1):
         if r:pg.keyboard.press('n');pg.wait_for_timeout(4000)
-        im=Image.open(io.BytesIO(base64.b64decode(pg.evaluate("document.querySelector('#view').toDataURL()").split(',')[1]))).convert('RGB');z=im.width//640;o.paste(im.crop((130*z,185*z,520*z,317*z)).resize((1560,528),0),(0,532*r))
+        im=Image.open(io.BytesIO(base64.b64decode(pg.evaluate("document.querySelector('#view').toDataURL()").split(',')[1]))).convert('RGB');z=im.width//640;o.paste(im.crop((cx*z,cy*z,(cx+cw)*z,(cy+ch)*z)).resize((1560,H),0),(0,(H+4)*r))
     o.save(sys.argv[1]);b.close()
