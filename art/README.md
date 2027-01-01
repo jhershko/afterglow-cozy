@@ -7,3 +7,12 @@ Each faerie folder has `front.png`, `side.png` (facing right; the game mirrors i
 `walk/` has the approved walk for each view: 8 frames side by side, each 64 by 80, with the feet on the same line as the standing art. `walk.json` has the timing. The walk is made from the standing art by `tools/walk.py`, which writes its strips to a folder of your choice as `walk-front.png` and so on.
 
 `wings/trail-front.png`, `trail-side.png` and `trail-back.png` are the same wings sitting a little farther back, used while moving. They have three rows, from a slight trail to a full one. Don't place wings on a walking faerie by hand: `game/faerie-rig.js` does it, so they follow the back in every frame.
+
+## Places, plants and buildings
+
+Every picture is at true size and stands on its bottom edge. A file ending in `-glow.png` is the same size and holds only the parts that light up at night. Sizes are in `STYLE.md`.
+
+- `valley/`: the great blossom tree, blossom trees, waterfall (12 pictures that repeat, about one second in all), bridges, gate and entrances. `entrances.json` says which entrance pictures to use and where each doorway meets the ground. Each bridge has a `-front.png` the same size, drawn over the faeries. `mist-wisp.png` can drift across the misty forest opening.
+- `village/`: the three cottages, and `lamp/`, the lamp flower that opens at dusk (`lamp.json` has the timing). `acorn-options/`, `lamp-options/` and `before-doors/` are earlier versions, not used in the game.
+- `flowers/`, `pond/` and `forest/`: plants, stones, crystals and trees. `forest/` is for the misty forest, but its trees are used in the valley too.
+- There are no pictures for grass, paths or water. `game-parts/ground.js` paints them.

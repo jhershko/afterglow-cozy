@@ -17,4 +17,4 @@ Notes:
 - A 640 by 384 piece took about 0.3 seconds to paint on the test computer. Paint pieces before they are needed.
 - A path 1 tile wide comes out 28 to 36 pixels wide; 2 tiles wide comes out 58 to 70. The wobble is on purpose.
 - The far bank of water is 6 pixels tall. The picture decides where water shows, so use `wet` or the edge function for where faeries can walk.
-- Bridges and the waterfall are not made yet.
+- Bridges, the waterfall and the entrances are pictures in `art/valley/`, drawn on top of the painted ground.
