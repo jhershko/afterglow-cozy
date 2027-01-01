@@ -5,7 +5,7 @@ import argparse,numpy as np
 from PIL import Image
 P=argparse.ArgumentParser();P.add_argument('src');P.add_argument('out');P.add_argument('--grid',type=float,nargs='+');P.add_argument('--offset',type=float,nargs=2,default=[0,0]);P.add_argument('--tall',type=int);P.add_argument('--colors',type=int,default=28);o=P.parse_args()
 a=np.asarray(Image.open(o.src).convert('RGB')).astype(float);H,W=a.shape[:2]
-bg=lambda c:(c[...,2]>120)&(c[...,2]-np.maximum(c[...,0],c[...,1])>60)
+bg=lambda c:(c[...,2]>120)&(c[...,2]-np.maximum(c[...,0],c[...,1])>60)&(c[...,0]<80)&(c[...,1]<80)   # only the pure blue background, never blue petals
 def tidy(rgb,mask,n):            # merge near-identical colors left over from JPEG noise
     p=rgb[mask];uc=p[np.linspace(0,len(p)-1,1).astype(int)]
     while len(uc)<n:
