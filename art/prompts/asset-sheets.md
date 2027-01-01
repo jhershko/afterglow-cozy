@@ -11,6 +11,8 @@ If one thing on a sheet is weak, ask Gemini: "Redo only the daisy. Keep everythi
 
 The lamp post, the great blossom tree and the waterfall stay with Claude: the lamp and the waterfall move, and the tree is too big for Gemini's pixels.
 
+**Wait on sheets 3, 5, 6 and 7** (the gate and the entrances). The direction they face may change once the valley can be walked. Sheets 1, 2 and 4 are ready.
+
 ## The rules
 
 ```

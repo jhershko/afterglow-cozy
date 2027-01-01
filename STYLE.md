@@ -24,7 +24,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Faerie | about 54 tall without wings, inside a 64 wide by 80 tall frame, feet 4 pixels above the bottom |
 | Firefly | 6 tall, not counting its glow |
 | Flower | 18 to 28 wide, 24 to 28 tall |
-| Lamp post | 43 by 97, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
+| Lamp post | 43 by 105, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
 | Misty forest entrance | 284 by 248 |
@@ -102,3 +102,6 @@ The fourth shade is the main color. New colors can be added; build their shades 
 | Skin deep | #5f2746 | #753d48 | #8f564a | #a86f4c | #c69d76 | #e0c59b |
 | Wings | #713e68 | #9b7091 | #cda9c2 | #ffe3f2 | #ffe9e4 | #ffefd7 |
 | Lamp light | #713c4c | #9b6a55 | #cda160 | #ffd76a | #ffe18a | #ffeaa6 |
+
+## Entrances: which way they face
+All entrance pictures are drawn to be walked up into, from the bottom. On the map, only the misty forest's path comes from below. The valley gate (path heads left), the firefly hollow (right) and the royal lake (right and a little down) come in from the side. While building, try curving the last few tiles of those paths so they end below the picture. If a place still feels wrong to walk into, it gets a new picture drawn for its real direction. Do not ask Gemini for entrance sheets (5, 6 and 7) or the gate (3) until this is settled.

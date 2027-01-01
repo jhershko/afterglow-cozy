@@ -3,7 +3,8 @@ import sys,math,os;os.chdir('/home/claude/art');sys.path.insert(0,'/home/claude/
 import numpy as np,acorn_options as ao
 from PIL import Image
 from scipy import ndimage as N
-ao.W,ao.H=64,100;W,H=64,100;hx=ao.hx;ramp=ao.ramp;OUT='/home/claude/lamps/'
+TALL=8   # extra stem height, in pixels
+ao.W,ao.H=64,100+TALL;W,H=64,100+TALL;hx=ao.hx;ramp=ao.ramp;OUT='/home/claude/lamps/'
 WOOD=ramp('#54303a #7a4a42 #9c6549 #bb8258 #d6a673');WL=hx('#3f2230');GR=ramp('#3a6a55 #4f8a55 #74ad57 #a3cf6c');GL=hx('#274a48');GOLD=ramp('#c9782f #eda53c #ffcb56 #ffe48a #fff6c9');GOL=hx('#7a3a2c');ST=ramp('#7d6070 #a08592 #bea2a8 #d9c3bc #efe0d2');SL=hx('#5d4256')
 yy,xx=np.mgrid[:H,:W]
 def new():return np.zeros((H,W,4),int),np.zeros((H,W,4),int)
@@ -15,7 +16,7 @@ def stone(d,cx,cy,rx,ry,moss=False):
     u=(xx-cx)/rx;v=(yy-cy)/ry;m=u*u+v*v<=1;solid(d,m,ST,SL,.56-.3*u-.42*v)
     if moss:
         k=m&(v<-.15+.25*np.sin(xx*1.7));i=np.clip(((.6-.25*u-.3*v)*4).astype(int),0,3);d[k]=np.c_[np.array(GR)[i][k],np.full(k.sum(),255)]
-def base(d,cx):stone(d,cx-7,93,5.2,3.6);stone(d,cx+7,93.4,5.4,3.3,True);stone(d,cx,94,5.6,3.8)
+def base(d,cx):stone(d,cx-7,93+TALL,5.2,3.6);stone(d,cx+7,93.4+TALL,5.4,3.3,True);stone(d,cx,94+TALL,5.6,3.8)
 def leaf(d,x,y,a,L,w,rp=GR,line=GL):
     dx=xx-x;dy=yy-y;c,s=math.cos(a),math.sin(a);t=(dx*c+dy*s)/L;n=(-dx*s+dy*c);wd=w*np.sin(np.pi*np.clip(t*.9+.06,0,1))**.8;m=(t>=0)&(t<=1)&(np.abs(n)<=wd)
     solid(d,m,rp,line,np.where(n*(1 if c>0 else -1)<0,.8,.4));r=m&(np.abs(n)<.5)&(t>.12)&(t<.85);d[r]=[*rp[0],255]
@@ -32,12 +33,12 @@ T=12
 def smooth(a,b,x):x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)
 def frame(u):
     """u is how far open the flower is, 0 to 1. Every petal follows the same smooth rule."""
-    d,g=new();p=curve([(32,93),(30,75),(34,55),(32,34)]);ao.stroke(d,p,list(np.linspace(3,2.3,len(p))),WOOD,WL)
-    tw=[(32+3.4*math.sin(k*.42+1.2)+(p[min(39,int(k*.62))][0]-32),90-k*.9) for k in range(60)]
-    for s in range(0,58):
+    d,g=new();p=curve([(32,93+TALL),(30,75+TALL*.7),(34,55+TALL*.3),(32,34)]);ao.stroke(d,p,list(np.linspace(3,2.3,len(p))),WOOD,WL)
+    tw=[(32+3.4*math.sin(k*.42+1.2)+(p[min(39,int(k*.62*59/(59+TALL)))][0]-32),90+TALL-k*.9) for k in range(60+TALL)]
+    for s in range(0,58+TALL):
         if math.cos(s*.42+1.2)>-.1:
             X,Y=int(round(tw[s][0])),int(round(tw[s][1]));d[Y,X]=[*GR[2],255];d[Y+1,X]=[*GR[0],255]
-    leaf(d,35,72,-.5,11,3.3);leaf(d,29,60,-2.6,11,3.3)
+    leaf(d,35,72+TALL*.6,-.5,11,3.3);leaf(d,29,60+TALL*.4,-2.6,11,3.3)
     PK=ramp('#a83a6c #d95f91 #f58db2 #ffb9cd #ffe1e0');PL=hx('#6f2450');lit=smooth(.45,1,u);mix=lambda a,b,k=u:a+(b-a)*k
     def petal(cx,cy,a,L,w,sh):
         c,s=math.cos(a),math.sin(a);dx=xx-cx;dy=yy-cy;t=(dx*c+dy*s)/L;n=-dx*s+dy*c;wd=w*np.sin(np.pi*np.clip(t,0,1)**.8*.93+.12)**.85;m=(t>=0)&(t<=1)&(np.abs(n)<=wd);solid(d,m,PK,PL,sh+.38*np.clip(t,0,1)-.018*(xx-cx),g,True)
