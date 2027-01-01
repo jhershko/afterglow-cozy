@@ -14,6 +14,8 @@ A faerie is about the size of a basketball and clearly bigger than a firefly.
 - **Now: materials for the misty forest.** The full request is in `art/prompts/misty-forest.md`. The first set is done: see `forest-set.png`. Extra versions are mostly done. Still wanted: a second mature tree with a different shape.
 - The misty forest gets a new, randomly made layout every day. It's one of the main places players collect materials such as flowers, stone, wood and crystals. The details are still open.
 
+**Every finished picture is in `art/reference/asset-sheet.png`,** at the same scale, with a list of what's still needed.
+
 ## How art gets made
 1. The person draws something on paper and gives you a photo of it.
 2. You turn it into pixel art, keeping their design. Ask rather than invent when something is unclear.

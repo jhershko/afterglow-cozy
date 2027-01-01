@@ -1,0 +1,36 @@
+{
+  "about": "The list behind the asset sheet. Add a line here for each new picture, then run tools/asset_sheet.py. Sizes are measured from the files.",
+  "sections": [
+    {"title": "Faeries", "note": "Both are finished, with wings that flap in every view. Left-facing views are mirrored from the right.", "items": [
+      {"name": "Her, front", "file": "art/faerie-1/front.png", "wings": "art/faerie-1/wings/front.png"},
+      {"name": "Her, side", "file": "art/faerie-1/side.png", "wings": "art/faerie-1/wings/side.png"},
+      {"name": "Her, back", "file": "art/faerie-1/back.png", "wings": "art/faerie-1/wings/back.png", "over": true},
+      {"name": "Him, front", "file": "art/faerie-2/front.png", "wings": "art/faerie-2/wings/front.png"},
+      {"name": "Him, side", "file": "art/faerie-2/side.png", "wings": "art/faerie-2/wings/side.png"},
+      {"name": "Him, back", "file": "art/faerie-2/back.png", "wings": "art/faerie-2/wings/back.png", "over": true}]},
+    {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
+      {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
+      {"name": "Mature tree", "file": "art/forest/tree-mature-1.png"},
+      {"name": "Mature tree with a hollow", "file": "art/forest/tree-mature-1-hollow.png"},
+      {"name": "Young tree 1", "file": "art/forest/tree-young-1.png"},
+      {"name": "Young tree 2", "file": "art/forest/tree-young-2.png"}]},
+    {"title": "Stone and wood", "items": [
+      {"name": "Tall mossy boulder", "file": "art/forest/stone-tall-1.png"},
+      {"name": "Mossy boulder", "file": "art/forest/stone-large-1.png"},
+      {"name": "Small mossy stone", "file": "art/forest/stone-small-1.png"},
+      {"name": "Fallen log", "file": "art/forest/log-1.png", "glow": "art/forest/log-1-glow.png"}]},
+    {"title": "Crystals and flowers", "items": [
+      {"name": "Pink crystals", "file": "art/forest/crystals-pink-1.png", "glow": "art/forest/crystals-pink-1-glow.png"},
+      {"name": "Mint crystals", "file": "art/forest/crystals-mint-1.png", "glow": "art/forest/crystals-mint-1-glow.png"},
+      {"name": "Gold crystals", "file": "art/forest/crystals-gold-1.png", "glow": "art/forest/crystals-gold-1-glow.png"},
+      {"name": "Rare flower", "file": "art/forest/flower-rare-1.png", "glow": "art/forest/flower-rare-1-glow.png"},
+      {"name": "Common flower", "file": "art/forest/flower-common-1.png", "glow": "art/forest/flower-common-1-glow.png"}]},
+    {"title": "Her other shoes", "note": "Saved for the character creator. She wears the plain slippers.", "items": [
+      {"name": "Slippers with pink socks", "file": "art/faerie-1/shoes/socks-front.png"},
+      {"name": "Leather sandals", "file": "art/faerie-1/shoes/sandals-front.png"},
+      {"name": "Vine sandals", "file": "art/faerie-1/shoes/vines-front.png"},
+      {"name": "Lace up boots", "file": "art/faerie-1/shoes/boots-front.png"},
+      {"name": "Petal boots", "file": "art/faerie-1/shoes/petalboots-front.png"}]}
+  ],
+  "still_needed": ["A second mature tree with a different shape", "Cottage", "Lamp post", "Village flowers", "Pond, paths and grass"]
+}
