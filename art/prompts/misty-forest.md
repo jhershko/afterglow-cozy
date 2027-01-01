@@ -27,7 +27,7 @@ THE LIST, IN ORDER
 The grid is listed for each item. A smaller grid means bigger, chunkier blocks.
 1. Mossy stone (done and approved): 50 wide and 36 tall on an 80 by 80 grid. Rounded gray-mauve rock with soft moss on top.
 2. Crystal cluster (done and approved): 24 wide and 30 tall on a 40 by 40 grid. Three to five crystals growing from a small rock, in pink and lilac with mint highlights.
-3. Forest flower (done and approved): 39 wide and 67 tall on an 80 by 80 grid. Claude shortened the stem to 59 tall. One whimsical flower that could only grow somewhere magical, with a stem and leaves.
+3. Forest flower (done and approved): 39 wide and 67 tall on an 80 by 80 grid. Claude shortened the stem to 59 tall. A small common flower (18 by 27 on a 40 by 40 grid) is done too. One whimsical flower that could only grow somewhere magical, with a stem and leaves.
 4. Fallen log: on an 80 by 80 grid, about 60 wide and 28 tall. Lying on its side, with rings showing at one end, moss, and a couple of tiny mushrooms.
 5. Misty forest tree: on a grid 132 wide and 176 tall. The tree is about 112 wide and 168 tall, with a trunk about 28 wide. Old and slightly twisted, with visible roots and a full, rounded top in deep teal green.
 
