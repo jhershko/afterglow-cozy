@@ -31,7 +31,8 @@ The grid is listed for each item. A smaller grid means bigger, chunkier blocks.
 4. Fallen log (done and approved): 66 wide and 38 tall on an 80 by 80 grid. Lying on its side, with rings showing at one end, moss, and a couple of tiny mushrooms.
 5. Mature forest tree (done and approved): 136 wide and 176 tall on a 150 by 200 grid.
 6. Young forest tree (done and approved): 66 wide and 98 tall on a 90 by 120 grid.
-7. Next, more versions for variety, same sizes and grids as the originals: a second young tree, a second mature tree, crystals in mint, crystals in gold, and a second boulder.
+7. More versions (done and approved): a second young tree, crystals in mint, crystals in gold, a tall boulder, and the same mature tree with a hollow.
+8. Still wanted: a second mature tree with a truly different shape. Ask in a new chat, since the last try copied the first tree almost exactly.
 
 HOW WE'LL WORK
 Make one picture at a time, then stop and wait for me. I'll tell you what to change or say "next." Once I approve an item, I may ask for two more versions of it, so the forest doesn't look repetitive. Keep those the same size and style, with a different shape. If anything is unclear, ask me before drawing.

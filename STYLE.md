@@ -26,6 +26,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Flower | 20 to 40 tall |
 | Tree trunk | 24 to 40 wide |
 | Mossy boulder | 50 by 36 |
+| Tall mossy boulder | 46 by 58 |
 | Small mossy stone | 31 by 22 |
 | Crystal cluster | 24 by 30 |
 | Rare forest flower | 39 by 59 |
