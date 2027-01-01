@@ -38,4 +38,5 @@ for n,x,y in T:
 day=np.asarray(g.convert('RGB')).astype(float)
 if sys.argv[1]=='day':Image.fromarray((day*np.array([.97,.93,.90])+np.array([6,3,2])).clip(0,255).astype('uint8')).save('big-day.png')
 G=np.asarray(glow).astype(float);gl=G[...,:3]*(G[...,3:]/255);def_b=lambda k:np.asarray(Image.fromarray(gl.astype('uint8')).filter(ImageFilter.GaussianBlur(k))).astype(float)
-L=np.array([.43,.28,.52])+def_b(34)/255*3.2+def_b(12)/255*1.2;n=day*np.minimum(L,1.15)+gl*.55+def_b(5)*.55;if sys.argv[1]=='night':Image.fromarray(n.clip(0,255).astype('uint8')).save('big-night.png')
+L=np.array([.43,.28,.52])+def_b(34)/255*3.2+def_b(12)/255*1.2;n=day*np.minimum(L,1.15)+gl*.55+def_b(5)*.55
+if sys.argv[1]=='night':Image.fromarray(n.clip(0,255).astype('uint8')).save('big-night.png')
