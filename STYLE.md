@@ -30,7 +30,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Crystal cluster | 24 by 30 |
 | Rare forest flower | 39 by 59 |
 | Common forest flower | 18 by 27 |
-| Fallen log | about 60 by 28 |
+| Fallen log | 66 by 38 |
 | Forest tree | about 112 by 168 |
 | Small cottage | up to 176 by 176 |
 | Portrait | 112 by 112, head and shoulders |
