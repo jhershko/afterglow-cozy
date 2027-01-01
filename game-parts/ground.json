@@ -1,0 +1,15 @@
+{
+ "grass": ["#4c6b44", "#6b9347", "#7da64a", "#8fb851", "#a9cc66", "#cbe08a"],
+ "path":  ["#a06f5c", "#c4936f", "#dcb084", "#e9c497", "#f4d8ae"],
+ "stone": ["#6f5263", "#97798a", "#b899a2", "#d3bab6", "#ecdccf"],
+ "bank":  ["#4a3048", "#7a5150", "#98695a", "#b58468"],
+ "water": ["#33708f", "#3b90ab", "#45adbf", "#5fc7cb", "#97ddd3", "#dbf6e4"],
+ "speck": ["#fff6e6", "#ffc3dc"],
+ "tufts": 0.5,
+ "tallTufts": 0.5,
+ "specks": 0.3,
+ "pathStones": 0.5,
+ "shoreStones": 0.5,
+ "ripples": 0.55,
+ "bankHeight": 6
+}
