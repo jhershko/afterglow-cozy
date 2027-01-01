@@ -27,7 +27,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Tree trunk | 24 to 40 wide |
 | Mossy boulder | 50 by 36 |
 | Small mossy stone | 31 by 22 |
-| Crystal cluster | about 30 by 38 |
+| Crystal cluster | 24 by 30 |
 | Fallen log | about 60 by 28 |
 | Forest tree | about 112 by 168 |
 | Small cottage | up to 176 by 176 |
