@@ -31,8 +31,8 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Rare forest flower | 39 by 59 |
 | Common forest flower | 18 by 27 |
 | Fallen log | 66 by 38 |
-| Small forest tree | 88 by 113 |
-| Large forest tree | about 130 by 176 |
+| Young forest tree | about 50 by 80 |
+| Mature forest tree | about 130 by 176 |
 | Small cottage | up to 176 by 176 |
 | Portrait | 112 by 112, head and shoulders |
 
