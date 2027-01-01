@@ -29,8 +29,9 @@ The grid is listed for each item. A smaller grid means bigger, chunkier blocks.
 2. Crystal cluster (done and approved): 24 wide and 30 tall on a 40 by 40 grid. Three to five crystals growing from a small rock, in pink and lilac with mint highlights.
 3. Forest flower (done and approved): 39 wide and 67 tall on an 80 by 80 grid. Claude shortened the stem to 59 tall. A small common flower (18 by 27 on a 40 by 40 grid) is done too. One whimsical flower that could only grow somewhere magical, with a stem and leaves.
 4. Fallen log (done and approved): 66 wide and 38 tall on an 80 by 80 grid. Lying on its side, with rings showing at one end, moss, and a couple of tiny mushrooms.
-5. Mature forest tree: on a grid 144 wide and 192 tall, about 130 wide and 176 tall. The same tree as the approved picture (`art/forest/tree-mature-1-temporary.png`), drawn bigger with more detail: thick twisted trunk, spreading roots, moss, full rounded top in deep teal green. The approved one is 88 by 113 and is used until the bigger one is ready.
-6. Young forest tree: on a grid 72 wide and 96 tall, about 50 wide and 80 tall. Clearly younger: slim smooth trunk, tiny roots, a few small leaf clumps in lighter, fresher green. No moss, twists or hollow.
+5. Mature forest tree (done and approved): 136 wide and 176 tall on a 150 by 200 grid.
+6. Young forest tree (done and approved): 66 wide and 98 tall on a 90 by 120 grid.
+7. Next, more versions for variety, same sizes and grids as the originals: a second young tree, a second mature tree, crystals in mint, crystals in gold, and a second boulder.
 
 HOW WE'LL WORK
 Make one picture at a time, then stop and wait for me. I'll tell you what to change or say "next." Once I approve an item, I may ask for two more versions of it, so the forest doesn't look repetitive. Keep those the same size and style, with a different shape. If anything is unclear, ask me before drawing.
