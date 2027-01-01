@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afterglow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="art/flowers/tulip-pink.png">
+<style>
+@font-face{font-family:"Sansita Swashed";font-weight:700;src:url(game/fonts/sansita-swashed-700.woff2)}
+@font-face{font-family:Delius;src:url(game/fonts/delius.woff2)}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#ffc2cf;color:#4f1236;font:17px/1.45 Delius,Verdana,sans-serif}
+#view{display:block;width:100vw;height:100vh;outline:0}
+#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#ffc2cf}
+h1{font:700 64px/1 "Sansita Swashed",Georgia,serif;margin:0;color:#a81f4c}
+#loading p{margin:12px 0 0}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #d92f63;outline-offset:2px}
+#debug-open{position:fixed;right:16px;top:14px;background:#ffd9d6;padding:5px 18px 7px;border-radius:5px 18px}
+#debug{position:fixed;right:16px;top:60px;width:300px;box-sizing:border-box;background:#ffd9d6;padding:16px 20px 18px;border-radius:6px 30px}
+#debug[hidden]{display:none}
+#debug label{display:flex;justify-content:space-between}
+#debug input{width:100%;accent-color:#d92f63;margin:4px 0 14px}
+#copy{background:#d92f63;color:#fff6e6;padding:7px 18px 9px;border-radius:5px 18px}
+#debug p{margin:12px 0 0;color:#7d2f58;font-size:15px}
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" role="img" aria-label="A faerie walking through an enchanted valley"></canvas>
+<button id="debug-open" aria-expanded="false" aria-controls="debug">Debug</button>
+<section id="debug" aria-label="Debug menu" hidden>
+  <label for="zoom">Zoom <output for="zoom"></output></label><input id="zoom" type="range">
+  <label for="walkingSpeed">Walking speed <output for="walkingSpeed"></output></label><input id="walkingSpeed" type="range">
+  <button id="copy">Copy my numbers</button>
+  <p id="smooth"></p>
+  <p id="numbers">Arrow keys or WASD to walk. Space swaps faeries. The ` key opens and closes this menu.</p>
+</section>
+<div id="loading"><div><h1>Afterglow</h1><p>Loading the valley</p></div></div>
+<script src="game-parts/ground.js"></script>
+<script src="game/land.js"></script>
+<script src="game/faerie-rig.js"></script>
+<script src="game/ground-view.js"></script>
+<script src="game/world.js"></script>
+<script src="game/debug.js"></script>
+<script src="game/main.js"></script>
+</body>
+</html>

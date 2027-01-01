@@ -1,0 +1,11 @@
+{
+ "about": "Numbers you can tune. Distances are game pixels, times are seconds. The debug menu changes the first two while you play.",
+ "zoom": 960,
+ "walkingSpeed": 110,
+ "startAs": "her",
+ "cameraEaseSeconds": 0.11,
+ "cameraLooksAbove": 30,
+ "feet": {"halfWidth": 8, "halfDepth": 3},
+ "ground": {"piece": 512, "painters": 2, "waterPictures": 24, "waterSeconds": 3.6},
+ "debug": {"zoom": [480, 1600, 20], "walkingSpeed": [40, 300, 5]}
+}

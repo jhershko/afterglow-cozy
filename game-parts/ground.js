@@ -73,4 +73,4 @@ function tiles(rows,kind,size=32){
  const wt=u=>[.5*(.5-u)**2,.75-u*u,.5*(.5+u)**2];     // soft weights, so corners come out round
  return(x,y)=>{const X=x/size-.5+(noise(x/46,y/40,71)-.5)*.34,Y=y/size-.5+(noise(x/44,y/42,72)-.5)*.34,a=Math.round(X),b=Math.round(Y),p=wt(X-a),q=wt(Y-b);let s=0;for(let j=0;j<3;j++)for(let i=0;i<3;i++)s+=at(a+i-1,b+j-1)*p[i]*q[j];return s*size}}
 root.AfterglowGround={painter,tiles,noise,hash};
-})(typeof module!=='undefined'?module.exports:window);
+})(typeof module!=='undefined'?module.exports:self);

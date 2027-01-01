@@ -30,7 +30,7 @@ forest|=(xx-118)*.62+(8-yy)>9+n1*6+n2*2                       # the northeast co
 forest&=~(np.hypot((xx-125)/9,(yy-14)/8)+n2*.3<1)            # except the clearing at the misty forest
 lake=np.hypot((xx-151)/7.5,(yy-96)/6.5)+n2*.25<1
 sd=dist(stream); water=lake|(sd<2.1+n2*.8)
-fall=(np.hypot(xx-11.5,(yy-7.5))<3.4)&(sd<3.2)
+sd=np.minimum(sd,dist(D['riverAboveFall']));water|=sd<2.1;fall=(abs(xx-11)<2.3)&(yy>3)&(yy<9.6)
 pd=np.full((gh,gw),99.)
 for P in paths.values():pd=np.minimum(pd,dist(P))
 path=pd<1.15+n2*.6
