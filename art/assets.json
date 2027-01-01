@@ -13,6 +13,46 @@
       {"name": "Blossom cottage", "file": "art/village/cottage-blossom.png", "glow": "art/village/cottage-blossom-glow.png"},
       {"name": "Toadstool cottage", "file": "art/village/cottage-toadstool.png", "glow": "art/village/cottage-toadstool-glow.png"},
       {"name": "Acorn cottage", "file": "art/village/cottage-acorn.png", "glow": "art/village/cottage-acorn-glow.png"}]},
+    {"title": "Places in the valley", "note": "Landmarks from the approved map. The three entrances lead to separate areas that come later.", "items": [
+      {"name": "Great blossom tree", "file": "art/valley/blossom-tree-great.png", "glow": "art/valley/blossom-tree-great-glow.png"},
+      {"name": "Misty forest entrance", "file": "art/valley/entrance-misty-forest.png", "glow": "art/valley/entrance-misty-forest-glow.png"},
+      {"name": "Firefly hollow entrance", "file": "art/valley/entrance-firefly-hollow.png", "glow": "art/valley/entrance-firefly-hollow-glow.png"},
+      {"name": "Royal lake entrance", "file": "art/valley/entrance-royal-lake.png", "glow": "art/valley/entrance-royal-lake-glow.png"},
+      {"name": "Waterfall, 1 of 12 pictures", "file": "art/valley/waterfall-01.png"},
+      {"name": "Valley gate, closed", "file": "art/valley/valley-gate.png", "glow": "art/valley/valley-gate-glow.png"},
+      {"name": "Bridge, left to right", "file": "art/valley/bridge-across.png"},
+      {"name": "Bridge, up and down", "file": "art/valley/bridge-updown.png"}]},
+    {"title": "Village and meadow flowers", "note": "Small, like the misty forest flower.", "items": [
+      {"name": "Tulip pink", "file": "art/flowers/tulip-pink.png", "glow": "art/flowers/tulip-pink-glow.png"},
+      {"name": "Tulip yellow", "file": "art/flowers/tulip-yellow.png", "glow": "art/flowers/tulip-yellow-glow.png"},
+      {"name": "Tulip white", "file": "art/flowers/tulip-white.png", "glow": "art/flowers/tulip-white-glow.png"},
+      {"name": "Daisy pink", "file": "art/flowers/daisy-pink.png", "glow": "art/flowers/daisy-pink-glow.png"},
+      {"name": "Daisy white", "file": "art/flowers/daisy-white.png", "glow": "art/flowers/daisy-white-glow.png"},
+      {"name": "Spire gold", "file": "art/flowers/spire-gold.png", "glow": "art/flowers/spire-gold-glow.png"},
+      {"name": "Spire pink", "file": "art/flowers/spire-pink.png", "glow": "art/flowers/spire-pink-glow.png"},
+      {"name": "Spire mint", "file": "art/flowers/spire-mint.png", "glow": "art/flowers/spire-mint-glow.png"},
+      {"name": "Peony coral", "file": "art/flowers/peony-coral.png", "glow": "art/flowers/peony-coral-glow.png"},
+      {"name": "Peony blush", "file": "art/flowers/peony-blush.png", "glow": "art/flowers/peony-blush-glow.png"},
+      {"name": "Bell butter", "file": "art/flowers/bell-butter.png", "glow": "art/flowers/bell-butter-glow.png"},
+      {"name": "Bell pink", "file": "art/flowers/bell-pink.png", "glow": "art/flowers/bell-pink-glow.png"},
+      {"name": "Meadow coral", "file": "art/flowers/meadow-coral.png", "glow": "art/flowers/meadow-coral-glow.png"},
+      {"name": "Meadow gold", "file": "art/flowers/meadow-gold.png", "glow": "art/flowers/meadow-gold-glow.png"},
+      {"name": "Meadow white", "file": "art/flowers/meadow-white.png", "glow": "art/flowers/meadow-white-glow.png"},
+      {"name": "Meadow pink", "file": "art/flowers/meadow-pink.png", "glow": "art/flowers/meadow-pink-glow.png"}]},
+    {"title": "Pond plants", "note": "Grass, paths and water have no pictures. game-parts/ground.js paints them.", "items": [
+      {"name": "Water lily pink", "file": "art/pond/water-lily-pink.png", "glow": "art/pond/water-lily-pink-glow.png"},
+      {"name": "Water lily white", "file": "art/pond/water-lily-white.png", "glow": "art/pond/water-lily-white-glow.png"},
+      {"name": "Lily pad large", "file": "art/pond/lily-pad-large.png"},
+      {"name": "Lily pad small", "file": "art/pond/lily-pad-small.png"},
+      {"name": "Cattails", "file": "art/pond/cattails.png"}]},
+    {"title": "Lamp posts, pick one", "note": "Three options.", "items": [
+      {"name": "A Bellflower", "file": "art/village/lamp-options/lamp-bellflower.png", "glow": "art/village/lamp-options/lamp-bellflower-glow.png"},
+      {"name": "B Firefly jar", "file": "art/village/lamp-options/lamp-firefly-jar.png", "glow": "art/village/lamp-options/lamp-firefly-jar-glow.png"},
+      {"name": "C Blossom bud", "file": "art/village/lamp-options/lamp-blossom-bud.png", "glow": "art/village/lamp-options/lamp-blossom-bud-glow.png"}]},
+    {"title": "Blossom trees", "note": "Pink versions of the forest trees, for the valley.", "items": [
+      {"name": "Mature", "file": "art/valley/tree-blossom-1.png"},
+      {"name": "Forked", "file": "art/valley/tree-blossom-forked-1.png"},
+      {"name": "Young", "file": "art/valley/tree-blossom-young-1.png"}]},
     {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Mature tree", "file": "art/forest/tree-mature-1.png"},
@@ -38,5 +78,5 @@
       {"name": "Lace up boots", "file": "art/faerie-1/shoes/boots-front.png"},
       {"name": "Petal boots", "file": "art/faerie-1/shoes/petalboots-front.png"}]}
   ],
-  "still_needed": ["Lamp post", "Village flowers", "Pond, paths and grass"]
+  "still_needed": ["Your lamp post pick", "Gemini versions of the flowers and entrances (optional)"]
 }

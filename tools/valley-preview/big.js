@@ -1,0 +1,6 @@
+const fs=require('fs'),A=require('/home/claude/ground/ground.js').AfterglowGround,C=require('/home/claude/ground/ground.json'),p=A.painter(C);
+const W=1560,H=960,seg=P=>(x,y)=>{let m=1e9;for(let i=1;i<P.length;i++){const[a,b]=P[i-1],[c,d]=P[i],X=c-a,Y=d-b,t=Math.max(0,Math.min(1,((x-a)*X+(y-b)*Y)/(X*X+Y*Y)));m=Math.min(m,Math.hypot(x-a-X*t,y-b-Y*t))}return m};
+const cm=P=>{const o=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let k=0;k<10;k++){const t=k/10,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)])}}o.push(P.at(-1));return o};
+const R=seg(cm([[250,262],[262,330],[300,430],[322,560],[330,660],[420,770],[600,815],[800,820],[1050,820],[1300,850],[1600,900]]));
+const P=[[[120,598],[180,590],[322,592],[520,590],[690,560],[780,500]],[[690,560],[900,590],[1000,560],[1120,440],[1180,360]],[[900,590],[1100,640],[1260,640],[1340,620]],[[900,590],[850,680],[840,800],[850,930],[1000,930]],[[1000,930],[1100,935]]].map(q=>seg(cm(q)));
+const r=p.paint(0,0,W,H,{water:(x,y)=>R(x,y)-66,path:(x,y)=>Math.min(...P.map(f=>f(x,y)))-32});fs.writeFileSync('big.raw',Buffer.from(r.data.buffer));

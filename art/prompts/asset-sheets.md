@@ -1,0 +1,79 @@
+# Gemini requests: asset sheets
+
+Several things in one picture, so more art gets done for each Gemini picture. Small things go six to a sheet, medium things two, and big things get a picture of their own, because Gemini has only so much detail to spread around.
+
+How it works:
+1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/scene-day.png` for the look.
+2. Paste "The rules" and then that sheet's list, in one message.
+3. Give the result to Claude. Claude cuts it apart with `tools/split_sheet.py`, cleans each piece, and makes the night glow.
+
+If one thing on a sheet is weak, ask Gemini: "Redo only the daisy. Keep everything else exactly the same."
+
+The lamp post on sheet 3 is the firefly jar until the owner picks. The great blossom tree and the waterfall stay with Claude: the tree is too big for Gemini's pixels, and the waterfall moves.
+
+## The rules
+
+```
+I'm making a cozy pixel art game about small faeries in an enchanted valley. The first picture is a sheet of rough drafts on a flat blue background. The second shows the game's look.
+
+Redraw every item on the sheet as finished art. Same number of items, each in the same spot, at the same size, facing the same way, standing on the same ground line. Make each one prettier and more detailed than my draft, with its own personality. Don't just copy the draft.
+
+Rules for the whole sheet:
+- Real pixel art. Use the same square pixels as the draft, all one size, on one grid, for every item. No blur, no smooth edges, no half pixels.
+- A complete dark outline, one pixel thick, around every item, with no gaps, tinted to match what it surrounds (dark berry on pink, dark teal green on leaves, plum brown on wood). Never black.
+- About six shades for each color. Light comes from the upper left. Shadows lean berry, highlights lean warm cream.
+- Plain daylight. No glow, no sparkles, no shadow on the ground.
+- Flat #0000ff background everywhere, also between leaves and through openings. Keep a wide blue gap between items so nothing touches.
+- No text, labels, borders, grid lines or extra items.
+```
+
+## Sheet 1: village flowers (`1-flowers.png`)
+
+```
+This sheet has six small flowers on a 128 by 128 pixel grid, each about 18 to 30 pixels wide and 24 to 28 tall. The bloom is the star, and each needs its own clear shape.
+Top row, left to right: 1. a pink tulip. 2. a little clump of three white daisies. 3. a golden flower spire, like a small lupine.
+Bottom row: 4. a round, ruffled coral peony. 5. an arching stem with three butter yellow bellflowers. 6. a low patch of tiny pink meadow flowers in grass.
+```
+
+## Sheet 2: pond plants (`2-pond.png`)
+
+```
+This sheet has four pond plants on a 128 by 128 pixel grid, seen from above at an angle.
+Top row, left to right: 1. a pink water lily open on its leaf. 2. a large lily pad with a notch.
+Bottom row: 3. a stand of cattails. 4. a small lily pad with a notch.
+```
+
+## Sheet 3: gate and lamp post (`3-gate-and-lamp.png`)
+
+```
+This sheet has two items on a 256 by 256 pixel grid.
+Left: 1. the closed gate of the valley. Two old, living trees curve together into an arch with leaves and pink blossoms, around tall wooden double doors with a big heart-shaped leaf carved across both. Small plain black hinges. Welcoming, not scary.
+Right: 2. a crooked twig lamp post with a glass jar of fireflies hanging from it.
+```
+
+## Sheet 4: bridges (`4-bridges.png`)
+
+```
+This sheet has two wooden bridges on a 341 by 341 pixel grid, both seen from above at an angle, made of the same warm wood.
+Left: 1. a bridge that is walked from left to right, with one railing of twisted living branches along the far side only and none along the near side.
+Right: 2. a bridge that is walked from bottom to top, with railings of twisted living branches along both sides.
+Keep the walking surface of each one clear and flat.
+```
+
+## Sheet 5: misty forest entrance (`5-misty-forest.png`)
+
+```
+This sheet has one big item on a 341 by 341 pixel grid: the way in to a misty forest. Two ancient trees lean together into an archway. Through it you only see darkness, faint tree trunks and bands of pale mist. Moss, hanging vines, tiny mint mushrooms and periwinkle flowers at the roots. Draw only the entrance, not the forest beyond it.
+```
+
+## Sheet 6: firefly hollow entrance (`6-firefly-hollow.png`)
+
+```
+This sheet has one big item on a 341 by 341 pixel grid: the way in to a firefly hollow. An old tree grows on top of a mound, and its thick roots frame a round, very dark opening big enough to walk into. A few fireflies float in the dark. Golden mushrooms and moss at the roots. Draw only the entrance, not the hollow inside it.
+```
+
+## Sheet 7: royal lake entrance (`7-royal-lake.png`)
+
+```
+This sheet has one big item on a 256 by 256 pixel grid: the way in to a royal lake. A pale stone archway with two pillars, a pink water lily crown with a teal gem at the top, moss and small white flowers, and three low steps. The opening is filled with soft, glowing teal mist. Draw only the archway, not the lake beyond it.
+```

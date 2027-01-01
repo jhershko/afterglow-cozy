@@ -23,7 +23,17 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Ground tile | 32 by 32 |
 | Faerie | about 54 tall without wings, inside a 64 wide by 80 tall frame, feet 4 pixels above the bottom |
 | Firefly | 6 tall, not counting its glow |
-| Flower | 20 to 40 tall |
+| Flower | 18 to 28 wide, 24 to 28 tall |
+| Lamp post | about 50 by 95 |
+| Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
+| Great blossom tree | 503 by 437 |
+| Misty forest entrance | 284 by 248 |
+| Firefly hollow entrance | 268 by 255 |
+| Royal lake entrance | 189 by 228 |
+| Waterfall | 244 by 208, 12 pictures that repeat |
+| Valley gate | 190 by 150 |
+| Bridge, left to right | 184 by 128, walk on 4,33 to 180,97; draw the -front picture over the faeries |
+| Bridge, up and down | 104 by 176, walk on 16,24 to 88,164; draw the -front picture over the faeries |
 | Tree trunk | 24 to 40 wide |
 | Mossy boulder | 50 by 36 |
 | Tall mossy boulder | 46 by 58 |
