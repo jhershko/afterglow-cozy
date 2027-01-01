@@ -3,7 +3,7 @@
 Several things in one picture, so more art gets done for each Gemini picture. Small things go six to a sheet, medium things two, and big things get a picture of their own, because Gemini has only so much detail to spread around.
 
 How it works:
-1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/scene-day.png` for the look.
+1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/valley-day.png` for the look.
 2. Paste "The rules" and then that sheet's list, in one message.
 3. Give the result to Claude. Claude cuts it apart with `tools/split_sheet.py`, cleans each piece, and makes the night glow.
 
