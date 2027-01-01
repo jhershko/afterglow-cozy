@@ -34,6 +34,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Fallen log | 66 by 38 |
 | Young forest tree | 66 by 98 |
 | Mature forest tree | 136 by 176 |
+| Forked mature tree | 142 by 176 |
 | Small cottage | up to 176 by 176 |
 | Portrait | 112 by 112, head and shoulders |
 

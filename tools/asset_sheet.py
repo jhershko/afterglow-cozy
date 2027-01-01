@@ -29,7 +29,7 @@ open('prototypes/asset-sheet.html','w').write(f'''<!DOCTYPE html>
 <style>
 *{{box-sizing:border-box;min-width:0}}
 body{{margin:0;background:#ffd9d6;color:#4f1236;font:17px/1.45 Delius,Verdana,sans-serif;color-scheme:light;overflow-x:clip}}
-header,section{{max-width:1830px;margin:auto;padding:0 24px}}
+header,section{{max-width:1980px;margin:auto;padding:0 24px}}
 header{{padding-block:34px 6px}}
 h1,h2{{font-family:"Sansita Swashed",Georgia,serif;font-weight:400;line-height:1.1;margin:0}}
 h1{{font-size:52px}}h2{{font-size:36px}}
@@ -43,7 +43,7 @@ img{{image-rendering:pixelated;height:auto}}
 figcaption{{border-top:9px solid #8abb48;height:112px;padding:10px 12px 0;min-width:154px}}
 figcaption b{{display:block}}figcaption span{{display:block;font-size:14px;color:#7d2f58;overflow-wrap:anywhere}}
 #night{{max-width:none;background:#2d1338;color:#ffdfe2;margin-top:30px;padding-block:38px 20px}}
-#night>*{{max-width:1782px;margin-inline:auto}}#night p{{margin-top:6px}}#night .shelf{{margin-top:26px}}
+#night>*{{max-width:1932px;margin-inline:auto}}#night p{{margin-top:6px}}#night .shelf{{margin-top:26px}}
 #night figcaption{{border-color:#4f3a3c;height:74px}}
 #night div>div,#night figure>div{{position:relative;width:max-content}}#night img{{display:block}}
 .glow{{position:absolute;left:14px;top:0;filter:drop-shadow(0 0 5px #ffc6ee) drop-shadow(0 0 16px #ff9fe0)}}

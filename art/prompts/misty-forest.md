@@ -32,7 +32,7 @@ The grid is listed for each item. A smaller grid means bigger, chunkier blocks.
 5. Mature forest tree (done and approved): 136 wide and 176 tall on a 150 by 200 grid.
 6. Young forest tree (done and approved): 66 wide and 98 tall on a 90 by 120 grid.
 7. More versions (done and approved): a second young tree, crystals in mint, crystals in gold, a tall boulder, and the same mature tree with a hollow.
-8. Forked mature tree: the design is approved at 92 wide and 114 tall on a 96 by 128 grid, with colors matched to the first mature tree. Still wanted: the same tree redrawn on a 150 by 200 grid, about 140 wide and 176 tall.
+8. Forked mature tree (done and approved): 142 wide and 176 tall.
 
 HOW WE'LL WORK
 Make one picture at a time, then stop and wait for me. I'll tell you what to change or say "next." Once I approve an item, I may ask for two more versions of it, so the forest doesn't look repetitive. Keep those the same size and style, with a different shape. If anything is unclear, ask me before drawing.

@@ -12,7 +12,7 @@
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Mature tree", "file": "art/forest/tree-mature-1.png"},
       {"name": "Mature tree with a hollow", "file": "art/forest/tree-mature-1-hollow.png"},
-      {"name": "Forked tree, bigger one coming", "file": "art/forest/tree-forked-1.png"},
+      {"name": "Forked tree", "file": "art/forest/tree-forked-1.png"},
       {"name": "Young tree 1", "file": "art/forest/tree-young-1.png"},
       {"name": "Young tree 2", "file": "art/forest/tree-young-2.png"}]},
     {"title": "Stone and wood", "items": [
@@ -33,5 +33,5 @@
       {"name": "Lace up boots", "file": "art/faerie-1/shoes/boots-front.png"},
       {"name": "Petal boots", "file": "art/faerie-1/shoes/petalboots-front.png"}]}
   ],
-  "still_needed": ["Forked tree at full size", "Cottage", "Lamp post", "Village flowers", "Pond, paths and grass"]
+  "still_needed": ["Cottage", "Lamp post", "Village flowers", "Pond, paths and grass"]
 }
