@@ -8,6 +8,9 @@
       {"name": "Him, front", "file": "art/faerie-2/front.png", "wings": "art/faerie-2/wings/front.png"},
       {"name": "Him, side", "file": "art/faerie-2/side.png", "wings": "art/faerie-2/wings/side.png"},
       {"name": "Him, back", "file": "art/faerie-2/back.png", "wings": "art/faerie-2/wings/back.png", "over": true}]},
+    {"title": "Cottages", "note": "Each player picks one to start. All are the same size, with the door in the same place.", "items": [
+      {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
+      {"name": "Blossom cottage", "file": "art/village/cottage-blossom.png", "glow": "art/village/cottage-blossom-glow.png"}]},
     {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Mature tree", "file": "art/forest/tree-mature-1.png"},
@@ -33,5 +36,5 @@
       {"name": "Lace up boots", "file": "art/faerie-1/shoes/boots-front.png"},
       {"name": "Petal boots", "file": "art/faerie-1/shoes/petalboots-front.png"}]}
   ],
-  "still_needed": ["Three starting cottages: Blossom, Toadstool, Acorn", "Lamp post", "Village flowers", "Pond, paths and grass"]
+  "still_needed": ["Toadstool cottage", "Acorn cottage", "Lamp post", "Village flowers", "Pond, paths and grass"]
 }

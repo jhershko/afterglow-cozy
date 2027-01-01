@@ -10,6 +10,8 @@ def load(i):
     w=Image.open(i['wings']).convert('RGBA').crop((0,0,108,96));b=Image.new('RGBA',(108,96));b.paste(m,(54-m.width//2,84-m.height))
     o=Image.alpha_composite(b,w) if i.get('over') else Image.alpha_composite(w,b);return o.crop(o.getbbox()[:1]+(o.getbbox()[1],o.getbbox()[2],84)),m.size
 def fig(im,name,small='',cls=''):return f'<figure{cls}><img src="{uri(im)}" width="{im.width*K}" alt="{html.escape(name)}"><figcaption><b>{html.escape(name)}</b>{small}</figcaption></figure>'
+def tint(g):                                                             # each thing glows in the color of its own lit parts
+    p=[q[:3] for q in g.getdata() if q[3]];return '#%02x%02x%02x'%tuple(sum(c)//len(p) for c in zip(*p))
 body='';night='';count=0
 for s in D['sections']:
     f=''
@@ -18,7 +20,7 @@ for s in D['sections']:
         f+=fig(im,i['name'],f'<span>{h} tall</span>' if only else f'<span>{w} by {h}</span><span>{html.escape(i["file"].replace("art/",""))}</span>')
         if 'glow' in i:
             a=i and im.getchannel('A');dark=ImageChops.multiply(im.convert('RGB'),Image.new('RGB',im.size,'#6b4488')).convert('RGBA');dark.putalpha(a)
-            g=Image.open(i['glow']).convert('RGBA');night+=f'<figure><div><img src="{uri(dark)}" width="{im.width*K}" alt="{html.escape(i["name"])} at night"><img class="glow" src="{uri(g)}" width="{im.width*K}" alt=""></div><figcaption><b>{html.escape(i["name"])}</b></figcaption></figure>'
+            g=Image.open(i['glow']).convert('RGBA');night+=f'<figure><div><img src="{uri(dark)}" width="{im.width*K}" alt="{html.escape(i["name"])} at night"><img class="glow" style="--g:{tint(g)}" src="{uri(g)}" width="{im.width*K}" alt=""></div><figcaption><b>{html.escape(i["name"])}</b></figcaption></figure>'
     body+=f'<section><h2>{html.escape(s["title"])}</h2>'+(f'<p>{html.escape(s["note"])}</p>' if 'note' in s else '')+f'<div class="shelf">{f}</div></section>'
 need=''.join(f'<li>{html.escape(n)}</li>' for n in D['still_needed'])
 open('prototypes/asset-sheet.html','w').write(f'''<!DOCTYPE html>
@@ -46,10 +48,7 @@ figcaption b{{display:block}}figcaption span{{display:block;font-size:14px;color
 #night>*{{max-width:1932px;margin-inline:auto}}#night p{{margin-top:6px}}#night .shelf{{margin-top:26px}}
 #night figcaption{{border-color:#4f3a3c;height:74px}}
 #night div>div,#night figure>div{{position:relative;width:max-content}}#night img{{display:block}}
-.glow{{position:absolute;left:14px;top:0;filter:drop-shadow(0 0 5px #ffc6ee) drop-shadow(0 0 16px #ff9fe0)}}
-#night figure:nth-child(1) .glow,#night figure:nth-child(3) .glow{{filter:drop-shadow(0 0 5px #9dffd0) drop-shadow(0 0 16px #5fe0b0)}}
-#night figure:nth-child(4) .glow{{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 16px #ffb03b)}}
-#night figure:nth-child(n+5) .glow{{filter:drop-shadow(0 0 5px #c9d4ff) drop-shadow(0 0 16px #8ea4ff)}}
+.glow{{position:absolute;left:14px;top:0;filter:drop-shadow(0 0 5px var(--g)) drop-shadow(0 0 16px var(--g))}}
 ul{{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 34px}}li{{border-bottom:3px solid #d92f63;padding-bottom:2px}}
 #need{{padding-bottom:60px}}
 </style></head><body>
