@@ -120,7 +120,7 @@ THE PIXELS
 
 Both came back exactly on the grid and passed the check. `tools/great_tree.py` builds the tree. The blossom clumps are the template for redoing the mature trees later: the same kind of clumps in green, on a simple trunk.
 
-## Royal lake lotus, calm version
+## Royal lake lotus, calm version, done (Jan 1)
 
 Same setup: a new chat, `calm-style.png`, then `palette.png`.
 
@@ -200,7 +200,7 @@ Redrawing our draft kept too much of it. What worked: first a picture with four 
 
 ## Sheet 7: royal lake entrance, done
 
-Made by `tools/gemini_lotus.py` straight from the page of four ideas (`art/source/gemini/7-royal-lake-ideas.png`), which had more detail than the game needs. No finished version from Gemini was needed.
+Made by `tools/gemini_lotus.py` straight from the page of four ideas (`art/source/gemini/7-royal-lake-ideas.png`). Replaced later by the calm version.
 
 ## Sheet 8: lamp post (`8-lamp.png`)
 

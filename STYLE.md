@@ -29,7 +29,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Great blossom tree | 503 by 437 |
 | Misty forest entrance | 1500 by 330, starting at the top edge of the map: our own trees grown taller and recolored, a dark empty floor, simple mushrooms that glow at night; both ends fade into ordinary trees. Banks of fog (`tools/fog.py`, "banks" in `game/things.json`) drift over the line where its floor meets the grass |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
-| Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
+| Royal lake entrance | 243 by 212, one giant lotus with a misty doorway and a lily pad to step onto; the petals glow at night |
 | Waterfall | 244 by 208, 12 pictures that repeat |
 | Valley gate | part of a cliff 344 wide and about 1,160 tall against the map's left edge, cut into 7 pictures. Doors 86 by 110, two lanterns |
 | Bridge, left to right | 184 by 128, walk on 4,33 to 180,97; draw the -front picture over the faeries |
@@ -131,6 +131,8 @@ The cottages are the standard. What sets them apart from art that looks like AI,
 4. **Patches, not specks.** Few colors, in patches big enough to see. No stray single pixels.
 5. **Clear light.** One light side, one dark side, bright highlights, warm color. Not an even gray-green haze.
 6. **A clear outline** and a shape you'd recognize filled in with one color.
-7. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture. The great blossom tree is the example: one trunk and four clumps of blossoms, overlapped (`tools/great_tree.py`).
+7. **Big things come from Gemini at 256 by 256, or from our own pieces.** The royal lake lotus (243 by 212) is the example for entrances.
+8. **Trunks are a few bold patches** in five browns, never fine bark lines (`tools/simple_trunks.py`).
+9. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture. The great blossom tree is the example: one trunk and four clumps of blossoms, overlapped (`tools/great_tree.py`).
 
 `tools/art_check.py` finds speckle and mush. `tools/declutter.py` cleans leaves and plants well, but it can't rescue a crowded design: that needs a new, simpler drawing.

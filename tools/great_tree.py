@@ -8,10 +8,11 @@ from scipy import ndimage as N
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/tools')
 from gemini_grid import read,unfringe,calm,trim
 from declutter import join
+from simple_trunks import simple
 LUM=np.array([.3,.59,.11]);SRC=R+'/art/source/gemini/';g=np.random.default_rng(3)
 W,H=503,437;MID=252                                   # the same size as the old tree, so it fits the same spot
 PINK=np.array([(132,38,84),(176,56,104),(216,92,128),(242,142,160),(252,186,186),(255,218,206)],float);EDGE=(84,28,66)
-b=read(SRC+'10-great-tree-blossoms.png',4);b,_=unfringe(b,[(lambda n:True,EDGE)]);lab,n=N.label(b[...,3]>0);C=[]
+b=read(SRC+'10-great-tree-blossoms-2.png',4);b,_=unfringe(b,[(lambda n:True,EDGE)]);lab,n=N.label(b[...,3]>0);C=[]
 for i,s in enumerate(N.find_objects(lab)):
     if (lab[s]==i+1).sum()>800:C.append((s[0].start//100,s[1].start,b[s]*(lab[s]==i+1)[...,None]))
 C=[c[2] for c in sorted(C,key=lambda c:c[:2])];print('clumps',[c.shape[1::-1] for c in C])
@@ -23,7 +24,8 @@ MARK=[(k!=p)&al&(k<p) for (k,al),(p,_) in zip(K,PLAIN)]
 c=np.zeros((H,W,4));gl=np.zeros((H,W,4));leaf=np.zeros((H,W),bool)
 # behind everything: the dark inside of the crown, so no daylight shows between the clumps
 yy,xx=np.mgrid[0:H,0:W].astype(float);inside=(((xx-MID)/178)**2+((yy-132)/92)**2<1)|(((xx-MID)/206)**2+((yy-178)/44)**2<1);c[inside]=(*(112,34,78),255)
-t=read(SRC+'10-great-tree-trunk.png',4);t,_=unfringe(t,[(lambda n:True,(74,34,52))]);t=calm(t,26);t,_=trim(t);th,tw=t.shape[:2];x0=MID-tw//2;c[H-th:,x0:x0+tw]=t;print('trunk',tw,th)
+t=read(SRC+'10-great-tree-trunk.png',4);t,_=unfringe(t,[(lambda n:True,(74,34,52))]);t,_=trim(t);tc=t[...,:3];green=tc[...,1]>tc[...,0]-4;heart=(np.abs(tc-np.array((76,34,66))).sum(2)<60);hy,hx=np.mgrid[0:t.shape[0],0:t.shape[1]];heart&=(abs(hx-t.shape[1]/2)<14)&(hy>112)&(hy<146)
+t=simple(t,(t[...,3]>0)&~green&~heart,patch=14,times=2);t[green|heart]=calm(t,26)[green|heart];th,tw=t.shape[:2];x0=MID-tw//2;c[H-th:,x0:x0+tw]=t;print('trunk',tw,th)
 def clump(i,x,y,dark,flip,plain):
     """Puts clump i down with its middle at x and its bottom at y. dark: how many shades darker."""
     k,al=(PLAIN if plain else K)[i];m=MARK[i]&(not plain);k,al,m=(q[:,::-1] if flip else q for q in(k,al,m));h,w=k.shape;ys,xs=np.nonzero(al);Y=ys+int(y)-h;X=xs+int(x)-w//2;ok=(Y>=0)&(Y<H)&(X>=0)&(X<W);ys,xs,Y,X=ys[ok],xs[ok],Y[ok],X[ok]
