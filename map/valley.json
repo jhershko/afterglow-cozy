@@ -45,6 +45,6 @@
  "lamps": [[76.5, 54.3], [91, 53.2], [72, 59.2], [94.6, 61.6], [79.6, 65.6], [84.2, 46.5]],
  "woods": {"depth": 9, "wobble": 9, "northeastCorner": [118, 8]},
  "villageLand": [52, 37, 124, 81],
- "walkingSpeed": 110,
+ "walkingSpeed": 150,
  "separateAreas": ["misty", "hollow", "lake"]
 }

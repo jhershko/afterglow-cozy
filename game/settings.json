@@ -1,7 +1,7 @@
 {
  "about": "Numbers you can tune. Distances are game pixels, times are seconds. The debug menu changes the first two while you play.",
- "zoom": 960,
- "walkingSpeed": 110,
+ "zoom": 980,
+ "walkingSpeed": 150,
  "startAs": "her",
  "cameraEaseSeconds": 0.11,
  "cameraLooksAbove": 30,
