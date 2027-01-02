@@ -2,6 +2,13 @@
  "about": "The approved valley layout (Jan 1, 2027). Positions are in tiles of 32 game pixels: across, then down. After changing anything here, run: node tools/valley-build/build.js (places the trees and flowers again), then python3 tools/valley-map/draw.py (redraws the map picture).",
  "size": [160, 106],
  "start": [83, 58],
+ "teleports": [
+  ["Town square", 83, 58], ["Great tree", 79.6, 37],
+  ["Misty forest", 123.5, 19.5], ["Firefly hollow", 141.5, 47.4],
+  ["Royal lake", 136, 96.4], ["Valley gate", 13, 50.6],
+  ["Flower meadow", 24, 73], ["Waterfall", 21.5, 20.3],
+  ["Village bridge", 51, 56], ["South bridge", 132.9, 79.5]
+ ],
  "places": {
   "green": [83, 58],
   "tree": [80, 33],

@@ -141,7 +141,13 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 const report = () => `${Math.round(1000 / (times.reduce((a, b) => a + b, 0) / times.length || 16))} pictures a second`;
-AfterglowDebug({settings, day, report, where: () => `tile ${Math.floor(me.x / T)}, ${Math.floor(me.y / T)}`});
+/* Jumps straight to a spot, for the debug menu. If something solid is there, it picks the nearest open ground. */
+function teleport(tx, ty) {
+  let x = tx * T, y = ty * T;
+  search: for (let r = 0; r < 200; r += 6) for (let a = 0; a < 16; a++) { const X = tx * T + Math.cos(a * Math.PI / 8) * r, Y = ty * T + Math.sin(a * Math.PI / 8) * r; if (!world.blocked(X, Y)) { x = X; y = Y; break search; } }
+  trip = null; held.clear(); Object.assign(me, {x, y, alpha: 1});
+}
+AfterglowDebug({settings, day, places: valley.teleports, teleport, report, where: () => `tile ${Math.floor(me.x / T)}, ${Math.floor(me.y / T)}`});
 window.afterglow = {me, cam, world, land, view, settings, valley, actors, day, light, glow, swap, step(dt) { const F = fit(); clock += dt; day.run(dt); move(dt); world.updateSeeThrough(dt, me.x, me.y); follow(dt, F); }, draw() { draw(fit(), clock); }, get trip() { return trip; }, get who() { return who; }};   // used by my own checks
 while (!view.ready(me.x - settings.zoom / 2, me.y - settings.zoom * .32, settings.zoom, settings.zoom * .6)) await new Promise(r => setTimeout(r, 60));
 $('#loading').remove(); screen.focus(); before = performance.now(); requestAnimationFrame(tick);

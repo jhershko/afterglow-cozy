@@ -1,5 +1,5 @@
 /* The debug menu: sliders and buttons that change the game while you play. Open it with the ` key or the Debug button. */
-window.AfterglowDebug = function ({settings, day, report, where}) {
+window.AfterglowDebug = function ({settings, day, places, teleport, report, where}) {
   const box = document.querySelector('#debug'), open = document.querySelector('#debug-open'), game = document.querySelector('#view');
   const show = v => { box.hidden = !v; open.setAttribute('aria-expanded', v); };
   const toggle = () => { show(box.hidden); game.focus(); };
@@ -21,6 +21,8 @@ window.AfterglowDebug = function ({settings, day, report, where}) {
   pause.onclick = () => { day.paused = !day.paused; showTime(); game.focus(); };
   fast.onclick = () => { day.fast = !day.fast; if (day.fast) day.paused = false; showTime(); game.focus(); };
   setInterval(() => { if (!box.hidden) showTime(); }, 100);
+  // Jump to a place. The list is "teleports" in map/valley.json.
+  for (const [name, x, y] of places) { const b = document.createElement('button'); b.textContent = name; b.onclick = () => { teleport(x, y); game.focus(); }; box.querySelector('#places').append(b); }
   const copy = box.querySelector('#copy');
   copy.onclick = async () => {
     const text = `zoom ${settings.zoom}, walking speed ${settings.walkingSpeed}, standing at ${where()}, ${day.part} at ${minutes(day.minute)}, ${report()}`;
