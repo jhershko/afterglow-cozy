@@ -27,7 +27,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lamp post | 43 by 105, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
-| Misty forest entrance | 1500 by 330, starting at the top edge of the map: our own trees grown taller and recolored, a dark empty floor, simple mushrooms that glow at night; both ends fade into ordinary trees. Banks of fog (`tools/fog.py`, "banks" in `game/things.json`) drift over the line where its floor meets the grass |
+| Misty forest entrance | no picture: the path walks off the top edge of the map. Misty versions of our trees (`tools/misty_trees.py`) take over from the ordinary ones, the ground darkens, and banks of fog lie between the trunks. Settings: `mistyForest` and `edges` in `map/valley.json`, `fog` in `game/things.json` |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 243 by 212, one giant lotus with a misty doorway and a lily pad to step onto; the petals glow at night |
 | Waterfall | 244 by 208, 12 pictures that repeat |
@@ -119,7 +119,7 @@ The fourth shade is the main color. New colors can be added; build their shades 
 An entrance never stands in the open. Dense trees close in right behind it, above it and on both sides, so it is clear where you are going. The path ends at its doorway and never shows behind it. The shapes are `forestWalls` in `map/valley.json`. There is no lake in the valley; it is only found through the lotus. Around the lotus the wall is giant water plants (`art/lake/`) instead of trees, calmer and darker than the lotus so the entrance stands out. Other special places can have their own wall plants too.
 
 ## Entrances: which way they face
-Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The hollow and the lake use the `-angled` pictures, and the gate is built in layers (tools/gemini_valley_gate.py) so its stone shows the sides you would see coming from the right. An entrance must always look like part of something bigger (a cliff, a forest, the river), never like a door leaned on the trees. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.
+Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The hollow and the lake use the `-angled` pictures, and the gate is built in layers (tools/gemini_valley_gate.py) so its stone shows the sides you would see coming from the right. Some ways out have no entrance at all: a clear path simply walks off the edge of the map, and the surroundings say where it leads. An entrance with a picture must always look like part of something bigger (a cliff, a forest, the river), never like a door leaned on the trees. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.
 
 ## One style: the cottages (Jan 1, this comes before the calm art rules below)
 

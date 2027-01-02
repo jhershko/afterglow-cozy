@@ -27,7 +27,7 @@ for (const [who, n] of [['her', 1], ['him', 2]]) for (const v of ['front', 'side
   for (const [key, f] of [[v, v], ['walk' + V, 'walk/' + v], ['wings' + V, 'wings/' + v], ['trail' + V, 'wings/trail-' + v]]) jobs.push(picture(d + f + '.png').then(i => looks[who][key] = i));
 }
 await Promise.all(jobs);
-const world = new AfterglowWorld({land, info, scenery, pictures, feet: settings.feet});
+const world = new AfterglowWorld({land, info, scenery, pictures, feet: settings.feet, edges: valley.edges});
 const rig = FaerieRig.load({data: rigData, images: looks}), actors = {her: rig.actor('her'), him: rig.actor('him')};
 const day = new AfterglowClock(timeData), light = new AfterglowLight(timeData.light), glow = new AfterglowGlow({world, pictures, settings: glowData, lamp: lampData}), flies = new AfterglowFireflies({world, land, valley, glow, settings: flyData});      // day is the time of day; clock, further down, only runs the animations
 let who = settings.startAs;
@@ -108,21 +108,12 @@ function drawFaerie() {
   if (me.alpha === 1) return a.draw(pen, null, x, y);
   veilPen.clearRect(0, 0, 160, 140); a.draw(veilPen, null, 80, 110); pen.globalAlpha = me.alpha; pen.drawImage(veil, x - 80, y - 110); pen.globalAlpha = 1;
 }
-function drawMist(time) {
-  for (const m of info.mist) {
-    const t = world.named[m.over], im = pictures['mist-wisp']; if (!t) continue;
-    // Fog banks: rows of big puffs side by side, drifting slowly. Each row goes its own way, and they thin out toward both ends.
-    for (const [r, b] of (m.banks || []).entries()) {
-      const gone = time * b.speed / b.space, first = Math.floor(gone), half = b.width / 2;
-      for (let i = -Math.ceil(half / b.space) - 1; i <= half / b.space + 1; i++) {
-        const k = i - first, x = i * b.space + (gone - first) * b.space, pic = pictures['fog-' + (1 + (((k * 7 + r * 3) % 4) + 4) % 4)], a = b.strength * Math.min(1, Math.max(0, (half - Math.abs(x)) / 160)); if (a <= 0) continue;
-        pen.globalAlpha = a; pen.drawImage(pic, Math.round(t.left + m.center[0] + x - pic.width / 2) - cam.x, Math.round(t.top + b.y + Math.sin(k * 2.1 + r) * 7 + Math.sin(time * .35 + k) * 2 - pic.height / 2) - cam.y);
-      }
-    }
-    for (let i = 0; i < m.wisps; i++) {
-      const p = (time / m.secondsAcross + i / m.wisps) % 1, x = t.left + m.center[0] + (p - .5) * m.spread[0] * 1.5, y = t.top + m.center[1] + Math.sin(i * 2.4) * m.spread[1] / 2 + Math.sin(time * .5 + i) * 3;
-      pen.globalAlpha = m.strength * Math.sin(Math.PI * p); pen.drawImage(im, Math.round(x - im.width / 2) - cam.x, Math.round(y - im.height / 2) - cam.y);
-    }
+/* One bank of fog: a row of big puffs side by side, drifting slowly. Each row goes its own way, and it thins out toward both ends. */
+function drawFog(b, r, time) {
+  const gone = time * b.speed / b.space, first = Math.floor(gone), half = b.width / 2;
+  for (let i = -Math.ceil(half / b.space) - 1; i <= half / b.space + 1; i++) {
+    const k = i - first, x = i * b.space + (gone - first) * b.space, pic = pictures['fog-' + (1 + (((k * 7 + r * 3) % 4) + 4) % 4)], a = b.strength * Math.min(1, Math.max(0, (half - Math.abs(x)) / 200)); if (a <= 0) continue;
+    pen.globalAlpha = a; pen.drawImage(pic, Math.round(info.fog.across * T + x - pic.width / 2) - cam.x, Math.round(b.y + Math.sin(k * 2.1 + r) * 7 + Math.sin(time * .35 + k) * 2 - pic.height / 2) - cam.y);
   }
   pen.globalAlpha = 1;
 }
@@ -131,8 +122,13 @@ function draw(F, time) {
   const n = day.night; glow.openLamps(day);
   const list = world.onScreen(cam.x, cam.y, F.vw, F.vh), at = world.place(list, me.x, me.y);
   for (const t of list) if (t.info.shadow) drawShadow(t.info.shadow, t.x, t.y);
-  for (let i = 0; i <= list.length; i++) { if (i === at) drawFaerie(); if (i < list.length) { const t = list[i]; pen.drawImage(world.pictureOf(t, time), t.left - cam.x, t.top - cam.y); } }
-  drawMist(time);
+  // Everything from far to near. Fog lies on the ground between the trees, so each bank gets its turn too.
+  const banks = info.fog.banks; let fog = 0; const fogBefore = y => { for (; fog < banks.length && banks[fog].y < y; fog++) if (banks[fog].y > cam.y - 60 && banks[fog].y < cam.y + F.vh + 60) drawFog(banks[fog], fog, time); };
+  for (let i = 0; i <= list.length; i++) {
+    if (i === at) { fogBefore(me.y); drawFaerie(); }
+    if (i < list.length) { const t = list[i]; fogBefore(t.sort); pen.drawImage(world.pictureOf(t, time), t.left - cam.x, t.top - cam.y); }
+  }
+  fogBefore(Infinity);
   const faerie = {actor: actors[who], x: Math.round(me.x), y: Math.round(me.y), alpha: me.alpha, at};
   flies.update(cam.x, cam.y, F.vw, F.vh, n, time, list, [faerie]);
   light.draw(pen, cam.x, cam.y, F.vw, F.vh, n, day.deep, (g, x, y, w, h) => { glow.light(g, x, y, w, h, n, time, [faerie]); flies.light(g, x, y); });

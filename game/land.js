@@ -6,7 +6,8 @@
      water(x,y)  the same for the river.
      square(x,y) the same for the stones of the town square.
      steps       the stepping stones that join each cottage to the path: where each one is, half its width and depth, and its tilt.
-     woods(x,y)  true inside the thick border woods. */
+     woods(x,y)  true inside the thick border woods.
+     mist(x,y)   how much of the misty forest there is, from 0 to 1. */
 (function (root) {
 'use strict';
 const TILE = 32, CELL = 8, FAR = 1000, BLEND = 70;            // distances are measured once on an 8 pixel grid, then blended between
@@ -81,7 +82,7 @@ function make(V) {
     }
   });
 
-  const F = V.woods, misty = V.places.misty, walls = Object.values(V.forestWalls).flat(), noTrees = Object.values(V.noTrees || {}).filter(Array.isArray);
+  const F = V.woods, walls = Object.values(V.forestWalls).flat(), noTrees = Object.values(V.noTrees || {}).filter(Array.isArray);
   const within = (w, x, y) => { let c = false; for (let i = 0, j = w.length - 1; i < w.length; j = i++) { const [a, b] = w[i], [d, e] = w[j]; if (b > y !== e > y && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
   function woods(x, y) {
     const tx = x / TILE, ty = y / TILE, n = (noise(tx / 9, ty / 9, 81) - .5) * F.wobble + (noise(tx / 4, ty / 4, 82) - .5) * 3;
@@ -90,10 +91,11 @@ function make(V) {
     const wall = walls.some(w => within(w, tx + (noise(tx / 2.2, ty / 2.2, 83) - .5) * .9, ty + (noise(tx / 2.2, ty / 2.2, 84) - .5) * .9));      // the forest drawn by hand around each entrance, so an entrance is always a gap in a wall of trees
     if (!inside && !wall) return false;
     if (noTrees.some(w => within(w, tx, ty))) return false;                      // the cliff around the valley gate
-    if (!wall && Math.hypot((tx - misty[0]) / F.mistyClearing[0], (ty - misty[1] - 2) / F.mistyClearing[1]) < 1 + n * .03) return false;      // the clearing in front of the misty forest
     return path(x, y) > 56 && water(x, y) > 34;
   }
-  return {width: W, height: H, tile: TILE, path, water, square, steps, woods};
+  /* How much of the misty forest there is at a spot: 0 none, 1 all the way. */
+  const A = V.mistyForest, mist = (x, y) => clamp((1 - Math.hypot((x / TILE - A.center[0]) / A.radius[0], (y / TILE - A.center[1]) / A.radius[1]) + (noise(x / 150, y / 110, 86) - .5) * .22) / A.mixing, 0, 1);
+  return {width: W, height: H, tile: TILE, path, water, square, steps, woods, mist};
 }
 root.AfterglowLand = {make, curve, TILE};
 })(typeof module !== 'undefined' ? module.exports : self);

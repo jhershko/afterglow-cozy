@@ -1,5 +1,5 @@
 """Gives the mature trees simpler trunks: the same shapes, but the bark is a few bold patches in five flat browns, like the great blossom tree's.
-The trees as they were are kept in art/source/trees/. usage: python3 tools/simple_trunks.py      (then run tools/misty_forest.py, which uses them)"""
+The trees as they were are kept in art/source/trees/. usage: python3 tools/simple_trunks.py      (then run tools/misty_trees.py, which uses them)"""
 import os,sys
 import numpy as np
 from PIL import Image

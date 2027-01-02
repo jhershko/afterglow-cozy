@@ -9,7 +9,7 @@ onmessage = ({data: m}) => {
   }
   const S = settings.piece, x = m.i * S, y = m.j * S;
   if (m.type === 'paint') {
-    const g = painter.paint(x, y, S, S, {path: land.path, water: land.water, square: land.square, steps: land.steps}), spots = [];
+    const g = painter.paint(x, y, S, S, {path: land.path, water: land.water, square: land.square, steps: land.steps, mist: land.mist}), spots = [];
     for (let k = 0; k < g.wet.length; k++) if (g.wet[k]) spots.push(k);
     const wet = Uint32Array.from(spots);
     postMessage({type: 'paint', i: m.i, j: m.j, picture: g.data.buffer, wet}, [g.data.buffer, wet.buffer]);

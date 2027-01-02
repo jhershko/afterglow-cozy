@@ -118,6 +118,12 @@ function painter(C){
    each(5,40,96,(x,y,k)=>{for(let Y=y-40;Y<y+40;Y++)if(wd(x,Y)>0&&wd(x,Y+H)<=0&&wd(x,Y+H-1)>0){if(k(0)<.8)fan(x,Y+1+(k(3)<.4?1:0),k,Math.round(shade(x,Y)+(k(1)-.35)*1.2),false);break}});
    for(let i=0;i<w*h;i++)if(wet[i]){const x=x0+i%w,y=y0+(i/w|0);if(wd(x,y)>0)wet[i]=0}
   }
+  /* ---------- The misty forest's floor ----------
+     The same ground, but its colors slide toward deep blue-green, a bit more with every step in, and toward the dark at the top edge of the map.
+     Neighboring steps are mixed like a checkerboard, so there is no line where it starts. */
+  if(o.mist){const Z=cols(C.mistyGround),near=cols(C.mistyPath);for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const a=o.mist(x,y);if(a<=0)continue;const i=((y-y0)*w+x-x0)*4,b=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]][y&3][x&3]/16,
+    m=Math.min(6,Math.floor(a*6+b))/6*C.mistyStrength;if(!m)continue;const l=q[i]*.3+q[i+1]*.59+q[i+2]*.11,R_=pd(x,y)<0?near:Z,k=cl((l-60)/130,0,1)*(R_.length-1),f=Math.min(R_.length-2,Math.floor(k)),t=k-f,dark=1-C.mistyDark*cl(1-y/230,0,1)*a;
+    for(let c=0;c<3;c++)q[i+c]=(q[i+c]*(1-m)+(R_[f][c]*(1-t)+R_[f+1][c]*t)*m)*dark}}
   return{data:q,wet}},
  /* color of one water pixel. t runs 0 to 1 and then repeats smoothly. n: the slow patches, from stream() */
  waterColor(x,y,d,t,wd,n){

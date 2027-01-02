@@ -1,7 +1,7 @@
 """Gives every tree, flower leaf and lake plant the cottages' greens, and the pink trees the petal roof's pinks. Also rebuilds the tops of the forked
 trees from the mature tree's own leaf clumps, and rounds the clawed tips of the roots. Shapes, sizes and light stay as they were.
 It always starts from the first versions kept in art/source/first-style, so it can be run again.
-usage: python3 tools/restyle_greens.py      (after tools/simple_trunks.py; afterward run tools/misty_forest.py, which copies these trees)"""
+usage: python3 tools/restyle_greens.py      (after tools/simple_trunks.py; afterward run tools/misty_trees.py, which copies these trees)"""
 from cottage_style import *
 def greenish(o):
     """Leaf pixels: green, teal or the navy of their shadows. Pink, brown, gold, white and lilac are left alone."""

@@ -1,5 +1,6 @@
 {
  "about": "Colors and amounts for the painted ground. Color lists go from dark to light. Amounts are from 0 to 1. short, long: how much grass of each length. clover, bloomAmount: clover and tiny flowers in the grass. grassInPath: lower means more grass growing in the dirt. petalAmount: pink petals on the path. pavingSize: how big the stones of the square are, in pixels. pavingRound: higher means rounder stones. pavingGap: how wide the gaps are. pavingMoss: moss between them. pavingTufts: tufts of grass between them. paving lists, for three kinds of stone: dark line, soft line, shaded side, main shade, light side, lightest mark. water: shadow under the bank, deep patches, main shade, then lighter toward the shore. bankHeight is in pixels.",
+ "mistyGround": ["#1f2f46", "#2c465a", "#3d6069", "#567d7c", "#7a9f92"], "mistyPath": ["#3a3350", "#5a4f6b", "#7d7186", "#a0959f"], "mistyStrength": 0.82, "mistyDark": 0.5,
  "grass": ["#3f6a4e", "#568253", "#688f55", "#7ba05c", "#8eae64", "#a5c072", "#c6d98e"],
  "earth": ["#8a5a58", "#b07f6c", "#c99a7f", "#d8ae8e", "#e4c19f", "#eed2b0"],
  "petals": ["#d9688f", "#ff9dbb", "#ffd3de"],

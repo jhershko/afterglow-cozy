@@ -24,7 +24,7 @@
   "waterfall": [[79.6, 39], [70, 34.6], [58, 28.6], [46, 23.2], [37, 20.4], [30.5, 20], [26.5, 20], [22.5, 20], [20.4, 24], [19.8, 37], [19.6, 52.8]],
   "gate": [[83, 58], [68, 57.2], [56, 56.2], [50.5, 56], [47.6, 56], [44, 56], [36, 55.6], [28, 54.4], [19.6, 52.8], [13.6, 52], [9, 51], [5.8, 49.9], [3.6, 47.4]],
   "meadow": [[31, 54.9], [28.4, 60], [26, 67], [23, 75]],
-  "misty": [[83, 58], [93.5, 49.6], [98, 43], [107, 32.6], [116.5, 24], [123.6, 18.6], [125.9, 13], [126, 8.6]],
+  "misty": [[83, 58], [93.5, 49.6], [98, 43], [107, 32.6], [116.5, 24], [123.6, 18.6], [125.5, 13.4], [126, 8], [126, 3], [126, -2]],
   "hollow": [[83, 58], [97, 58.6], [108, 57], [121, 53.6], [133, 50.8], [141, 49.6], [147.7, 49.3], [148.5, 47.2]],
   "lake": [[97, 58.6], [107, 62], [116, 66.4], [123, 71.4], [127, 76.4], [128, 80], [128, 83.5], [128, 87], [130, 89.6], [134.5, 91.2], [142, 92], [149.5, 92.6], [154.3, 93.1]],
   "east": [[123.6, 18.6], [129, 26], [134.6, 36], [138.6, 44], [141, 49.6], [139.6, 58], [135, 68], [129.6, 76.6], [128, 80]]
@@ -32,23 +32,26 @@
  "bigThings": [
   {"picture": "waterfall", "at": [11, 9.6]},
   {"picture": "blossom-tree-great", "at": [80, 32]},
-  {"picture": "entrance-misty-forest", "doorwayAt": [126, 7.6875]},
   {"picture": "valley-gate-door", "doorwayAt": [4.25, 48.15625]},
   {"picture": "entrance-firefly-hollow-angled", "doorwayAt": [148, 47.8]},
   {"picture": "entrance-royal-lake-angled", "doorwayAt": [155.94, 92.6]}
  ],
  "lamps": [[76.5, 54.3], [91, 53.2], [72, 59.2], [94.6, 61.6], [79.6, 65.6], [84.2, 46.5]],
- "woods": {"mistyClearing": [5.6, 6.2], "depth": 9, "wobble": 9, "northeastCorner": [118, 8]},
+ "woods": {"depth": 9, "wobble": 9, "northeastCorner": [118, 8]},
  "waterPlants": {"center": [155, 84], "radius": [16, 17], "bank": [[140.6, 82.4], [144.5, 80.6], [149, 79.6], [153, 78.4], [157, 77], [166, 75], [166, 93], [158, 91], [155, 88.6], [151, 87.6], [147, 86], [143.5, 85], [141, 83.6]], "front": [[155.6, 98.4], [157, 96.6], [158, 94], [166, 92], [166, 101], [157, 101]]},
  "standingTrees": [["tree-puff-1", 147.4, 46.5], ["tree-puff-1", 150.2, 46.1], ["tree-puff-1", 152.8, 46.3]],
  "forestWalls": {
   "gate": [[[-4, 18], [11, 18], [10.4, 23], [7.5, 25.6], [-4, 25.6]], [[-4, 61], [5, 60.4], [10.6, 61.6], [11.6, 66], [-4, 68]]],
   "hollow": [[[140.5, 32], [164, 30], [164, 60], [149.5, 59], [150, 53.5], [151.4, 50.6], [152.4, 48.6], [152, 46], [145.2, 45.9], [143.6, 44.4], [141.8, 40.5]]],
   "lake": [[[147.5, 70], [164, 68], [164, 76], [154, 79], [149.5, 81], [146.5, 82], [145.6, 77]], [[130, 110], [132, 98], [143, 96.4], [150, 96.6], [155, 98.6], [164, 99.4], [164, 110]]],
-  "misty": [[[92, -4], [104, -4], [104, 8.6], [100, 9.6], [94, 9]], [[148, -4], [164, -4], [164, 22], [156, 19], [151.5, 13], [148, 9.4]]]
+  "misty": [[[98, -4], [156, -4], [158, 9], [150, 11.6], [141, 12.4], [134, 11.6], [129, 12.2], [123, 12], [117, 11.4], [110, 12.2], [102, 10.4], [97, 8]]]
  },
- "noTrees": {"about": "Areas the woods leave alone, as corner points. gate: the cliff at the map's left edge and the open grass in front of it. misty: where the misty forest picture stands, and the grass in front. lake: the lotus and its water plants, right up to the map's edge.", "misty": [[103.6, -6], [148.4, -6], [148.6, 10], [150, 13], [146, 19], [100, 19], [103, 10]], "gate": [[-6, 25.6], [6, 25.6], [9.4, 26.6], [13, 29], [15.5, 33], [15.5, 56], [11, 58.6], [6, 60.6], [-6, 61.4]], "lake": [[148, 82], [151, 79.6], [156, 78], [168, 76], [168, 99], [156, 98.2], [150, 96]]},
+ "noTrees": {"about": "Areas the woods leave alone, as corner points. gate: the cliff at the map's left edge and the open grass in front of it. lake: the lotus and its water plants, right up to the map's edge.", "gate": [[-6, 25.6], [6, 25.6], [9.4, 26.6], [13, 29], [15.5, 33], [15.5, 56], [11, 58.6], [6, 60.6], [-6, 61.4]], "lake": [[148, 82], [151, 79.6], [156, 78], [168, 76], [168, 99], [156, 98.2], [150, 96]]},
  "villageLand": [52, 37, 124, 81],
  "walkingSpeed": 150,
+ "mistyForest": {"about": "Where the misty forest's trees and dark ground take over from the ordinary ones: an oval (in tiles) that is fully misty inside and mixes toward its edge. mixing: how much of the oval is the mix. mushrooms: picture number, across, down.",
+  "center": [126, -2], "radius": [29, 22.5], "mixing": 0.42,
+  "mushrooms": [[1, 122.4, 11.9], [4, 121.2, 12.5], [5, 123.4, 12.5], [2, 129.2, 13.1], [3, 130.5, 11.9], [5, 128.3, 13.6], [3, 122.6, 7.2], [4, 129.3, 6.4], [3, 113.6, 13.1], [5, 114.5, 13.4], [4, 137.2, 12.9], [5, 138, 13.3], [4, 107, 13.2]]},
+ "edges": [{"name": "edge-misty-forest", "about": "Places where a path leaves the map. line: the spot where walking on means leaving, in tiles. walkIn: which way is out. walkOut: how many pixels someone walks back in.", "line": [[123, 1.5], [129, 1.5]], "walkIn": [0, -1], "walkOut": 84}],
  "separateAreas": ["misty", "hollow", "lake"]
 }

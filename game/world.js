@@ -16,7 +16,7 @@ function inArea(points, x, y) {
 }
 
 class World {
-  constructor({land, info, scenery, pictures, feet}) {
+  constructor({land, info, scenery, pictures, feet, edges = []}) {
     this.land = land; this.info = info; this.pictures = pictures; this.feet = feet;
     this.bins = new Map(); this.large = []; this.lamps = []; this.entrances = []; this.named = {};
     this.gw = Math.ceil(land.width / CELL); this.gh = Math.ceil(land.height / CELL); this.grid = new Uint8Array(this.gw * this.gh);
@@ -26,6 +26,8 @@ class World {
     }
     const list = [];
     for (const name in scenery.things) for (const [x, y] of scenery.things[name]) list.push(this.make(name, x, y));
+    // Where a path walks off the map. It works like an entrance, just without a picture.
+    for (const e of edges) { const t = {name: e.name, info: {enter: {walkIn: e.walkIn, beginAt: 1, walkOut: e.walkOut}}, door: e.line.map(([a, b]) => [a * 32, b * 32])}; this.entrances.push(t); this.named[e.name] = t; }
     for (const t of list) for (const a of t.info.walk ? [t.info.walk] : []) this.stamp(t, {area: a}, 0);
     for (const t of list) for (const s of t.info.solid || []) this.stamp(t, s, 1);
   }

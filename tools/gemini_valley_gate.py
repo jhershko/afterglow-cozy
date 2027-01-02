@@ -343,7 +343,7 @@ if OUT==R+'/art/valley':
     p=R+'/game/things.json';j=open(p).read()
     for n,v in info.items():
         new=f'  "{n}": {json.dumps(v)},\n';j,k=re.subn(rf'  "{n}": \{{.*\n',lambda m:new,j,count=1)
-        if not k:j=j.replace('  "entrance-misty-forest": {',new+'  "entrance-misty-forest": {',1)
+        if not k:j=j.replace('  "entrance-firefly-hollow-angled": {',new+'  "entrance-firefly-hollow-angled": {',1)
     json.loads(j);open(p,'w').write(j)
 print({n:(*cuts[n],*Image.open(f'{OUT}/{n}.png').size) for n in cuts})
 if os.environ.get('CORNER'):ink(art).save(os.environ['CORNER'])      # for looking at the whole corner at once

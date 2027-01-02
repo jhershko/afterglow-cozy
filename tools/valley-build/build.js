@@ -54,9 +54,12 @@ const WP = V.waterPlants, wet = (x, y) => Math.hypot((x / T - WP.center[0]) / WP
 }
 /* Trees placed by hand, where a gap needed filling. */
 for (const [name, x, y] of V.standingTrees) put(name, x * T, y * T);
+/* Near the misty forest the ordinary trees give way to misty ones: first a few half-misty ones, then only misty ones. */
+const mistyName = (name, x, y) => { const m = L.mist(x, y) + (noise(x / 37, y / 29, 87) - .5) * .5; return m > .62 ? (noise(x / 31, y / 23, 88) > .5 ? 'tree-misty-1' : 'tree-misty-deep-1') : m > .24 ? 'tree-misty-half-1' : name; };
+for (const [n, x, y] of V.mistyForest.mushrooms) put('misty-mushroom-' + n, x * T, y * T);
 let row = 0;
 for (let y = 24; y < L.height + 175; y += 46, row++) for (let x = -50 + (row % 2) * 41; x < L.width + 60; x += 82) {
-  const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 42, name = r() < .16 ? pick(PINK) : pick(WOODS);
+  const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 42, ordinary = r() < .16 ? pick(PINK) : pick(WOODS), name = mistyName(ordinary, X, Y);
   if ((wet(X, Y) && lush(X, Y)) || !L.woods(X, Math.min(Y, L.height)) || !L.woods(X, Math.max(0, Y - 125)) || bumps(name, X, Y, 0)) continue;
   put(name, X, Y);
 }
@@ -71,14 +74,14 @@ for (let n = 0; n < 436; n++) {                                            // al
   if (lone.length >= 52 || wet(x, y) || !open(x, y, 52, 60) || inVillage(x, y, 20) || inMeadow(x, y) < .95 || bumps(name, x, y, 30)) continue;
   const G = boxes.find(b => b[4] === 'blossom-tree-great'); if (x > G[0] - 60 && x < G[2] + 60 && y > G[1] && y < G[3] + 180) continue;      // the great tree stands alone
   if (L.path(x, y - 90) < 20 || lone.some(([a, b]) => Math.hypot(a - x, (b - y) * 1.2) < 210)) continue;      // keep crowns off the paths
-  lone.push([x, y]); put(name, x, y);
+  lone.push([x, y]); put(name.startsWith('tree-puff') ? mistyName(name, x, y) : name, x, y);
 }
 
 /* Flowers. Each patch is mostly one kind, like a real garden. */
 const spots = new Map(), key = (x, y) => Math.floor(x / 32) + ',' + Math.floor(y / 32);
 function flower(name, x, y, gap) {
   for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const [a, b] of spots.get(key(x + i * 32, y + j * 32)) || []) if (Math.hypot(a - x, (b - y) * 1.5) < gap) return;
-  if (!open(x, y, 15, 24) || L.steps.some(s => Math.hypot((s.x - x) / (s.rx + 13), (s.y + 4 - y) / (s.ry + 13)) < 1) || boxes.some(([a, t, b, g]) => x > a - 4 && x < b + 4 && y > g - Math.min(60, (g - t) * .4) && y < g + 9) || lone.some(([a, b]) => Math.abs(a - x) < 34 && Math.abs(b - 6 - y) < 16)) return;
+  if (L.mist(x, y) > .45 || !open(x, y, 15, 24) || L.steps.some(s => Math.hypot((s.x - x) / (s.rx + 13), (s.y + 4 - y) / (s.ry + 13)) < 1) || boxes.some(([a, t, b, g]) => x > a - 4 && x < b + 4 && y > g - Math.min(60, (g - t) * .4) && y < g + 9) || lone.some(([a, b]) => Math.abs(a - x) < 34 && Math.abs(b - 6 - y) < 16)) return;
   const k = key(x, y); if (!spots.has(k)) spots.set(k, []); spots.get(k).push([x, y]); put(name, x, y);
 }
 const patch = (kinds, cx, cy, n, rx, ry) => { const main = pick(kinds), other = pick(kinds); for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()); flower(r() < .75 ? main : other, cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 26); } };

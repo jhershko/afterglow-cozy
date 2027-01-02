@@ -1,6 +1,6 @@
 {
  "about": "Which picture to use for each way in, and where its doorway meets the ground. Points are in the picture's own pixels, from its top left corner. A faerie whose feet are above the doorway line is drawn behind the picture; below the line, in front of it. Rough versions, Jan 1, 2027.",
- "misty": {"picture": "entrance-misty-forest", "arriveHeading": "up", "doorway": [[722, 246], [778, 246]], "note": "Starts at the top edge of the map. Built by tools/misty_forest.py from the game's own trees."},
+ "misty": {"picture": null, "arriveHeading": "up", "note": "No picture: the path walks off the top edge of the map between misty trees. See mistyForest and edges in map/valley.json."},
  "gate": {"picture": "valley-gate-door", "arriveHeading": "up and left", "closed": true, "doorway": [[32, 438], [110, 380]], "note": "Made by tools/gemini_valley_gate.py with the cliff around it, pressed against the map's left edge: valley-gate-left, -right and -crag, and valley-cliff-north, -south and -boulder. The exact places are under parts in game/things.json. The two lanterns glow at night."},
  "hollow": {"picture": "entrance-firefly-hollow-angled", "arriveHeading": "right", "front": "entrance-firefly-hollow-front", "doorway": [[66, 197], [126, 203]]},
  "lake": {"picture": "entrance-royal-lake-angled", "front": "entrance-royal-lake-front", "arriveHeading": "right, then up", "doorway": [[78, 163], [116, 176]], "note": "The lily pad in front of the doorway is walkable."}

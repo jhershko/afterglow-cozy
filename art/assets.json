@@ -15,7 +15,6 @@
       {"name": "Acorn cottage", "file": "art/village/cottage-acorn.png", "glow": "art/village/cottage-acorn-glow.png"}]},
     {"title": "Places in the valley", "zoom": 1, "note": "Landmarks from the approved map. The three entrances lead to separate areas that come later.", "items": [
       {"name": "Great blossom tree", "file": "art/valley/blossom-tree-great.png", "glow": "art/valley/blossom-tree-great-glow.png"},
-      {"name": "Misty forest entrance", "file": "art/valley/entrance-misty-forest.png", "glow": "art/valley/entrance-misty-forest-glow.png"},
       {"name": "Firefly hollow entrance", "file": "art/valley/entrance-firefly-hollow-angled.png", "glow": "art/valley/entrance-firefly-hollow-front-glow.png"},
       {"name": "Royal lake entrance", "file": "art/valley/entrance-royal-lake-angled.png", "glow": "art/valley/entrance-royal-lake-front-glow.png"},
       {"name": "Waterfall, 1 of 12 pictures", "file": "art/valley/waterfall-01.png"},
@@ -57,6 +56,7 @@
     {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Leafy puff tree", "file": "art/forest/tree-puff-1.png"},
+      {"name": "Misty forest tree", "file": "art/forest/tree-misty-1.png"},
       {"name": "Mature tree with a hollow", "file": "art/forest/tree-mature-1-hollow.png"},
       {"name": "Forked tree", "file": "art/forest/tree-forked-1.png"},
       {"name": "Young tree 1", "file": "art/forest/tree-young-1.png"},

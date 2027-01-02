@@ -27,7 +27,6 @@ n1,n2=noise(9,1),noise(4,2)
 edge=np.minimum(np.minimum(xx,W-xx),np.minimum(yy,H-yy))
 forest=edge<9+n1*7+n2*2
 forest|=(xx-118)*.62+(8-yy)>9+n1*6+n2*2                       # the northeast corner is woods
-forest&=~(np.hypot((xx-125)/9,(yy-17)/8)+n2*.3<1)            # except the clearing at the misty forest
 lake=np.hypot((xx-155)/3.6,(yy-90.4)/2.6)+n2*.25<1                # the pool under the lotus, where the river ends
 sd=dist(stream); water=lake|(sd<2.1+n2*.8)
 sd=np.minimum(sd,dist(D['riverAboveFall']));water|=sd<2.1;fall=(abs(xx-11)<2.3)&(yy>3)&(yy<9.6)
@@ -129,7 +128,7 @@ def walk(*parts):
         c=curve(paths[n]);i,j=[np.hypot(*(c-np.array(q)).T).argmin() for q in(a,b)];L+=np.hypot(*np.diff(c[min(i,j):max(i,j)+1],axis=0).T).sum()
     return L*32/D['walkingSpeed']
 G=(83,58)
-for n,parts in dict(misty=[('misty',G,(126,9))],hollow=[('hollow',G,(148,48))],gate=[('gate',G,(7,48.5))],tree=[('tree',G,(80,32))],meadow=[('gate',G,(31,54.9)),('meadow',(31,54.9),(23,75))],waterfall=[('tree',G,(79.6,39)),('waterfall',(79.6,39),(26.5,20))],lake=[('hollow',G,(97,58.6)),('lake',(97,58.6),(151.3,93))]).items():print(n,round(walk(*parts)),'seconds to walk')
+for n,parts in dict(misty=[('misty',G,(126,2))],hollow=[('hollow',G,(148,48))],gate=[('gate',G,(7,48.5))],tree=[('tree',G,(80,32))],meadow=[('gate',G,(31,54.9)),('meadow',(31,54.9),(23,75))],waterfall=[('tree',G,(79.6,39)),('waterfall',(79.6,39),(26.5,20))],lake=[('hollow',G,(97,58.6)),('lake',(97,58.6),(151.3,93))]).items():print(n,round(walk(*parts)),'seconds to walk')
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:                 # adds the labels
     b=p.chromium.launch();g=b.new_page(viewport=dict(width=W*S,height=H*S));g.goto('file://'+HERE+'/labels.html');g.wait_for_timeout(400);g.screenshot(path=REPO+'/map/valley-map.png');b.close()
