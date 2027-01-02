@@ -61,7 +61,7 @@ function flower(name, x, y, gap) {
   if (!open(x, y, 15, 24) || L.steps.some(s => Math.hypot((s.x - x) / (s.rx + 13), (s.y + 4 - y) / (s.ry + 13)) < 1) || boxes.some(([a, t, b, g]) => x > a - 4 && x < b + 4 && y > g - Math.min(60, (g - t) * .4) && y < g + 9) || lone.some(([a, b]) => Math.abs(a - x) < 34 && Math.abs(b - 6 - y) < 16)) return;
   const k = key(x, y); if (!spots.has(k)) spots.set(k, []); spots.get(k).push([x, y]); put(name, x, y);
 }
-const patch = (kinds, cx, cy, n, rx, ry) => { const main = pick(kinds), other = pick(kinds); for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()); flower(r() < .75 ? main : other, cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 21); } };
+const patch = (kinds, cx, cy, n, rx, ry) => { const main = pick(kinds), other = pick(kinds); for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()); flower(r() < .75 ? main : other, cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 26); } };
 const WILD = ['meadow-coral', 'meadow-gold', 'meadow-pink', 'meadow-white', 'bell-butter', 'bell-pink', 'spire-gold', 'spire-pink', 'spire-mint'], GARDEN = ['tulip-pink', 'tulip-white', 'tulip-yellow', 'daisy-pink', 'daisy-white', 'peony-blush', 'peony-coral', 'bell-butter', 'bell-pink'];
 const MEADOW = [...WILD, 'tulip-pink', 'tulip-white', 'daisy-pink', 'daisy-white', 'tulip-yellow'];
 for (let n = 0; n < 210; n++) { const a = r() * 6.283, d = Math.sqrt(r()); patch(MEADOW, (M[0] + 1 + Math.cos(a) * 14.5 * d) * T, (M[1] + 1 + Math.sin(a) * 10.5 * d) * T, 8, 52, 36); }
