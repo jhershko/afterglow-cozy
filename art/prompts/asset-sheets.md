@@ -68,11 +68,9 @@ Keep the walking surface of each one clear and flat.
 This sheet has one big item on a 341 by 341 pixel grid: the way in to a misty forest. Two ancient trees lean together into an archway. Through it you only see darkness, faint tree trunks and bands of pale mist. Moss, hanging vines, tiny mint mushrooms and periwinkle flowers at the roots. Draw only the entrance, not the forest beyond it.
 ```
 
-## Sheet 6: firefly hollow entrance (`6-firefly-hollow.png`)
+## Sheet 6: firefly hollow entrance, done
 
-```
-This sheet has one big item on a 341 by 341 pixel grid, about 272 pixels wide and 285 tall: the way in to a firefly hollow. An old tree grows on top of a mound. Thick roots frame a round, very dark opening on the left side of the mound, turned toward the left, because players walk into it from the left. Keep the opening in that exact spot, at that angle, and big enough to walk into. A few tiny yellow fireflies in the dark. Golden mushrooms and moss at the roots. Draw only the entrance, not the hollow inside it.
-```
+Redrawing our draft kept too much of it. What worked: first a picture with four very different ideas (no draft attached, only `village-day.png` and `palette.png`), then a finished version that combined the favorites. Do the same for other big places. Gemini's blocks came out 2.909 wide instead of 4, which was fine; `tools/gemini_hollow.py` handles it.
 
 ## Sheet 7: royal lake entrance (`7-royal-lake.png`)
 

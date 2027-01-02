@@ -17,7 +17,7 @@ for (const folder in info.folders) for (const name of info.folders[folder]) {
   const t = info.things[name] || {};
   if (t.frames) for (let i = 1; i <= t.frames; i++) { const n = `${name}-${String(i).padStart(2, '0')}`; get(n, `art/${folder}/${n}.png`); }
   else get(name, `art/${folder}/${name}.png`);
-  if (t.front) get(t.front, `art/${folder}/${t.front}.png`);
+  if (t.front) { get(t.front, `art/${folder}/${t.front}.png`); if (glowData.glowing.includes(t.front)) get(t.front + '-glow', `art/${folder}/${t.front}-glow.png`); }
   if (glowData.glowing.includes(name)) get(name + '-glow', `art/${folder}/${name}-glow.png`);
   if (t.opens) for (let i = 1; i <= t.opens; i++) { const n = name.slice(0, -2) + String(i).padStart(2, '0'); if (i > 1) get(n, `art/${folder}/${n}.png`); get(n + '-glow', `art/${folder}/${n}-glow.png`); }
 }

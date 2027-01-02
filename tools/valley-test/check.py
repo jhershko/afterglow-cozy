@@ -30,7 +30,7 @@ with sync_playwright() as p:
     V=json.load(open(R+'/map/valley.json'))
     for n,(x,y) in V['places'].items():print(n,g.evaluate(GO,[x*32,y*32]))
     for n in('entrance-misty-forest','entrance-firefly-hollow-angled','entrance-royal-lake-angled'):
-        r=g.evaluate('''async n=>{const t=afterglow.world.named[n],[[a,b],[c,d]]=t.line,w=t.info.enter.walkIn;return[(a+c)/2-w[0]*24,(b+d)/2-w[1]*24,...w]}''',n)
+        r=g.evaluate('''async n=>{const t=afterglow.world.named[n],[[a,b],[c,d]]=t.door,w=t.info.enter.walkIn;return[(a+c)/2-w[0]*24,(b+d)/2-w[1]*24,...w]}''',n)
         print(n,g.evaluate(GO,r))
         print('   came back',g.evaluate('''()=>{const A=afterglow;let low=1,n=0;while(A.trip&&n<900){A.step(1/60);low=Math.min(low,A.me.alpha);n++}return{done:!A.trip,seconds:+(n/60).toFixed(1),faded:low===0,free:!A.world.blocked(A.me.x,A.me.y),tile:[+(A.me.x/32).toFixed(1),+(A.me.y/32).toFixed(1)],again:!!A.world.doorway(A.me.x,A.me.y,1,1)}}'''))
     print('gate shut',g.evaluate('''()=>{const A=afterglow,t=A.world.named['valley-gate-angled'];let n=0;for(const k of T.q){const x=(k%T.gw+.5)*8,y=((k/T.gw|0)+.5)*8;if(x>t.left&&x<t.left+t.w&&y>t.top&&y<t.y){const[[a,b],[c,d]]=t.line,l=b+(d-b)*Math.max(0,Math.min(1,(x-a)/(c-a)));if(y<l-14)n++}}return n+' reachable spots behind it'}'''))

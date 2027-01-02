@@ -19,7 +19,7 @@ function big(name, x, y) { put(name, x, y); const [w, h] = size(name); boxes.pus
 for (const b of V.bigThings) {
   const [w, h] = size(b.picture);
   if (b.at) big(b.picture, b.at[0] * T, b.at[1] * T);
-  else { const [[a, c], [d, e]] = INFO.things[b.picture].line; big(b.picture, b.doorwayAt[0] * T - (a + d) / 2 + w / 2, b.doorwayAt[1] * T - (c + e) / 2 + h); }
+  else { const [[a, c], [d, e]] = INFO.things[b.picture].enter?.line || INFO.things[b.picture].line; big(b.picture, b.doorwayAt[0] * T - (a + d) / 2 + w / 2, b.doorwayAt[1] * T - (c + e) / 2 + h); }
 }
 for (const b of V.bridges) { const [w, h] = size(b.picture), I = INFO.things[b.picture], m = b.picture === 'bridge-across' ? 65 : 94; big(b.picture, b.at[0] * T, b.at[1] * T - m + h); }
 V.cottages.forEach(([x, y], i) => big(V.cottagePictures[i], x * T, y * T));

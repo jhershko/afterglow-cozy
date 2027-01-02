@@ -28,7 +28,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
 | Misty forest entrance | 284 by 248 |
-| Firefly hollow entrance | 272 by 285 |
+| Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 176 by 259 |
 | Waterfall | 244 by 208, 12 pictures that repeat |
 | Valley gate | 157 by 187 |

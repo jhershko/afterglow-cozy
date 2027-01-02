@@ -2,6 +2,6 @@
  "about": "Which picture to use for each way in, and where its doorway meets the ground. Points are in the picture's own pixels, from its top left corner. A faerie whose feet are above the doorway line is drawn behind the picture; below the line, in front of it. Rough versions, Jan 1, 2027.",
  "misty": {"picture": "entrance-misty-forest", "arriveHeading": "up", "doorway": [[92, 222], [196, 222]]},
  "gate": {"picture": "valley-gate-angled", "arriveHeading": "left", "closed": true, "doorway": [[17, 185], [155, 112]]},
- "hollow": {"picture": "entrance-firefly-hollow-angled", "arriveHeading": "right", "doorway": [[36, 236], [89, 256]]},
+ "hollow": {"picture": "entrance-firefly-hollow-angled", "arriveHeading": "right", "front": "entrance-firefly-hollow-front", "doorway": [[66, 197], [126, 203]]},
  "lake": {"picture": "entrance-royal-lake-angled", "arriveHeading": "down right", "doorway": [[49, 232], [113, 182]], "note": "The opening is see-through. The faerie passes under the arch, steps down on the near side and fades out in the mist."}
 }

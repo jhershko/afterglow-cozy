@@ -40,7 +40,7 @@ class World {
     }
     if (info.frames) t.pics = Array.from({length: info.frames}, (_, i) => this.pictures[name + '-' + String(i + 1).padStart(2, '0')]);
     if (info.opens) { t.pics = Array.from({length: info.opens}, (_, i) => this.pictures[name.slice(0, -2) + String(i + 1).padStart(2, '0')]); t.open = 0; this.lamps.push(t); }
-    if (info.enter) this.entrances.push(t);
+    if (info.enter) { t.door = info.enter.line ? info.enter.line.map(([a, b]) => [a + t.left, b + t.top]) : t.line; this.entrances.push(t); }
     if (info.seeThrough) this.prepareSeeThrough(t);
     this.named[name] ||= t; this.add(t); return t;
   }
@@ -78,7 +78,7 @@ class World {
   /* Has someone just walked through a doorway? 'past' is how far beyond the doorway line they are. */
   doorway(x, y, vx, vy) {
     for (const t of this.entrances) {
-      const [[ax, ay], [bx, by]] = t.line, E = t.info.enter, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
+      const [[ax, ay], [bx, by]] = t.door, E = t.info.enter, len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
       let nx = -uy, ny = ux; if (nx * E.walkIn[0] + ny * E.walkIn[1] < 0) { nx = -nx; ny = -ny; }
       const along = (x - ax) * ux + (y - ay) * uy, past = (x - ax) * nx + (y - ay) * ny;
       if (along > 2 && along < len - 2 && past > E.beginAt && past < E.beginAt + 26 && vx * nx + vy * ny > 20) return t;
