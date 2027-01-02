@@ -2,7 +2,7 @@
  "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. treesMayCover: how far the woods may grow over the left and the right side. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries; backLine and frontLine say how far down each of the two stands (frontLine can be a slanted line). enter: walking over its line (or the picture's own line) goes inside. opens: how many pictures it takes to open at dusk. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
  "folders": {
   "lake": ["lake-leaves-1", "lake-leaves-2", "lake-reeds-1", "lake-reeds-2", "lake-vines-1", "lake-vines-2", "lake-pads-1", "lake-pads-2"],
-  "valley": ["valley-gate-left", "valley-gate-door", "valley-gate-right", "valley-gate-crag", "valley-cliff-boulder", "valley-cliff-north", "valley-cliff-south", "misty-roots-1", "misty-roots-2", "waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp"],
+  "valley": ["valley-gate-left", "valley-gate-door", "valley-gate-right", "valley-gate-crag", "valley-cliff-boulder", "valley-cliff-north", "valley-cliff-south", "waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp"],
   "forest": ["tree-mature-1", "tree-mature-1-hollow", "tree-forked-1", "tree-young-1", "tree-young-2"],
   "village": ["cottage-blossom", "cottage-toadstool", "cottage-acorn"],
   "village/lamp": ["lamp-01"],
@@ -32,9 +32,7 @@
   "valley-cliff-boulder": {"treesMayCover": [0, 0], "line": [[0, 60], [104, 60]]},
   "valley-cliff-north": {"treesMayCover": [0, 0], "line": [[0, 72], [176, 72]]},
   "valley-cliff-south": {"treesMayCover": [0, 0], "line": [[0, 8], [112, 8]]},
-  "entrance-misty-forest": {"treesMayCover": [90, 90], "backLine": 236, "solid": [{"area": [[20, 190], [1146, 190], [1146, 276], [650, 280], [624, 268], [618, 236], [558, 236], [552, 268], [534, 278], [20, 276]]}], "enter": {"line": [[560, 258], [616, 258]], "walkIn": [0, -1], "beginAt": 1, "walkOut": 74}, "parts": [["misty-roots-1", 10, 190], ["misty-roots-2", 766, 190]]},
-  "misty-roots-1": {"treesMayCover": [70, 0], "solid": [{"area": [[0, 58], [390, 58], [390, 112], [0, 112]]}]},
-  "misty-roots-2": {"treesMayCover": [0, 70], "solid": [{"area": [[0, 58], [390, 58], [390, 112], [0, 112]]}]},
+  "entrance-misty-forest": {"treesMayCover": [56, 56], "backLine": 250, "keepPlantsOff": true, "solid": [{"area": [[50, -20], [50, 236], [38, 262], [36, 304], [58, 322], [140, 324], [238, 318], [330, 316], [540, 315], [606, 308], [640, 299], [768, 298], [784, 288], [796, 274], [799, 252], [842, 252], [845, 272], [858, 286], [874, 298], [918, 298], [980, 304], [1060, 308], [1200, 310], [1300, 310], [1340, 316], [1420, 320], [1500, 322], [1590, 318], [1596, 290], [1580, 262], [1570, -20]]}], "enter": {"line": [[797, 278], [843, 278]], "walkIn": [0, -1], "beginAt": 1, "walkOut": 70}},
   "entrance-firefly-hollow-angled": {"treesMayCover": [0, 88], "front": "entrance-firefly-hollow-front", "backLine": 179, "frontLine": 202,
    "solid": [{"area": [[5, 136], [29, 98], [229, 94], [291, 91], [332, 177], [318, 196], [225, 205], [203, 208], [132, 213], [122, 206], [122, 184], [122, 178], [72, 178], [72, 196], [60, 201], [40, 202], [5, 192]]}],
    "enter": {"line": [[66, 197], [126, 203]], "walkIn": [0.3, -0.95], "beginAt": 1, "walkOut": 78}},
@@ -45,7 +43,7 @@
  },
  "entering": {"fadeOutSeconds": 0.7, "awaySeconds": 0.45, "fadeInSeconds": 0.6, "walkOut": 84},
  "mist": [
-  {"over": "entrance-misty-forest", "wisps": 5, "spread": [170, 16], "center": [588, 272], "strength": 0.34, "secondsAcross": 18}
+  {"over": "entrance-misty-forest", "wisps": 5, "spread": [170, 16], "center": [820, 292], "strength": 0.34, "secondsAcross": 18}
  ],
  "shadowColor": "#3c1e46", "shadowStrength": 0.34
 }

@@ -27,7 +27,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lamp post | 43 by 105, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
-| Misty forest entrance | 1166 by 290, one wide stretch of an older, darker forest: a path between giant mushrooms with a huge mushroom tree on each side, and low roots (390 by 118) along the front; the caps glow at night |
+| Misty forest entrance | 1640 by 346, one wide stretch of an older, darker forest that fills the top of the map: a clearing between giant mushrooms, a tree with shelf mushrooms on the left, a twisted mossy tree on the right, low roots along the front. At each end a mossy stone outcrop (the same stone as the valley gate) keeps the ordinary woods apart from it; no ordinary tree ever shows behind or above it. Every trunk keeps its own roots and crown. At night the caps glow and the far mist shimmers faintly |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
 | Waterfall | 244 by 208, 12 pictures that repeat |
