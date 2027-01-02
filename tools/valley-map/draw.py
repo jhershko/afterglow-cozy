@@ -119,6 +119,7 @@ im.save(HERE+'/base.png')
 t=~(solid.reshape(H,F,W,F).mean((1,3))>.5)
 lab,_=nd.label(t);home=lab[58,83]
 for n,(x,y) in places.items():
+    x,y=round(x),round(y)
     near=(lab[max(0,y-9):y+10,max(0,x-9):x+10]==home).any();print(n,'on walkable' if lab[y,min(x,W-1)]==home else 'edge ok' if near else 'CUT OFF')
 print('walkable share',round((lab==home).mean(),2))
 
