@@ -14,7 +14,7 @@ def number(paths,extra=b''):
     for p in paths:h.update(os.path.relpath(p,R).encode());h.update(open(p,'rb').read())
     return h.hexdigest()[:10]
 page=os.path.join(R,'index.html');html=open(page).read();bare=re.sub(r'data-version="[^"]*"','data-version=""',html)
-code=number([p for p in files('game','game-parts','map') if p.endswith(('.js','.json','.woff2'))],bare.encode())
+code=number([p for p in files('game','game-parts','map') if p.endswith(('.js','.json','.woff2'))]+[os.path.join(R,'art/village/lamp/lamp.json')],bare.encode())
 art=number(p for p in files('art') if p.endswith('.png') and '/reference/' not in p and '/prompts/' not in p)
 new=json.dumps({'code':code,'art':art})+'\n';file=os.path.join(R,'version.json');old=open(file).read() if os.path.exists(file) else ''
 if '--check' in sys.argv:

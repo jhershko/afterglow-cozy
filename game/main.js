@@ -8,7 +8,7 @@ const picture = async f => { const i = new Image(); i.src = `${f}?v=${AfterglowV
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
 /* ---------- 1. Loading ---------- */
-const [settings, info, valley, scenery, ground, rigData, timeData] = await Promise.all(['game/settings.json', 'game/things.json', 'map/valley.json', 'map/scenery.json', 'game-parts/ground.json', 'game/faerie-rig.json', 'game/time.json'].map(json));
+const [settings, info, valley, scenery, ground, rigData, timeData, glowData, lampData] = await Promise.all(['game/settings.json', 'game/things.json', 'map/valley.json', 'map/scenery.json', 'game-parts/ground.json', 'game/faerie-rig.json', 'game/time.json', 'game/glow.json', 'art/village/lamp/lamp.json'].map(json));
 const land = AfterglowLand.make(valley), T = land.tile, pictures = {};
 const view = new GroundView({valley, ground, settings: settings.ground, width: land.width, height: land.height});
 const me = {x: valley.start[0] * T, y: valley.start[1] * T, alpha: 1}; view.start(me.x, me.y);
@@ -18,6 +18,8 @@ for (const folder in info.folders) for (const name of info.folders[folder]) {
   if (t.frames) for (let i = 1; i <= t.frames; i++) { const n = `${name}-${String(i).padStart(2, '0')}`; get(n, `art/${folder}/${n}.png`); }
   else get(name, `art/${folder}/${name}.png`);
   if (t.front) get(t.front, `art/${folder}/${t.front}.png`);
+  if (glowData.glowing.includes(name)) get(name + '-glow', `art/${folder}/${name}-glow.png`);
+  if (t.opens) for (let i = 1; i <= t.opens; i++) { const n = name.slice(0, -2) + String(i).padStart(2, '0'); if (i > 1) get(n, `art/${folder}/${n}.png`); get(n + '-glow', `art/${folder}/${n}-glow.png`); }
 }
 const looks = {her: {}, him: {}};
 for (const [who, n] of [['her', 1], ['him', 2]]) for (const v of ['front', 'side', 'back']) {
@@ -27,7 +29,7 @@ for (const [who, n] of [['her', 1], ['him', 2]]) for (const v of ['front', 'side
 await Promise.all(jobs);
 const world = new AfterglowWorld({land, info, scenery, pictures, feet: settings.feet});
 const rig = FaerieRig.load({data: rigData, images: looks}), actors = {her: rig.actor('her'), him: rig.actor('him')};
-const day = new AfterglowClock(timeData), light = new AfterglowLight(timeData.light);      // day is the time of day; clock, further down, only runs the animations
+const day = new AfterglowClock(timeData), light = new AfterglowLight(timeData.light), glow = new AfterglowGlow({world, pictures, settings: glowData, lamp: lampData});      // day is the time of day; clock, further down, only runs the animations
 let who = settings.startAs;
 
 /* ---------- 2. Keys ---------- */
@@ -118,11 +120,14 @@ function drawMist(time) {
 }
 function draw(F, time) {
   view.draw(pen, cam.x, cam.y, F.vw, F.vh, time);
+  const n = day.night; glow.openLamps(day);
   const list = world.onScreen(cam.x, cam.y, F.vw, F.vh), at = world.place(list, me.x, me.y);
   for (const t of list) if (t.info.shadow) drawShadow(t.info.shadow, t.x, t.y);
   for (let i = 0; i <= list.length; i++) { if (i === at) drawFaerie(); if (i < list.length) { const t = list[i]; pen.drawImage(world.pictureOf(t, time), t.left - cam.x, t.top - cam.y); } }
   drawMist(time);
-  light.draw(pen, F.vw, F.vh, day.night, day.deep);
+  const faerie = {actor: actors[who], x: Math.round(me.x), y: Math.round(me.y), alpha: me.alpha, at};
+  light.draw(pen, cam.x, cam.y, F.vw, F.vh, n, day.deep, (g, x, y, w, h) => glow.light(g, x, y, w, h, n, time, [faerie]));
+  glow.draw(pen, cam.x, cam.y, F.vw, F.vh, n, time, list, [faerie]);
   // Put it on the real screen: first grow by a whole number so pixels stay square, then shrink softly to fit exactly.
   bigPen.imageSmoothingEnabled = false; bigPen.drawImage(frame, 0, 0, big.width, big.height);
   out.imageSmoothingEnabled = big.width !== F.w; out.imageSmoothingQuality = 'high'; out.drawImage(big, 0, 0, F.vw * F.s, F.vh * F.s);
@@ -137,7 +142,7 @@ function tick(now) {
 }
 const report = () => `${Math.round(1000 / (times.reduce((a, b) => a + b, 0) / times.length || 16))} pictures a second`;
 AfterglowDebug({settings, day, report, where: () => `tile ${Math.floor(me.x / T)}, ${Math.floor(me.y / T)}`});
-window.afterglow = {me, cam, world, land, view, settings, valley, actors, day, light, swap, step(dt) { const F = fit(); clock += dt; day.run(dt); move(dt); world.updateSeeThrough(dt, me.x, me.y); follow(dt, F); }, draw() { draw(fit(), clock); }, get trip() { return trip; }, get who() { return who; }};   // used by my own checks
+window.afterglow = {me, cam, world, land, view, settings, valley, actors, day, light, glow, swap, step(dt) { const F = fit(); clock += dt; day.run(dt); move(dt); world.updateSeeThrough(dt, me.x, me.y); follow(dt, F); }, draw() { draw(fit(), clock); }, get trip() { return trip; }, get who() { return who; }};   // used by my own checks
 while (!view.ready(me.x - settings.zoom / 2, me.y - settings.zoom * .32, settings.zoom, settings.zoom * .6)) await new Promise(r => setTimeout(r, 60));
 $('#loading').remove(); screen.focus(); before = performance.now(); requestAnimationFrame(tick);
 })().catch(e => { console.error(e); document.querySelector('#loading p').textContent = 'The valley could not load. Try refreshing the page.'; });

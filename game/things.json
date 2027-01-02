@@ -1,5 +1,5 @@
 {
- "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
+ "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries. opens: how many pictures it takes to open at dusk. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
  "folders": {
   "valley": ["waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "valley-gate-angled", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp"],
   "forest": ["tree-mature-1", "tree-mature-1-hollow", "tree-forked-1", "tree-young-1", "tree-young-2"],
@@ -20,7 +20,7 @@
   "cottage-blossom": {"solid": [{"area": [[10, 128], [139, 128], [139, 164], [10, 164]]}], "shadow": 75},
   "cottage-toadstool": {"solid": [{"area": [[22, 117], [139, 117], [139, 153], [22, 153]]}], "shadow": 72},
   "cottage-acorn": {"solid": [{"area": [[10, 125], [132, 125], [132, 161], [10, 161]]}], "shadow": 71},
-  "lamp-01": {"solid": [{"oval": [21, 100, 8, 4]}], "shadow": 12},
+  "lamp-01": {"opens": 12, "solid": [{"oval": [21, 100, 8, 4]}], "shadow": 12},
   "waterfall": {"frames": 12, "seconds": 1, "solid": [{"area": [[0, 0], [244, 0], [244, 200], [0, 200]]}]},
   "bridge-across": {"front": "bridge-across-front", "backLine": 33, "frontLine": 99, "walk": [[0, 33], [184, 33], [184, 97], [0, 97]], "solid": [{"area": [[0, 25], [184, 25], [184, 33], [0, 33]]}, {"area": [[0, 97], [184, 97], [184, 106], [0, 106]]}]},
   "bridge-updown": {"front": "bridge-updown-front", "backLine": 20, "frontLine": 168, "walk": [[16, 10], [88, 10], [88, 176], [16, 176]], "solid": [{"area": [[6, 18], [16, 18], [16, 170], [6, 170]]}, {"area": [[88, 18], [98, 18], [98, 170], [88, 170]]}]},

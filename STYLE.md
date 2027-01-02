@@ -58,6 +58,7 @@ The code does all lighting: day and night, glow, sunrays and shadows on the grou
 - A day is 15 minutes and a night is 7, with 30 seconds of dusk and 30 seconds of dawn inside them. The last 3 minutes of the night, until dawn, are much darker: `#2c1a42`. Timing and night colors are in `game/time.json`
 - Flower glow: pink `#ff5fa8`, gold `#ffd84a`, mint `#7dffb4`
 - Faerie wings glow softly at night and light their owner and the ground nearby: `#ffc6ee`, reaching about 58 game pixels
+- Glow strengths are in `game/glow.json`. Each thing's light takes the color of its own glowing parts. Lamps open one after another around the village green halfway through dusk, and close the same way at dawn
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
 
 ## Wings and idle movement

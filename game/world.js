@@ -18,7 +18,7 @@ function inArea(points, x, y) {
 class World {
   constructor({land, info, scenery, pictures, feet}) {
     this.land = land; this.info = info; this.pictures = pictures; this.feet = feet;
-    this.bins = new Map(); this.large = []; this.entrances = []; this.named = {};
+    this.bins = new Map(); this.large = []; this.lamps = []; this.entrances = []; this.named = {};
     this.gw = Math.ceil(land.width / CELL); this.gh = Math.ceil(land.height / CELL); this.grid = new Uint8Array(this.gw * this.gh);
     for (let j = 0; j < this.gh; j++) for (let i = 0; i < this.gw; i++) {
       const x = (i + .5) * CELL, y = (j + .5) * CELL;
@@ -39,6 +39,7 @@ class World {
       this.add({name: info.front, info: {}, pic: this.pictures[info.front], w, h, x, y, left: t.left, top: t.top, sort: t.top + info.frontLine});
     }
     if (info.frames) t.pics = Array.from({length: info.frames}, (_, i) => this.pictures[name + '-' + String(i + 1).padStart(2, '0')]);
+    if (info.opens) { t.pics = Array.from({length: info.opens}, (_, i) => this.pictures[name.slice(0, -2) + String(i + 1).padStart(2, '0')]); t.open = 0; this.lamps.push(t); }
     if (info.enter) this.entrances.push(t);
     if (info.seeThrough) this.prepareSeeThrough(t);
     this.named[name] ||= t; this.add(t); return t;
@@ -118,8 +119,9 @@ class World {
   updateSeeThrough(dt, x, y) {
     for (const t of this.large) if (t.fadePen) { const S = t.info.seeThrough, goal = this.hides(t, x, y) ? S.strength : 1, step = dt * (1 - S.strength) / S.fadeSeconds; t.strength += clamp(goal - t.strength, -step, step); }
   }
-  /* The picture to draw right now: the next waterfall picture, the half see-through tree, or just the picture. */
+  /* The picture to draw right now: the next waterfall picture, how far open a lamp is, the half see-through tree, or just the picture. */
   pictureOf(t, time) {
+    if (t.info.opens) return t.pics[Math.round(t.open * (t.pics.length - 1))];      // open goes from 0 to 1; glow.js sets it
     if (t.pics) return t.pics[Math.floor(time / t.info.seconds * t.pics.length) % t.pics.length];
     if (!t.fadePen || t.strength > .995) return t.pic;
     if (t.drawnStrength !== t.strength) {

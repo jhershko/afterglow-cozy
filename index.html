@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-version="7b95a3a025">
+<html lang="en" data-version="9f3fda3e3a">
 <head>
 <meta charset="utf-8">
 <title>Afterglow</title>
@@ -52,7 +52,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #d92f63;outline-offse
     if (v.code !== mine && sessionStorage.getItem('reloaded for') !== v.code) { sessionStorage.setItem('reloaded for', v.code); await fetch(location.href, {cache: 'reload'}); location.reload(); return; }
   } catch {}
   window.AfterglowVersion = v;
-  for (const f of ['game-parts/ground', 'game/land', 'game/faerie-rig', 'game/ground-view', 'game/world', 'game/clock', 'game/light', 'game/debug', 'game/main']) {
+  for (const f of ['game-parts/ground', 'game/land', 'game/faerie-rig', 'game/ground-view', 'game/world', 'game/clock', 'game/light', 'game/glow', 'game/debug', 'game/main']) {
     const s = document.createElement('script'); s.src = `${f}.js?v=${v.code}`; s.async = false; document.body.append(s);      // async false keeps them in order
   }
 })();
