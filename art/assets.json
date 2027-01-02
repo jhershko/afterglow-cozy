@@ -56,6 +56,9 @@
     {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
       {"name": "Leafy puff tree", "file": "art/forest/tree-puff-1.png"},
+      {"name": "Tall puff tree", "file": "art/forest/tree-puff-2.png"},
+      {"name": "Wide puff tree", "file": "art/forest/tree-puff-3.png"},
+      {"name": "Round puff tree", "file": "art/forest/tree-puff-4.png"},
       {"name": "Misty forest tree", "file": "art/forest/tree-misty-1.png"},
       {"name": "Mature tree with a hollow", "file": "art/forest/tree-mature-1-hollow.png"},
       {"name": "Forked tree", "file": "art/forest/tree-forked-1.png"},

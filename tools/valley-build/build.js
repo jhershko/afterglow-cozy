@@ -38,7 +38,9 @@ function bumps(name, x, y, room) {
 
 /* The border woods: staggered rows, close enough that no gaps show. Trees on the south side stand far enough in that
    their crowns never hang over ground you can walk on. */
-const GREEN = ['tree-puff-1'], PINK = ['tree-puff-pink-1'], WOODS = ['tree-puff-1', 'tree-puff-shade-1', 'tree-puff-shade-1', 'tree-puff-deep-1', 'tree-puff-deep-1'];      // add tree-puff-2 and so on here when there are more of them
+const GREEN = ['tree-puff-1', 'tree-puff-2', 'tree-puff-3', 'tree-puff-4'], PINK = ['tree-puff-pink-1', 'tree-puff-pink-2', 'tree-puff-pink-3', 'tree-puff-pink-4'];
+/* In the thick woods: the first tree and the wide one most often, the tall one now and then. The small round one only stands alone, since it would leave gaps. */
+const WOODS = [1, 1, 3, 1, 2, 3].flatMap(n => ['tree-puff-' + n, 'tree-puff-shade-' + n, 'tree-puff-shade-' + n, 'tree-puff-deep-' + n, 'tree-puff-deep-' + n]), WOODPINK = [1, 1, 3, 2].map(n => 'tree-puff-pink-' + n);
 /* Where the water plants may grow: the bank above the lotus, right up to the river and a little way into it, so the river vanishes among them. */
 const lush = (x, y) => ['bank', 'front'].some(area => { const P = V.waterPlants[area], X = x / T, Y = y / T; let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if (b > Y !== e > Y && X < (d - a) * (Y - b) / (e - b) + a) c = !c; } return c && L.water(x, y) > -26; });
 /* Around the royal lake the wall is giant water plants instead of trees. The edge of that area is ragged, so the two mix. */
@@ -55,11 +57,11 @@ const WP = V.waterPlants, wet = (x, y) => Math.hypot((x / T - WP.center[0]) / WP
 /* Trees placed by hand, where a gap needed filling. */
 for (const [name, x, y] of V.standingTrees) put(name, x * T, y * T);
 /* Near the misty forest the ordinary trees give way to misty ones: first a few half-misty ones, then only misty ones. */
-const mistyName = (name, x, y) => { const m = L.mist(x, y) + (noise(x / 37, y / 29, 87) - .5) * .5; return m > .62 ? (noise(x / 31, y / 23, 88) > .5 ? 'tree-misty-1' : 'tree-misty-deep-1') : m > .24 ? 'tree-misty-half-1' : name; };
+const mistyName = (name, x, y) => { const m = L.mist(x, y) + (noise(x / 37, y / 29, 87) - .5) * .5; return m > .62 ? (noise(x / 31, y / 23, 88) > .5 ? 'tree-misty-' : 'tree-misty-deep-') + name.slice(-1) : m > .24 ? 'tree-misty-half-' + name.slice(-1) : name; };
 for (const [n, x, y] of V.mistyForest.mushrooms) put('misty-mushroom-' + n, x * T, y * T);
 let row = 0;
 for (let y = 24; y < L.height + 175; y += 46, row++) for (let x = -50 + (row % 2) * 41; x < L.width + 60; x += 82) {
-  const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 42, ordinary = r() < .16 ? pick(PINK) : pick(WOODS), name = mistyName(ordinary, X, Y);
+  const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 42, ordinary = r() < .16 ? pick(WOODPINK) : pick(WOODS), name = mistyName(ordinary, X, Y);
   if ((wet(X, Y) && lush(X, Y)) || !L.woods(X, Math.min(Y, L.height)) || !L.woods(X, Math.max(0, Y - 125)) || bumps(name, X, Y, 0)) continue;
   put(name, X, Y);
 }

@@ -375,6 +375,8 @@ After you've studied and I've said "go", make only picture 1, then stop. I'll sa
 
 ### Four trees in one picture (Jan 2, a test, use this before "Three more puff trees")
 
+**On hold:** `tools/more_trees.py` now builds a tall, a wide and a round tree from the pieces of the first one. Send this only if those turn out not to be good enough.
+
 Downloads come out 1024 wide, so to fit more in, these are drawn at the exact size the game uses, with squares of 3 pixels instead of 4. Attach `puff-tree-small.png` (our tree at that size and grid), `cottage-finish.png`, `palette.png`. Save the result as `13-four-trees.png` in `art/source/gemini/`. Cut it apart, clean each tree at block size 3, and don't shrink them. If the trees come out poorer than `tree-puff-1`, go back to one per picture. If it works, do the dock, boat and bridges the same way.
 
 ```

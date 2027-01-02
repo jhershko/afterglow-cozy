@@ -10,7 +10,7 @@
  "treeLights": {
   "color": "#7cc4f2", "middle": "#a8dcfa", "dots": 18, "secondsBrighter": 2, "secondsDimmer": 2, "dimmest": 0.12, "brightest": 0.8, "halo": 10, "haloStrength": 0.5,
   "rings": {"shareOutside": 0.5, "outside": [1.08, 1.4], "inside": [0.45, 0.95], "tilt": 0.3, "secondsAround": [16, 28], "bob": [2, 6], "secondsPerBob": [3, 5.5], "dotSize": [0.8, 1.15]},
-  "leavesDownTo": {"tree-puff-1": 94, "tree-puff-shade-1": 94, "tree-puff-deep-1": 94, "tree-misty-half-1": 94, "tree-puff-pink-1": 94}
+  "leavesDownTo": {"tree-puff-1": 94, "tree-puff-shade-1": 94, "tree-puff-deep-1": 94, "tree-misty-half-1": 94, "tree-puff-pink-1": 94, "tree-puff-2": 92, "tree-puff-shade-2": 92, "tree-puff-deep-2": 92, "tree-puff-pink-2": 92, "tree-misty-half-2": 92, "tree-puff-3": 88, "tree-puff-shade-3": 88, "tree-puff-deep-3": 88, "tree-puff-pink-3": 88, "tree-misty-half-3": 88, "tree-puff-4": 60, "tree-puff-shade-4": 60, "tree-puff-deep-4": 60, "tree-puff-pink-4": 60, "tree-misty-half-4": 60}
  },
  "lamp": {"strength": 0.9, "reach": 110, "startWhenThisDark": 0.5},
  "wings": {"strength": 0.5, "reach": 58, "height": 34, "color": "#ffc6ee"}
