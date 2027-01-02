@@ -57,9 +57,68 @@ This sheet has one big item on a 256 by 256 pixel grid, about 157 pixels wide an
 
 Made by `tools/gemini_valley_gate.py` from a page of four ideas (`art/source/gemini/3-valley-gate-ideas.png`): a gate built into roots, a cliff, a rose hedge or a stone wall. The prompt asked for a front view by mistake, and the road reaches the gate from the right, so the tool slants the picture to face the road. That worked well enough to skip another Gemini picture. Run it with `cliff` or `roots`.
 
-## Misty forest edge, done (Jan 1)
+## Misty forest edge, done without Gemini (Jan 1)
 
-Made by `tools/gemini_misty_walls.py` from a page of forest scenes (`art/source/gemini/5-misty-forest-walls.png`). Gemini drew rectangles instead of separate pieces; the tool blends three of them into one wide forest and covers the seams with leaves taken from the same page.
+Built from the game's own trees, stones and log by `tools/misty_forest.py`. Gemini's forest scenes (`art/source/gemini/5-misty-forest-walls.png`) were tried first and looked too much like AI art.
+
+## Great blossom tree (Jan 1)
+
+The first prompts written with the "calm art" rules in `STYLE.md`. Two pictures, because a whole tree of this size would need pixels smaller than the game's, and that is where the speckle came from. Claude builds the tree from the parts. For both: a new Gemini chat, attach `calm-style.png`, then `palette.png`. Check what comes back with `tools/art_check.py`.
+
+Trunk:
+
+```
+You're making pixel art for a cozy game about small faeries. The first picture shows finished art from the game. Match that style exactly: one bold, simple idea for each thing, a clear outline, big calm surfaces, and just a few well-placed details. The second picture is the game's color palette: use these colors, and don't draw the palette or its labels.
+
+Draw one thing: the bare trunk of the great blossom tree, the oldest and largest tree in the valley. Only the trunk. I'll add the blossoms myself from another picture.
+
+THE IDEA: a wide, friendly, sturdy trunk with one heart-shaped hollow in the middle. The heart is the only special detail.
+
+THE SHAPE
+- Short and very wide, like a bell: thick in the middle, spreading into five or six fat, rounded roots at the bottom.
+- At the top it splits into four thick, simple branches that reach up and out like an open hand. They end in plain blunt ends near the top of the picture, because blossoms will cover them.
+- Seen from the front and slightly from above, like the cottages.
+
+THE SURFACE
+- Warm brown bark in six flat shades. Big, smooth areas of plain color, with about ten long, curved bark lines that follow the trunk. Leave the space between the lines empty.
+- Two soft patches of moss where the roots begin. Nothing else grows on it.
+- Light comes from the upper left: a broad light side, a broad dark side, one clean edge between them.
+
+THE PIXELS
+- A square picture on a grid of 256 by 256 squares. Every square is one flat color and the same size. Draw directly on that grid, as if placing each square by hand.
+- The trunk is about 230 squares wide and 235 tall, centered.
+- Put colors down in chunky patches of at least six squares. No single stray squares, no speckle, no fine texture.
+- An outline one square wide all the way around, in dark plum brown.
+- Plain flat #0000ff background, never used inside the trunk.
+- No leaves, flowers, vines, mushrooms, animals, sparkles, glow, ground, shadow or text.
+```
+
+Blossoms:
+
+```
+You're making pixel art for a cozy game about small faeries. The first picture shows finished art from the game. Match that style exactly: one bold, simple idea for each thing, a clear outline, big calm surfaces, and just a few well-placed details. Look closely at the pink tree in it: I want the same kind of blossoms, bigger and softer. The second picture is the game's color palette: use these colors, and don't draw the palette or its labels.
+
+Draw four separate clumps of pink blossoms in one picture, in a 2 by 2 arrangement. I'll copy and overlap them to build the crown of a giant blossom tree. Each is a soft, puffy cloud of flowers, seen from the front and slightly from above.
+1. Top left: a wide, low mound, about 115 squares wide and 75 tall.
+2. Top right: a round, full puff, about 95 wide and 80 tall.
+3. Bottom left: a small round puff, about 65 wide and 55 tall.
+4. Bottom right: a wide clump with three short, rounded tassels of blossoms hanging from its bottom edge, about 105 wide and 90 tall.
+
+HOW TO SHADE THEM
+- Six flat shades, from pale warm pink to deep berry pink. Light comes from the upper left.
+- Each clump is one simple ball of light: a big pale area at the upper left, a big middle pink area, and a berry pink shadow along the lower right. The edges between those areas are scalloped like rounded petals.
+- Inside each area, only five or six small petal shapes. The rest stays plain.
+- The outside edge is made of round, petal-sized bumps of different sizes.
+
+THE PIXELS
+- A square picture on a grid of 256 by 256 squares. Every square is one flat color and the same size. Draw directly on that grid, as if placing each square by hand.
+- Put colors down in chunky patches of at least six squares. No single stray squares, no speckle, no fine texture.
+- An outline one square wide around each clump, in dark berry.
+- Plain flat #0000ff background, never used inside a clump. Keep a wide blue gap between the four.
+- No branches, leaves, separate flowers, sparkles, glow, falling petals, shadow or text.
+```
+
+If the trunk and blossoms come out well, redo the royal lake lotus, the firefly hollow and the valley gate the same way.
 
 ## Sheet 4: bridges (`4-bridges.png`)
 

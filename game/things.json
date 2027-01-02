@@ -32,7 +32,7 @@
   "valley-cliff-boulder": {"treesMayCover": [0, 0], "line": [[0, 60], [104, 60]]},
   "valley-cliff-north": {"treesMayCover": [0, 0], "line": [[0, 72], [176, 72]]},
   "valley-cliff-south": {"treesMayCover": [0, 0], "line": [[0, 8], [112, 8]]},
-  "entrance-misty-forest": {"treesMayCover": [56, 56], "backLine": 250, "keepPlantsOff": true, "solid": [{"area": [[50, -20], [50, 236], [38, 262], [36, 304], [58, 322], [140, 324], [238, 318], [330, 316], [540, 315], [606, 308], [640, 299], [768, 298], [784, 288], [796, 274], [799, 252], [842, 252], [845, 272], [858, 286], [874, 298], [918, 298], [980, 304], [1060, 308], [1200, 310], [1300, 310], [1340, 316], [1420, 320], [1500, 322], [1590, 318], [1596, 290], [1580, 262], [1570, -20]]}], "enter": {"line": [[797, 278], [843, 278]], "walkIn": [0, -1], "beginAt": 1, "walkOut": 70}},
+  "entrance-misty-forest": {"treesMayCover": [70, 70], "backLine": 190, "keepPlantsOff": true, "solid": [{"area": [[0, -20], [1500, -20], [1500, 300], [1230, 312], [1000, 310], [776, 306], [776, 214], [724, 214], [724, 306], [500, 310], [270, 312], [0, 300]]}], "enter": {"line": [[722, 246], [778, 246]], "walkIn": [0, -1], "beginAt": 1, "walkOut": 70}},
   "entrance-firefly-hollow-angled": {"treesMayCover": [0, 88], "front": "entrance-firefly-hollow-front", "backLine": 179, "frontLine": 202,
    "solid": [{"area": [[5, 136], [29, 98], [229, 94], [291, 91], [332, 177], [318, 196], [225, 205], [203, 208], [132, 213], [122, 206], [122, 184], [122, 178], [72, 178], [72, 196], [60, 201], [40, 202], [5, 192]]}],
    "enter": {"line": [[66, 197], [126, 203]], "walkIn": [0.3, -0.95], "beginAt": 1, "walkOut": 78}},
@@ -43,7 +43,7 @@
  },
  "entering": {"fadeOutSeconds": 0.7, "awaySeconds": 0.45, "fadeInSeconds": 0.6, "walkOut": 84},
  "mist": [
-  {"over": "entrance-misty-forest", "wisps": 5, "spread": [170, 16], "center": [820, 292], "strength": 0.34, "secondsAcross": 18}
+  {"over": "entrance-misty-forest", "wisps": 5, "spread": [170, 16], "center": [750, 284], "strength": 0.34, "secondsAcross": 18}
  ],
  "shadowColor": "#3c1e46", "shadowStrength": 0.34
 }

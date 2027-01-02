@@ -27,7 +27,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lamp post | 43 by 105, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
-| Misty forest entrance | 1640 by 346, one wide stretch of an older, darker forest that fills the top of the map: a clearing between giant mushrooms, a tree with shelf mushrooms on the left, a twisted mossy tree on the right, low roots along the front. At each end a mossy stone outcrop (the same stone as the valley gate) keeps the ordinary woods apart from it; no ordinary tree ever shows behind or above it. Every trunk keeps its own roots and crown. At night the caps glow and the far mist shimmers faintly |
+| Misty forest entrance | 1500 by 330, starting at the top edge of the map: our own trees grown taller and recolored, a dark empty floor, simple mushrooms that glow at night; both ends fade into ordinary trees |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
 | Waterfall | 244 by 208, 12 pictures that repeat |
@@ -120,3 +120,17 @@ An entrance never stands in the open. Dense trees close in right behind it, abov
 
 ## Entrances: which way they face
 Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The hollow and the lake use the `-angled` pictures, and the gate is built in layers (tools/gemini_valley_gate.py) so its stone shows the sides you would see coming from the right. An entrance must always look like part of something bigger (a cliff, a forest, the river), never like a door leaned on the trees. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.
+
+## Calm art: how to avoid the AI look
+
+The cottages are the standard. What sets them apart from art that looks like AI, measured and read up on Jan 1:
+
+1. **One idea each.** A flower roof. A mushroom cap. An acorn. Say it in five words. If a thing needs a list, take things off the list.
+2. **Empty space.** At least half of it is plain surface. Detail goes only where the eye should land, such as the door.
+3. **Draw at game size.** Gemini must draw on a grid where one square is one game pixel. Shrinking a finer picture turns its detail into speckle.
+4. **Patches, not specks.** Few colors, in patches big enough to see. No stray single pixels.
+5. **Clear light.** One light side, one dark side, bright highlights, warm color. Not an even gray-green haze.
+6. **A clear outline** and a shape you'd recognize filled in with one color.
+7. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture.
+
+`tools/art_check.py` finds speckle and mush. `tools/declutter.py` cleans leaves and plants well, but it can't rescue a crowded design: that needs a new, simpler drawing.

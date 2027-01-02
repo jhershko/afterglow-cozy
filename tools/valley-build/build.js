@@ -39,14 +39,17 @@ function bumps(name, x, y, room) {
 /* The border woods: staggered rows, close enough that no gaps show. Trees on the south side stand far enough in that
    their crowns never hang over ground you can walk on. */
 const GREEN = ['tree-mature-1', 'tree-mature-1', 'tree-mature-1', 'tree-forked-1', 'tree-mature-1-hollow'], PINK = ['tree-blossom-1', 'tree-blossom-1', 'tree-blossom-forked-1'];
+/* Where the water plants may grow: the bank above the lotus, right up to the river and a little way into it, so the river vanishes among them. */
+const lush = (x, y) => { const P = V.waterPlants.bank, X = x / T, Y = y / T; let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if (b > Y !== e > Y && X < (d - a) * (Y - b) / (e - b) + a) c = !c; } return c && L.water(x, y) > -26; };
 /* Around the royal lake the wall is giant water plants instead of trees. The edge of that area is ragged, so the two mix. */
 const WP = V.waterPlants, wet = (x, y) => Math.hypot((x / T - WP.center[0]) / WP.radius[0], (y / T - WP.center[1]) / WP.radius[1]) < 1 + (noise(x / 90, y / 70, 85) - .5) * .3;
 {
   const q = rng(21), any = a => a[Math.floor(q() * a.length)] + '-' + (q() < .5 ? 1 : 2); let n = 0;
   for (let y = 60 * T; y < L.height + 150; y += 30, n++) for (let x = WP.center[0] * T - 620 + (n % 2) * 41; x < L.width + 60; x += 82) {
-    const X = x + (q() - .5) * 30, Y = y + (q() - .5) * 16, tall = any(['lake-leaves', 'lake-leaves', 'lake-leaves', 'lake-reeds', 'lake-reeds', 'lake-vines']), low = any(['lake-pads']);
-    if (!wet(X, Y) || !L.woods(X, Math.min(Y, L.height))) continue;
-    const name = L.woods(X, Y - 116) ? tall : L.woods(X, Y - 62) ? low : null; if (name && !bumps(name, X, Y, 0)) put(name, X, Y);
+    const X = x + (q() - .5) * 30, Y = y + (q() - .5) * 16, tall = any(['lake-leaves', 'lake-leaves', 'lake-leaves', 'lake-leaves', 'lake-reeds']), low = any(['lake-pads']);
+    if (!wet(X, Y) || !lush(X, Y)) continue;
+    const name = lush(X, Y - 70) ? tall : low;      // low pads along the edges, tall plants behind them
+    if (name && !bumps(name, X, Y, 0)) put(name, X, Y);
   }
 }
 /* Trees placed by hand, where a gap needed filling. */
@@ -54,7 +57,7 @@ for (const [name, x, y] of V.standingTrees) put(name, x * T, y * T);
 let row = 0;
 for (let y = 24; y < L.height + 175; y += 46, row++) for (let x = -50 + (row % 2) * 41; x < L.width + 60; x += 82) {
   const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 26, name = r() < .2 ? pick(PINK) : pick(GREEN);
-  if (wet(X, Y) || !L.woods(X, Math.min(Y, L.height)) || !L.woods(X, Math.max(0, Y - 125)) || bumps(name, X, Y, 0)) continue;
+  if ((wet(X, Y) && lush(X, Y)) || !L.woods(X, Math.min(Y, L.height)) || !L.woods(X, Math.max(0, Y - 125)) || bumps(name, X, Y, 0)) continue;
   put(name, X, Y);
 }
 
