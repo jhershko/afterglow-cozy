@@ -46,5 +46,8 @@ with sync_playwright() as p:
       return{share:+(count/(T.q.length/5)).toFixed(4),bad,some:worst.filter((_,i)=>i%25===0)}}'''))
     for z in(960,1600):
         print('zoom',z,'ms to work out one picture',g.evaluate('''async z=>{const A=afterglow;A.settings.zoom=z;const out={};for(const[n,x,y]of[['green',83,58],['meadow',24,74],['lake',140,94]]){A.me.x=x*32;A.me.y=y*32;A.step(.02);A.step(.02);const t=performance.now();for(let i=0;i<30;i++){A.step(1/60);A.draw()}out[n]=+((performance.now()-t)/30).toFixed(1)}return out}''',z))
+    print('day and night',g.evaluate('''()=>{const A=afterglow,D=A.day,T=D.T;D.paused=false;D.fast=false;let jump=0,was=null;for(let s=0;s<=D.length*60;s++){D.set(s/60);if(was!==null)jump=Math.max(jump,Math.abs(D.night-was));was=D.night}
+      const at=m=>{D.set(m);return D.part+' '+D.night.toFixed(2)},r={start:at(T.startAtMinute),noon:at(T.dayMinutes/2),dusk:at(T.dayMinutes-T.duskMinutes/2),midnight:at(T.dayMinutes+T.nightMinutes/2),dawn:at(D.length-T.dawnMinutes/2),biggestJumpInASecond:+jump.toFixed(3)};
+      D.set(1);for(let i=0;i<600;i++)A.step(1/60);r.tenSecondsMoved=+((D.minute-1)*60).toFixed(1);D.paused=true;for(let i=0;i<60;i++)A.step(1/60);r.pausedMoved=+((D.minute-1)*60-r.tenSecondsMoved).toFixed(1);D.paused=false;return r}'''))
     print('page errors',errs);b.close()
 srv.kill()

@@ -1,0 +1,18 @@
+{
+ "about": "Day and night. Times are real minutes of play. A full turn is dayMinutes plus nightMinutes, and minute 0 is early morning, just after dawn. Dusk is the last part of the day and dawn is the last part of the night. Time only moves while the game is open.",
+ "dayMinutes": 15,
+ "nightMinutes": 7,
+ "duskMinutes": 1,
+ "dawnMinutes": 1,
+ "startAtMinute": 0,
+ "fastForwardTimes": 60,
+ "light": {
+  "about": "night: the color everything is dyed after dark. moonlight: added on top, brightest in the middle of the screen; moonlightStrength is from 0 to 1, moonlightReach is a share of the screen's width. glowOfDusk: a warm tint halfway through dusk and dawn.",
+  "night": "#6a4482",
+  "moonlight": "#8d4c86",
+  "moonlightStrength": 0.12,
+  "moonlightReach": 0.6,
+  "glowOfDusk": "#ffd76a",
+  "glowOfDuskStrength": 0.2
+ }
+}

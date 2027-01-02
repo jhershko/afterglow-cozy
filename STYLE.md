@@ -54,7 +54,8 @@ Inside the valley, plants and trees are to a faerie what they are to a human. An
 The code does all lighting: day and night, glow, sunrays and shadows on the ground. So the art itself is drawn in plain daylight.
 
 - Day light `#d6c3cc`, sun patches `#fff3c9`, sunrays `#fff0b8`
-- Night light `#542a68`, moonlight `#8d4c86`
+- Night light in the valley `#6a4482`, even across the screen, with a faint touch of moonlight `#8d4c86` in the middle. It matches `art/reference/valley-night.png`. The older test pages used a darker `#542a68` with strong moonlight, which turned wide paths hot pink
+- A day is 15 minutes and a night is 7, with a minute of dusk and a minute of dawn inside them. Timing and night colors are in `game/time.json`
 - Flower glow: pink `#ff5fa8`, gold `#ffd84a`, mint `#7dffb4`
 - Faerie wings glow softly at night and light their owner and the ground nearby: `#ffc6ee`, reaching about 58 game pixels
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`

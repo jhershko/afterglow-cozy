@@ -1,5 +1,5 @@
-/* The debug menu: a few sliders that change the game while you play. Open it with the ` key or the Debug button. */
-window.AfterglowDebug = function ({settings, report, where}) {
+/* The debug menu: sliders and buttons that change the game while you play. Open it with the ` key or the Debug button. */
+window.AfterglowDebug = function ({settings, day, report, where}) {
   const box = document.querySelector('#debug'), open = document.querySelector('#debug-open'), game = document.querySelector('#view');
   const show = v => { box.hidden = !v; open.setAttribute('aria-expanded', v); };
   const toggle = () => { show(box.hidden); game.focus(); };
@@ -12,9 +12,18 @@ window.AfterglowDebug = function ({settings, report, where}) {
     input.oninput = () => { settings[name] = +input.value; out.textContent = shown[name](settings[name]); };
     input.onchange = () => game.focus();                            // give the arrow keys back to walking
   }
+  // Time of day: drag to any moment, hold it still, or hurry it along.
+  const time = box.querySelector('#timeOfDay'), timeText = box.querySelector('output[for=timeOfDay]'), pause = box.querySelector('#pause'), fast = box.querySelector('#fast');
+  const minutes = m => `${Math.floor(m)}:${String(Math.floor(m % 1 * 60)).padStart(2, '0')}`;
+  const showTime = () => { timeText.textContent = `${day.part}, ${minutes(day.minute)} of ${minutes(day.length)}`; time.value = day.minute; pause.setAttribute('aria-pressed', day.paused); fast.setAttribute('aria-pressed', day.fast); };
+  Object.assign(time, {min: 0, max: day.length - .01, step: .01}); showTime();
+  time.oninput = () => { day.set(+time.value); showTime(); }; time.onchange = () => game.focus();
+  pause.onclick = () => { day.paused = !day.paused; showTime(); game.focus(); };
+  fast.onclick = () => { day.fast = !day.fast; if (day.fast) day.paused = false; showTime(); game.focus(); };
+  setInterval(() => { if (!box.hidden) showTime(); }, 100);
   const copy = box.querySelector('#copy');
   copy.onclick = async () => {
-    const text = `zoom ${settings.zoom}, walking speed ${settings.walkingSpeed}, standing at ${where()}, ${report()}`;
+    const text = `zoom ${settings.zoom}, walking speed ${settings.walkingSpeed}, standing at ${where()}, ${day.part} at ${minutes(day.minute)}, ${report()}`;
     try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; } catch { box.querySelector('#numbers').textContent = text; }
     setTimeout(() => copy.textContent = 'Copy my numbers', 1500); game.focus();
   };

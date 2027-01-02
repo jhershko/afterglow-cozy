@@ -1,0 +1,22 @@
+/* The game's clock. It counts minutes of play, from 0 up to one full day and night, then starts over.
+   It only moves when the game tells it to, so time stands still while nobody is playing. To continue a saved game,
+   give the saved minute to set(). */
+(function () {
+'use strict';
+const soft = v => v * v * (3 - 2 * v);                              // starts and ends gently instead of all at once
+class Clock {
+  constructor(T) { this.T = T; this.length = T.dayMinutes + T.nightMinutes; this.paused = false; this.fast = false; this.set(T.startAtMinute); }
+  set(minute) { this.minute = ((minute % this.length) + this.length) % this.length; }
+  run(seconds) { if (!this.paused) this.set(this.minute + seconds / 60 * (this.fast ? this.T.fastForwardTimes : 1)); }
+  get part() {
+    const T = this.T, m = this.minute;
+    return m < T.dayMinutes - T.duskMinutes ? 'day' : m < T.dayMinutes ? 'dusk' : m < this.length - T.dawnMinutes ? 'night' : 'dawn';
+  }
+  /* How dark it is: 0 is full day, 1 is full night. */
+  get night() {
+    const T = this.T, m = this.minute, p = this.part;
+    return p === 'day' ? 0 : p === 'night' ? 1 : p === 'dusk' ? soft((m - T.dayMinutes + T.duskMinutes) / T.duskMinutes) : 1 - soft((m - this.length + T.dawnMinutes) / T.dawnMinutes);
+  }
+}
+window.AfterglowClock = Clock;
+})();

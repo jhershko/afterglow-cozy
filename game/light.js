@@ -1,0 +1,26 @@
+/* The light. Each picture is first drawn in plain daylight. Then this file paints a second, smaller picture that says what
+   color the light is at each spot (the light map), and the two are multiplied: white light changes nothing, plum light
+   turns everything plum. By full day there is nothing to do, so daytime costs nothing. */
+(function () {
+'use strict';
+const SHRINK = 2;                                                   // light is soft, so a half size map looks the same and is quicker
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), css = c => `rgb(${c.map(v => Math.round(Math.min(255, v)))})`;
+class Light {
+  constructor(L) {
+    this.L = L; this.night = rgb(L.night); this.moon = rgb(L.moonlight); this.warm = rgb(L.glowOfDusk);
+    this.map = document.createElement('canvas'); this.pen = this.map.getContext('2d', {alpha: false});
+  }
+  /* The color of the light away from the moonlight. n is how dark it is, 0 to 1. */
+  color(n) { return mix(mix([255, 255, 255], this.night, n), this.warm, (1 - Math.abs(n * 2 - 1)) * this.L.glowOfDuskStrength); }
+  draw(target, w, h, n) {
+    if (n <= 0) return;
+    const m = this.map, g = this.pen, mw = Math.ceil(w / SHRINK), mh = Math.ceil(h / SHRINK), base = this.color(n), k = n * this.L.moonlightStrength;
+    if (m.width !== mw || m.height !== mh) { m.width = mw; m.height = mh; }
+    const s = g.createRadialGradient(mw / 2, mh / 2, 0, mw / 2, mh / 2, mw * this.L.moonlightReach);
+    s.addColorStop(0, css(base.map((v, i) => v + this.moon[i] * k))); s.addColorStop(1, css(base));
+    g.fillStyle = s; g.fillRect(0, 0, mw, mh);
+    target.save(); target.globalCompositeOperation = 'multiply'; target.imageSmoothingEnabled = true; target.drawImage(m, 0, 0, mw * SHRINK, mh * SHRINK); target.restore();
+  }
+}
+window.AfterglowLight = Light;
+})();
