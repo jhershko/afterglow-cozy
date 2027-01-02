@@ -2,7 +2,7 @@
    1. light(): the light that glowing things throw on the ground and on whatever stands near them. It goes into light.js's map.
    2. draw(): the glowing parts themselves, drawn on top of the dark picture, plus a soft halo around them.
    Flowers, cottages and entrances never move, so both jobs are painted once for each 512 by 512 piece of the valley and kept.
-   Only the lamps and the faeries' wings are worked out again for every picture. */
+   Only the lamps, the faeries' wings and the dots in the trees are worked out again for every picture. */
 (function () {
 'use strict';
 const SIZE = 512, HALO = 8;                                         // HALO: the blur comes from a copy this many times smaller
@@ -14,6 +14,7 @@ class Glow {
     this.world = world; this.pictures = pictures; this.S = settings; this.lamp = lamp; this.pieces = new Map(); this.spots = new Map();
     this.sheet = canvas(1, 1); this.pen = this.sheet.getContext('2d'); this.small = [2, 4, 8].map(() => canvas(1, 1));
     this.body = canvas(160, 140); this.wings = canvas(160, 140);
+    this.flowers = new Set(world.info.folders.flowers); this.dotPic = this.dotPicture();
     this.lampSpot = this.softSpot(rgb(lamp.lightColor), settings.lamp.reach); this.wingSpot = this.softSpot(rgb(settings.wings.color), settings.wings.reach);
     // The lamps open one after another around the green, like the hands of a clock.
     const L = world.lamps, mx = L.reduce((a, t) => a + t.x, 0) / L.length, my = L.reduce((a, t) => a + t.y, 0) / L.length;
@@ -53,14 +54,60 @@ class Glow {
   /* The lights one kind of thing gives off, ready to stamp. Worked out once per picture. */
   lightsOf(name) {
     if (!this.spots.has(name)) {
-      const L = {...this.S.light, ...this.S.lightOf[name]};
-      this.spots.set(name, this.measure(this.pictures[name + '-glow']).map(p => {
+      const L = {...this.S.light, ...(this.flowers.has(name) ? {strength: this.S.flowers.light} : {}), ...this.S.lightOf[name]};
+      const all = this.measure(this.pictures[name + '-glow']).map(p => {
         const reach = Math.round(clamp(L.reach * Math.sqrt(p.size / 60) ** .7, L.reach * .8, L.farthest));
         return {x: p.x, y: p.y, reach, strength: L.strength * clamp(Math.sqrt(p.size / 60), .25, 1.4), pic: this.softSpot(p.color, reach)};
-      }));
+      });
+      if (L.downOnly) this.keepDown(all, this.pictures[name + '-glow']);
+      this.spots.set(name, all);
     }
     return this.spots.get(name);
   }
+
+  /* Cuts away the part of each light that would shine up past the picture's topmost glowing edge. */
+  keepDown(lights, pic) {
+    const w = pic.width, h = pic.height, c = canvas(w, h), g = c.getContext('2d'); g.drawImage(pic, 0, 0); const d = g.getImageData(0, 0, w, h).data, edge = [];
+    for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) if (d[(y * w + x) * 4 + 3] > 200) { edge.push([x, y]); break; }
+    for (const q of lights) {
+      const p = q.pic.getContext('2d'), X = q.x - q.reach, Y = q.y - q.reach; p.globalCompositeOperation = 'destination-out'; p.beginPath(); p.moveTo(-9, -9);
+      p.lineTo(-9, edge[0][1] - Y); for (const [x, y] of edge) p.lineTo(x - X, y - Y); p.lineTo(q.reach * 2 + 9, edge[edge.length - 1][1] - Y); p.lineTo(q.reach * 2 + 9, -9); p.fill();
+    }
+  }
+
+  /* ---------- Blue dots in the mature trees ---------- */
+  dotPicture() {
+    const D = this.S.treeLights, r = D.halo, c = canvas(r * 2, r * 2), g = c.getContext('2d'); g.globalAlpha = D.haloStrength; g.drawImage(this.softSpot(rgb(D.color), r), 0, 0); g.globalAlpha = 1;
+    g.fillStyle = D.color; g.fillRect(r - 1, r - 2, 2, 4); g.fillRect(r - 2, r - 1, 4, 2); g.fillStyle = D.middle; g.fillRect(r - 1, r - 1, 2, 2); return c;      // a tiny round dot, palest in the middle
+  }
+  /* Picks spots on this tree's leaves, the same ones every time but different from its neighbors, and leaves out any that something in front covers. */
+  dotsOn(t) {
+    if (t.dots) return t.dots;
+    const D = this.S.treeLights, low = D.leavesDownTo[t.name], list = this.world.onScreen(t.left, t.top, t.w, t.h), me = list.indexOf(t), all = [];
+    let s = (Math.round(t.x) * 7919 + Math.round(t.y) * 104729) % 2147483646 + 1; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 4; i++) r();
+    t.startsAt = r();
+    for (let n = 0; n < 400 && all.length < D.dots; n++) {
+      const x = 4 + Math.floor(r() * (t.w - 8)), y = 4 + Math.floor(r() * (low - 4)); if (!this.solidAt(t, x, y) || !this.leafAt(t, x, y) || all.some(([a, b]) => Math.hypot(a - x, b - y) < D.apart)) continue;
+      all.push([x, y]);
+    }
+    t.dots = all.filter(([x, y]) => !list.some((o, i) => i > me && o.w >= 40 && x + t.left >= o.left && y + t.top >= o.top && x + t.left < o.left + o.w && y + t.top < o.top + o.h && this.solidAt(o, x + t.left - o.left, y + t.top - o.top)));
+    return t.dots;
+  }
+  /* Leaves are higher than a faerie is tall, so a faerie in front of a tree never covers a dot. */
+  drawDots(target, x, y, w, h, n, time, list) {
+    const D = this.S.treeLights, turn = D.secondsBrighter + D.secondsDimmer, r = D.halo;
+    target.save(); target.globalCompositeOperation = 'screen';
+    for (const t of list) {
+      if (!D.leavesDownTo[t.name]) continue;
+      const dots = this.dotsOn(t), p = (time + t.startsAt * turn) % turn, up = p < D.secondsBrighter ? p / D.secondsBrighter : 1 - (p - D.secondsBrighter) / D.secondsDimmer;
+      const k = n * (D.dimmest + (D.brightest - D.dimmest) * up * up * (3 - 2 * up)); target.globalAlpha = k;
+      for (const [a, b] of dots) {
+        const X = a + t.left - x, Y = b + t.top - y; if (X > -r && Y > -r && X < w + r && Y < h + r) target.drawImage(this.dotPic, X - r, Y - r);
+      }
+    }
+    target.restore();
+  }
+  leafAt(o, x, y) { const c = this.colors.get(o.pic), i = (y * o.w + x) * 4; return c[i + 1] > c[i] || (c[i] > 190 && c[i + 2] > 120 && c[i + 2] > c[i + 1]); }      // green, or bright pink; never bark
 
   /* ---------- Pieces of the valley that never change ---------- */
   piece(i, j) {
@@ -77,14 +124,14 @@ class Glow {
       }
     }
     delete P.pen;
-    const list = this.world.onScreen(X, Y, SIZE, SIZE).filter(t => !t.info.opens);
+    const list = this.world.onScreen(X, Y, SIZE, SIZE).filter(t => !t.info.opens); for (const t of list) if (this.S.treeLights.leavesDownTo[t.name]) this.dotsOn(t);
     if (list.some(t => this.pictures[t.name + '-glow'])) { P.shine = canvas(SIZE, SIZE); const g = P.shine.getContext('2d'); for (const t of list) this.stamp(g, t, X, Y, 0); }
     this.pieces.set(k, P); return P;
   }
   /* Adds one standing thing to a glow sheet: first rub out whatever it covers, then draw its own glowing parts. */
   stamp(g, t, X, Y, time) {
     g.globalCompositeOperation = 'destination-out'; g.drawImage(this.world.pictureOf(t, time), t.left - X, t.top - Y); g.globalCompositeOperation = 'source-over';
-    const own = this.pictures[(t.info.opens ? 'lamp-' + String(Math.round(t.open * (t.pics.length - 1)) + 1).padStart(2, '0') : t.name) + '-glow']; if (own) g.drawImage(own, t.left - X, t.top - Y);
+    const own = this.pictures[(t.info.opens ? 'lamp-' + String(Math.round(t.open * (t.pics.length - 1)) + 1).padStart(2, '0') : t.name) + '-glow']; if (own) { if (this.flowers.has(t.name)) g.globalAlpha = this.S.flowers.shine; g.drawImage(own, t.left - X, t.top - Y); g.globalAlpha = 1; }
   }
   /* How much of a flower's glow shows, 0 to 1, so one hidden behind a tree doesn't light up the tree's leaves. */
   seen(list, n, q) {
@@ -97,9 +144,9 @@ class Glow {
     return open / points.length;
   }
   solidAt(o, x, y) {
-    this.alphas ||= new Map();
-    if (!this.alphas.has(o.pic)) { const c = canvas(o.w, o.h), g = c.getContext('2d'); g.drawImage(o.pic, 0, 0); this.alphas.set(o.pic, g.getImageData(0, 0, o.w, o.h).data.filter((_, i) => i % 4 === 3)); }
-    return this.alphas.get(o.pic)[y * o.w + x] > 128;
+    this.colors ||= new Map();
+    if (!this.colors.has(o.pic)) { const c = canvas(o.w, o.h), g = c.getContext('2d'); g.drawImage(o.pic, 0, 0); this.colors.set(o.pic, g.getImageData(0, 0, o.w, o.h).data); }
+    return this.colors.get(o.pic)[(y * o.w + x) * 4 + 3] > 128;
   }
   eachPiece(x, y, w, h, use) { for (let j = Math.floor(y / SIZE); j <= Math.floor((y + h - 1) / SIZE); j++) for (let i = Math.floor(x / SIZE); i <= Math.floor((x + w - 1) / SIZE); i++) use(this.piece(i, j), i * SIZE - x, j * SIZE - y); }
   /* Gets pieces ready ahead of time, one at a time, so night never starts with a hitch. */
@@ -145,6 +192,7 @@ class Glow {
     });
     target.save(); target.globalCompositeOperation = 'screen'; target.globalAlpha = n * this.S.shine; target.drawImage(s, 0, 0);
     target.imageSmoothingEnabled = true; target.globalAlpha = n * this.S.halo; target.drawImage(this.small[2], ox, oy, W, H); target.restore();
+    this.drawDots(target, x, y, w, h, n, time, list);
   }
   addFaerie(g, f, x, y) {
     const b = this.body.getContext('2d'), v = this.wings.getContext('2d'), a = f.x - x - 80, c = f.y - y - 110; b.clearRect(0, 0, 160, 140); v.clearRect(0, 0, 160, 140);

@@ -56,5 +56,10 @@ with sync_playwright() as p:
       for(let k=0;k<24;k++){const x=300+k,y=2100+(k>>1);c.fillStyle='#8abb48';c.fillRect(0,0,w,h);const list=W.onScreen(x,y,w,h);A.light.draw(c,x,y,w,h,1,1,(g,a,b,p,q)=>G.light(g,a,b,p,q,1,0,[]));G.draw(c,x,y,w,h,1,0,list,[]);const d=c.getImageData(500-k,250-(k>>1),300,200).data;if(!base){base=d;for(let i=0;i<d.length;i+=4){low=Math.min(low,d[i]);high=Math.max(high,d[i])}}else for(let i=0;i<d.length;i++)strobe=Math.max(strobe,Math.abs(d[i]-base[i]))}
       A.light.L.moonlightStrength=moon;const lamps=m=>{A.day.set(m);G.openLamps(A.day);return W.lamps.map(t=>t.open).reduce((a,b)=>a+b)/W.lamps.length};
       return{wrongPixels:wrong,strobe,groundFrom:low,groundTo:high,lampsOpenNoon:lamps(5),atDusk:+lamps(14.78).toFixed(2),atNight:lamps(18),atDawn:+lamps(21.78).toFixed(2),atEnd:lamps(21.99)}}'''))
+    # Tree dots: a full turn takes 4 seconds, half getting brighter; only mature trees have them; every dot sits on a leaf
+    print('tree dots',g.evaluate('''()=>{const A=afterglow,G=A.glow,W=A.world,w=300,h=300,c=document.createElement('canvas');c.width=w;c.height=h;const p=c.getContext('2d',{willReadFrequently:true}),t=W.onScreen(0,0,5120,3392).find(t=>G.S.treeLights.leavesDownTo[t.name]&&G.dotsOn(t).length>5),x=t.left-60,y=t.top-60,sum=s=>{p.clearRect(0,0,w,h);p.fillStyle='#000';p.fillRect(0,0,w,h);G.drawDots(p,x,y,w,h,1,s,[t]);return p.getImageData(0,0,w,h).data.reduce((a,b)=>a+b)-w*h*255};
+      const v=[];for(let s=0;s<8;s+=.05)v.push(sum(s));let up=0,down=0;for(let i=1;i<=80;i++)v[i]>v[i-1]?up++:down++;let repeat=0;for(let i=0;i<80;i++)repeat=Math.max(repeat,Math.abs(v[i]-v[i+80]));
+      const young=W.onScreen(0,0,5120,3392).filter(t=>t.dots&&/young/.test(t.name)).length;
+      const trees=W.onScreen(0,0,5120,3392).filter(t=>G.S.treeLights.leavesDownTo[t.name]);return{secondsBrighter:+(up*.05).toFixed(1),secondsDimmer:+(down*.05).toFixed(1),repeatError:repeat,dimmest:Math.min(...v),brightest:Math.max(...v),youngTreesWithDots:young,trees:trees.length,mostDots:Math.max(...trees.map(t=>G.dotsOn(t).length))}}'''))
     print('page errors',errs);b.close()
 srv.kill()

@@ -1,11 +1,16 @@
 {
- "about": "Everything that glows after dark. Distances are game pixels, strengths are from 0 to 1. glowing: pictures that have a night picture (the same name ending in -glow). shine: how brightly the glowing parts themselves show. halo: the soft blur around them. light: how they light the ground and things nearby; reach is how far for a tiny glow, and bigger glows reach farther, up to farthest. breathing: how much all of it slowly brightens and fades. Lamp timing and color are in art/village/lamp/lamp.json.",
+ "about": "Everything that glows after dark. Distances are game pixels, strengths are from 0 to 1. glowing: pictures that have a night picture (the same name ending in -glow). shine: how brightly the glowing parts themselves show. halo: the soft blur around them. light: how they light the ground and things nearby; reach is how far for a tiny glow, and bigger glows reach farther, up to farthest. breathing: how much all of it slowly brightens and fades. lightOf: changes for one thing; downOnly means its light never goes up past its own top edge. flowers: how much softer the small flowers are (1 would be as strong as everything else for shine; light is their light strength). treeLights: the small blue dots in the leaves of mature trees; dots is how many on each tree, apart is the least space between them, leavesDownTo is the lowest row of leaves in each tree picture, and a tree not listed has none. Lamp timing and color are in art/village/lamp/lamp.json.",
  "glowing": ["bell-butter", "bell-pink", "blossom-tree-great", "cottage-acorn", "cottage-blossom", "cottage-toadstool", "daisy-pink", "daisy-white", "entrance-firefly-hollow-angled", "entrance-misty-forest", "entrance-royal-lake-angled", "meadow-coral", "meadow-gold", "meadow-pink", "meadow-white", "peony-blush", "peony-coral", "spire-gold", "spire-mint", "spire-pink", "tulip-pink", "tulip-white", "tulip-yellow", "valley-gate-angled"],
  "shine": 0.42,
  "halo": 0.7,
  "breathing": 0.06,
  "light": {"strength": 0.5, "reach": 30, "farthest": 70},
- "lightOf": {},
+ "lightOf": {"cottage-blossom": {"downOnly": true}},
+ "flowers": {"shine": 0.5, "light": 0.24},
+ "treeLights": {
+  "color": "#7cc4f2", "middle": "#a8dcfa", "dots": 14, "apart": 14, "secondsBrighter": 2, "secondsDimmer": 2, "dimmest": 0.12, "brightest": 0.8, "halo": 10, "haloStrength": 0.5,
+  "leavesDownTo": {"tree-mature-1": 92, "tree-mature-1-hollow": 92, "tree-blossom-1": 92, "tree-forked-1": 80, "tree-blossom-forked-1": 80}
+ },
  "lamp": {"strength": 0.9, "reach": 110, "startWhenThisDark": 0.5},
  "wings": {"strength": 0.5, "reach": 58, "height": 34, "color": "#ffc6ee"}
 }
