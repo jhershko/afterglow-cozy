@@ -97,7 +97,10 @@ function follow(dt, F) {
 /* ---------- 5. Drawing ---------- */
 const shadows = new Map();
 function shadow(half) {
-  if (!shadows.has(half)) { const h = Math.max(3, Math.round(half * .24)), c = canvas(half * 2, h * 2), g = c.getContext('2d'); g.fillStyle = info.shadowColor; for (let y = 0; y < h * 2; y++) { const w = Math.round(half * Math.sqrt(1 - ((y + .5 - h) / h) ** 2)); g.fillRect(half - w, y, w * 2, 1); } shadows.set(half, c); }
+  if (!shadows.has(half)) { const h = Math.max(3, Math.round(half * .24)), c = canvas(half * 2, h * 2), g = c.getContext('2d'); g.fillStyle = info.shadowColor; for (let y = 0; y < h * 2; y++) { const w = Math.round(half * Math.sqrt(1 - ((y + .5 - h) / h) ** 2)); if (half < 140) { g.fillRect(half - w, y, w * 2, 1); continue; }
+      // A huge crown: the edge is made of round leaf shapes, and spots of sunlight fall through, more of them toward the outside.
+      for (let x = 0; x < half * 2; x++) { const u = (x - half) / half, v = (y + .5 - h) / h, a = Math.atan2(v, u), r = Math.hypot(u, v) + .035 * Math.sin(a * 23) + .03 * Math.sin(a * 11 + 1), i = Math.floor(x / 15), j = Math.floor(y / 8), q = n => { const k = Math.sin(i * 127.1 + j * 311.7 + n * 74.7) * 43758.5; return k - Math.floor(k); }, size = (q(1) < r * .9 - .1 ? 1 : 0) * (2.5 + q(2) * 4), sun = Math.hypot(x - i * 15 - 5 - q(3) * 5, (y - j * 8 - 3 - q(4) * 2) * 1.9) < size; if (r < .97 && !sun) g.fillRect(x, y, 1, 1); } }
+    shadows.set(half, c); }
   return shadows.get(half);
 }
 function drawShadow(half, x, y) { const c = shadow(half); pen.globalAlpha = info.shadowStrength; pen.drawImage(c, Math.round(x - cam.x) - half, Math.round(y - cam.y) - 3 - (c.height >> 1)); pen.globalAlpha = 1; }

@@ -23,7 +23,7 @@
   "tree-young-1": {"solid": [{"oval": [31, 92, 12, 5]}], "shadow": 20},
   "tree-young-2": {"solid": [{"oval": [31, 90, 12, 5]}], "shadow": 20},
   "tree-blossom-young-1": {"solid": [{"oval": [31, 92, 12, 5]}], "shadow": 20},
-  "blossom-tree-great": {"solid": [{"oval": [252, 410, 92, 20]}], "shadow": 150, "seeThrough": {"strength": 0.5, "leavesDownTo": 282, "softEdge": 30, "fadeSeconds": 0.25}},
+  "blossom-tree-great": {"solid": [{"oval": [252, 410, 92, 20]}], "shadow": 215, "seeThrough": {"strength": 0.5, "leavesDownTo": 282, "softEdge": 30, "fadeSeconds": 0.25}},
   "cottage-blossom": {"solid": [{"area": [[10, 128], [139, 128], [139, 164], [10, 164]]}], "shadow": 75},
   "cottage-toadstool": {"solid": [{"area": [[22, 117], [139, 117], [139, 153], [22, 153]]}], "shadow": 72},
   "cottage-acorn": {"solid": [{"area": [[10, 125], [132, 125], [132, 161], [10, 161]]}], "shadow": 71},
@@ -42,7 +42,7 @@
   "entrance-firefly-hollow-angled": {"treesMayCover": [0, 88], "front": "entrance-firefly-hollow-front", "backLine": 179, "frontLine": 202,
    "solid": [{"area": [[5, 136], [29, 98], [229, 94], [291, 91], [332, 177], [318, 196], [225, 205], [203, 208], [132, 213], [122, 206], [122, 184], [122, 178], [72, 178], [72, 196], [60, 201], [40, 202], [5, 192]]}],
    "enter": {"line": [[66, 197], [126, 203]], "walkIn": [0.3, -0.95], "beginAt": 1, "walkOut": 78}},
-  "entrance-royal-lake-angled": {"treesMayCover": [0, 0], "front": "entrance-royal-lake-front", "backLine": 140, "frontLine": [[70, 162], [120, 180]], "walk": [[20, 184], [34, 170], [52, 163], [78, 160], [80, 138], [113, 138], [116, 174], [112, 192], [92, 206], [56, 208], [32, 200]], "solid": [{"area": [[6, 120], [40, 110], [232, 110], [232, 150], [190, 200], [140, 206], [119, 182], [118, 138], [75, 138], [75, 160], [50, 164], [8, 140]]}], "enter": {"line": [[78, 163], [116, 176]], "walkIn": [0.32, -0.95], "beginAt": 1, "walkOut": 72}}
+  "entrance-royal-lake-angled": {"shadow": 108, "treesMayCover": [0, 0], "front": "entrance-royal-lake-front", "backLine": 140, "frontLine": [[70, 162], [120, 180]], "walk": [[20, 184], [34, 170], [52, 163], [78, 160], [80, 138], [113, 138], [116, 174], [112, 192], [92, 206], [56, 208], [32, 200]], "solid": [{"area": [[6, 120], [40, 110], [232, 110], [232, 150], [190, 200], [140, 206], [119, 182], [118, 138], [75, 138], [75, 160], [50, 164], [8, 140]]}], "enter": {"line": [[78, 163], [116, 176]], "walkIn": [0.32, -0.95], "beginAt": 1, "walkOut": 72}}
  },
  "entering": {"fadeOutSeconds": 0.7, "awaySeconds": 0.45, "fadeInSeconds": 0.6, "walkOut": 84},
  "mist": [
