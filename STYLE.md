@@ -61,6 +61,7 @@ The code does all lighting: day and night, glow, sunrays and shadows on the grou
 - Glow strengths are in `game/glow.json`. Each thing's light takes the color of its own glowing parts. Lamps open one after another around the village green halfway through dusk, and close the same way at dawn
 - Small flowers glow softly, at about half strength. Mature trees (green and pink) have small baby blue dots `#7cc4f2` floating around them. Each dot circles the tree slowly, some out past the leaves, passes behind it and comes back around, and takes 2 seconds to brighten and 2 to dim at its own moment. Young trees never glow. The great blossom tree keeps its own pink lights
 - The Blossom cottage glows only from under its lowest petals, down onto the wall, never on the roof. `tools/blossom_underglow.py` makes that picture
+- Fireflies wake one by one at dusk and light the ground below them. Most gather at the hollow, the meadow and the river, and some drift in and out of the hollow log. Numbers are in `game/fireflies.json`
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
 
 ## Wings and idle movement

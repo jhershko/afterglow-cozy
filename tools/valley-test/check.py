@@ -60,5 +60,10 @@ with sync_playwright() as p:
     print('tree dots',g.evaluate('''()=>{const A=afterglow,G=A.glow,T=G.trees,t=T[0],d=G.dotsOn(t)[0];let up=0,down=0;for(let i=0;i<400;i++)G.dotGlow(d,(i+1)/100)>G.dotGlow(d,i/100)?up++:down++;
       let fastest=0,off=0,behind=0,all=0;for(const t of T.filter((_,i)=>i%20===0))for(const d of G.dotsOn(t))for(let s=0;s<30;s+=3){const a=G.dotAt(t,d,s),b=G.dotAt(t,d,s+.1);fastest=Math.max(fastest,Math.hypot(b.x-a.x,b.y-a.y)*10);const x=Math.round(a.x-t.left),y=Math.round(a.y-t.top),leaf=x>=0&&y>=0&&x<t.w&&y<t.h&&G.solidAt(t,x,y);all++;if(!leaf)off++;else if(a.near<=0)behind++}
       return{secondsBrighter:up/100,secondsDimmer:down/100,fastestPixelsASecond:Math.round(fastest),percentOffTheLeaves:Math.round(off/all*100),percentBehindTheTree:Math.round(behind/all*100),trees:T.length,youngTrees:T.filter(t=>/young/.test(t.name)).length}}'''))
+    # Fireflies: none by day, waking a few at a time at dusk, moving smoothly, and the log's visitors really go in and out
+    print('fireflies',g.evaluate('''()=>{const A=afterglow,F=A.flies,x=4200,y=1250,w=980,h=552,list=A.world.onScreen(x,y,w,h),count=n=>{F.update(x,y,w,h,n,50,list,[]);return F.now.length};
+      let fastest=0;for(const f of F.all)for(let s=0;s<20;s+=4){const a=F.at(f,s),b=F.at(f,s+.1);fastest=Math.max(fastest,Math.hypot(b.x-a.x,b.y-a.y)*10)}
+      const V=F.all.filter(f=>f.visit);let inn=0,out=0;for(const f of V){let a=0,b=0;for(let s=0;s<90;s+=.5){const q=F.at(f,s).ground-f.t.top;if(q<202)a=1;if(q>212)b=1}if(a)inn++;if(b)out++}
+      return{all:F.all.length,byDay:count(0),earlyDusk:count(.3),midDusk:count(.5),night:count(1),fastestPixelsASecond:Math.round(fastest),visitors:V.length,thatGoIn:inn,thatComeOut:out}}'''))
     print('page errors',errs);b.close()
 srv.kill()

@@ -8,7 +8,7 @@ const picture = async f => { const i = new Image(); i.src = `${f}?v=${AfterglowV
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
 /* ---------- 1. Loading ---------- */
-const [settings, info, valley, scenery, ground, rigData, timeData, glowData, lampData] = await Promise.all(['game/settings.json', 'game/things.json', 'map/valley.json', 'map/scenery.json', 'game-parts/ground.json', 'game/faerie-rig.json', 'game/time.json', 'game/glow.json', 'art/village/lamp/lamp.json'].map(json));
+const [settings, info, valley, scenery, ground, rigData, timeData, glowData, lampData, flyData] = await Promise.all(['game/settings.json', 'game/things.json', 'map/valley.json', 'map/scenery.json', 'game-parts/ground.json', 'game/faerie-rig.json', 'game/time.json', 'game/glow.json', 'art/village/lamp/lamp.json', 'game/fireflies.json'].map(json));
 const land = AfterglowLand.make(valley), T = land.tile, pictures = {};
 const view = new GroundView({valley, ground, settings: settings.ground, width: land.width, height: land.height});
 const me = {x: valley.start[0] * T, y: valley.start[1] * T, alpha: 1}; view.start(me.x, me.y);
@@ -29,7 +29,7 @@ for (const [who, n] of [['her', 1], ['him', 2]]) for (const v of ['front', 'side
 await Promise.all(jobs);
 const world = new AfterglowWorld({land, info, scenery, pictures, feet: settings.feet});
 const rig = FaerieRig.load({data: rigData, images: looks}), actors = {her: rig.actor('her'), him: rig.actor('him')};
-const day = new AfterglowClock(timeData), light = new AfterglowLight(timeData.light), glow = new AfterglowGlow({world, pictures, settings: glowData, lamp: lampData});      // day is the time of day; clock, further down, only runs the animations
+const day = new AfterglowClock(timeData), light = new AfterglowLight(timeData.light), glow = new AfterglowGlow({world, pictures, settings: glowData, lamp: lampData}), flies = new AfterglowFireflies({world, land, valley, glow, settings: flyData});      // day is the time of day; clock, further down, only runs the animations
 let who = settings.startAs;
 
 /* ---------- 2. Keys ---------- */
@@ -126,8 +126,10 @@ function draw(F, time) {
   for (let i = 0; i <= list.length; i++) { if (i === at) drawFaerie(); if (i < list.length) { const t = list[i]; pen.drawImage(world.pictureOf(t, time), t.left - cam.x, t.top - cam.y); } }
   drawMist(time);
   const faerie = {actor: actors[who], x: Math.round(me.x), y: Math.round(me.y), alpha: me.alpha, at};
-  light.draw(pen, cam.x, cam.y, F.vw, F.vh, n, day.deep, (g, x, y, w, h) => glow.light(g, x, y, w, h, n, time, [faerie]));
+  flies.update(cam.x, cam.y, F.vw, F.vh, n, time, list, [faerie]);
+  light.draw(pen, cam.x, cam.y, F.vw, F.vh, n, day.deep, (g, x, y, w, h) => { glow.light(g, x, y, w, h, n, time, [faerie]); flies.light(g, x, y); });
   glow.draw(pen, cam.x, cam.y, F.vw, F.vh, n, time, list, [faerie]);
+  flies.draw(pen, cam.x, cam.y, time);
   // Put it on the real screen: first grow by a whole number so pixels stay square, then shrink softly to fit exactly.
   bigPen.imageSmoothingEnabled = false; bigPen.drawImage(frame, 0, 0, big.width, big.height);
   out.imageSmoothingEnabled = big.width !== F.w; out.imageSmoothingQuality = 'high'; out.drawImage(big, 0, 0, F.vw * F.s, F.vh * F.s);
@@ -148,7 +150,7 @@ function teleport(tx, ty) {
   trip = null; held.clear(); Object.assign(me, {x, y, alpha: 1});
 }
 AfterglowDebug({settings, day, places: valley.teleports, teleport, report, where: () => `tile ${Math.floor(me.x / T)}, ${Math.floor(me.y / T)}`});
-window.afterglow = {me, cam, world, land, view, settings, valley, actors, day, light, glow, swap, step(dt) { const F = fit(); clock += dt; day.run(dt); move(dt); world.updateSeeThrough(dt, me.x, me.y); follow(dt, F); }, draw() { draw(fit(), clock); }, get trip() { return trip; }, get who() { return who; }};   // used by my own checks
+window.afterglow = {me, cam, world, land, view, settings, valley, actors, day, light, glow, flies, swap, step(dt) { const F = fit(); clock += dt; day.run(dt); move(dt); world.updateSeeThrough(dt, me.x, me.y); follow(dt, F); }, draw() { draw(fit(), clock); }, get trip() { return trip; }, get who() { return who; }};   // used by my own checks
 while (!view.ready(me.x - settings.zoom / 2, me.y - settings.zoom * .32, settings.zoom, settings.zoom * .6)) await new Promise(r => setTimeout(r, 60));
 $('#loading').remove(); screen.focus(); before = performance.now(); requestAnimationFrame(tick);
 })().catch(e => { console.error(e); document.querySelector('#loading p').textContent = 'The valley could not load. Try refreshing the page.'; });
