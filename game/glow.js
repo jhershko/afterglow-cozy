@@ -60,6 +60,7 @@ class Glow {
         const reach = Math.round(clamp(L.reach * Math.sqrt(p.size / 60) ** .7, L.reach * .8, L.farthest));
         return {x: p.x, y: p.y, reach, strength: L.strength * clamp(Math.sqrt(p.size / 60), .25, 1.4), pic: this.softSpot(p.color, reach)};
       });
+      for (const [x, y, reach, strength, color] of L.groundPools || []) all.push({x, y, reach, strength, pic: this.softSpot(rgb(color), reach)});      // light falling on the ground in front of it
       if (L.downOnly) this.keepDown(all, this.pictures[name + '-glow']);
       this.spots.set(name, all);
     }

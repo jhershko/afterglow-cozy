@@ -14,13 +14,15 @@ function size(name) {                                                      // wi
 }
 
 /* Big one-of-a-kind things first, so nothing else lands on them. Boxes: left, top, right, ground line. */
-const boxes = [];
+const boxes = [], stone = [];                                            // stone: the ground under things marked keepPlantsOff, as corner points on the map
+const onStone = (x, y) => stone.some(w => { let c = false; for (let i = 0, j = w.length - 1; i < w.length; j = i++) { const [a, b] = w[i], [d, e] = w[j]; if (b > y !== e > y && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; });
 function big(name, x, y) { put(name, x, y); const [w, h] = size(name); const [cl, cr] = INFO.things[name]?.treesMayCover || [0, 0]; boxes.push([x - w / 2 + cl, y - h, x + w / 2 - cr, y, name]); }
 for (const b of V.bigThings) {
   const [w, h] = size(b.picture);
   if (b.at) big(b.picture, b.at[0] * T, b.at[1] * T);
   else {
     const [[a, c], [d, e]] = INFO.things[b.picture].enter?.line || INFO.things[b.picture].line, left = b.doorwayAt[0] * T - (a + d) / 2, top = b.doorwayAt[1] * T - (c + e) / 2; big(b.picture, left + w / 2, top + h);
+    if (INFO.things[b.picture].keepPlantsOff) for (const s of INFO.things[b.picture].solid) stone.push(s.area.map(([x, y]) => [x + left, y + top]));
     for (const [part, x, y] of INFO.things[b.picture].parts || []) { const [pw, ph] = size(part); big(part, left + x + pw / 2, top + y + ph); }      // pieces of wall that always stand beside it
   }
 }
@@ -58,12 +60,12 @@ for (let y = 24; y < L.height + 175; y += 46, row++) for (let x = -50 + (row % 2
 
 /* Lone trees in the open. None on village land, so there is room for houses. */
 const [vx0, vy0, vx1, vy1] = V.villageLand.map(v => v * T), inVillage = (x, y, m = 0) => x > vx0 - m && x < vx1 + m && y > vy0 - m && y < vy1 + m;
-const open = (x, y, p, w) => x > 40 && y > 60 && x < L.width - 40 && y < L.height - 40 && !L.woods(x, y) && L.path(x, y) > p && L.water(x, y) > w;
+const open = (x, y, p, w) => x > 40 && y > 60 && x < L.width - 40 && y < L.height - 40 && !onStone(x, y) && !L.woods(x, y) && L.path(x, y) > p && L.water(x, y) > w;
 const M = V.places.meadow, inMeadow = (x, y) => Math.hypot((x / T - M[0] - 1) / 15, (y / T - M[1] - 1) / 11);
 const lone = [];
-for (let n = 0; n < 9000 && lone.length < 52; n++) {
+for (let n = 0; n < 436; n++) {                                            // always the same number of tries, so changing the woods in one place doesn't move the flowers everywhere else
   const x = r() * L.width, y = r() * L.height, q = r(), name = q < .22 ? pick(['tree-young-1', 'tree-young-2']) : q < .36 ? 'tree-blossom-young-1' : q < .62 ? pick(PINK) : pick(GREEN);
-  if (wet(x, y) || !open(x, y, 52, 60) || inVillage(x, y, 20) || inMeadow(x, y) < .95 || bumps(name, x, y, 30)) continue;
+  if (lone.length >= 52 || wet(x, y) || !open(x, y, 52, 60) || inVillage(x, y, 20) || inMeadow(x, y) < .95 || bumps(name, x, y, 30)) continue;
   const G = boxes.find(b => b[4] === 'blossom-tree-great'); if (x > G[0] - 60 && x < G[2] + 60 && y > G[1] && y < G[3] + 180) continue;      // the great tree stands alone
   if (L.path(x, y - 90) < 20 || lone.some(([a, b]) => Math.hypot(a - x, (b - y) * 1.2) < 210)) continue;      // keep crowns off the paths
   lone.push([x, y]); put(name, x, y);

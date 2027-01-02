@@ -31,7 +31,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
 | Waterfall | 244 by 208, 12 pictures that repeat |
-| Valley gate | 363 by 400 in three parts, wooden doors set into a slanted cliff that faces the road |
+| Valley gate | part of a cliff 344 wide and about 1,160 tall against the map's left edge, cut into 7 pictures. Doors 86 by 110, two lanterns |
 | Bridge, left to right | 184 by 128, walk on 4,33 to 180,97; draw the -front picture over the faeries |
 | Bridge, up and down | 104 by 176, walk on 16,24 to 88,164; draw the -front picture over the faeries |
 | Tree trunk | 24 to 40 wide |
@@ -119,4 +119,4 @@ The fourth shade is the main color. New colors can be added; build their shades 
 An entrance never stands in the open. Dense trees close in right behind it, above it and on both sides, so it is clear where you are going. The path ends at its doorway and never shows behind it. The shapes are `forestWalls` in `map/valley.json`. There is no lake in the valley; it is only found through the lotus. Around the lotus the wall is giant water plants (`art/lake/`) instead of trees, calmer and darker than the lotus so the entrance stands out. Other special places can have their own wall plants too.
 
 ## Entrances: which way they face
-Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The hollow and the lake use the `-angled` pictures, and the gate's wall is slanted to face the road. An entrance must always look like part of something bigger (a cliff, a forest, the river), never like a door leaned on the trees. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.
+Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The hollow and the lake use the `-angled` pictures, and the gate is built in layers (tools/gemini_valley_gate.py) so its stone shows the sides you would see coming from the right. An entrance must always look like part of something bigger (a cliff, a forest, the river), never like a door leaned on the trees. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.

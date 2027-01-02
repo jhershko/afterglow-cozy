@@ -81,7 +81,7 @@ function make(V) {
     }
   });
 
-  const F = V.woods, misty = V.places.misty, walls = Object.values(V.forestWalls).flat();
+  const F = V.woods, misty = V.places.misty, walls = Object.values(V.forestWalls).flat(), noTrees = Object.values(V.noTrees || {}).filter(Array.isArray);
   const within = (w, x, y) => { let c = false; for (let i = 0, j = w.length - 1; i < w.length; j = i++) { const [a, b] = w[i], [d, e] = w[j]; if (b > y !== e > y && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
   function woods(x, y) {
     const tx = x / TILE, ty = y / TILE, n = (noise(tx / 9, ty / 9, 81) - .5) * F.wobble + (noise(tx / 4, ty / 4, 82) - .5) * 3;
@@ -89,6 +89,7 @@ function make(V) {
     const inside = edge < F.depth + n || (tx - F.northeastCorner[0]) * .62 + (F.northeastCorner[1] - ty) > 9 + n;
     const wall = walls.some(w => within(w, tx + (noise(tx / 2.2, ty / 2.2, 83) - .5) * .9, ty + (noise(tx / 2.2, ty / 2.2, 84) - .5) * .9));      // the forest drawn by hand around each entrance, so an entrance is always a gap in a wall of trees
     if (!inside && !wall) return false;
+    if (noTrees.some(w => within(w, tx, ty))) return false;                      // the cliff around the valley gate
     if (!wall && Math.hypot((tx - misty[0]) / F.mistyClearing[0], (ty - misty[1] - 2) / F.mistyClearing[1]) < 1 + n * .03) return false;      // the clearing in front of the misty forest
     return path(x, y) > 56 && water(x, y) > 34;
   }
