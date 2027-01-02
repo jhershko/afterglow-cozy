@@ -82,7 +82,8 @@ function make(V) {
     const tx = x / TILE, ty = y / TILE, n = (noise(tx / 9, ty / 9, 81) - .5) * F.wobble + (noise(tx / 4, ty / 4, 82) - .5) * 3;
     const edge = Math.min(tx, V.size[0] - tx, ty, V.size[1] - ty);
     const inside = edge < F.depth + n || (tx - F.northeastCorner[0]) * .62 + (F.northeastCorner[1] - ty) > 9 + n;
-    if (!inside) return false;
+    const extra = V.moreWoods.some(o => Math.hypot((tx - o.center[0]) / o.radius[0], (ty - o.center[1]) / o.radius[1]) < 1 + (n - 0) * .01);      // woods added by hand, to close gaps around an entrance
+    if (!inside && !extra) return false;
     if (Math.hypot((tx - misty[0]) / 9, (ty - misty[1] + 1) / 6) < 1 + n * .03) return false;       // the clearing in front of the misty forest
     return path(x, y) > 56 && water(x, y) > 34;
   }

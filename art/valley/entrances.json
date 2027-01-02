@@ -3,5 +3,5 @@
  "misty": {"picture": "entrance-misty-forest", "arriveHeading": "up", "doorway": [[92, 222], [196, 222]]},
  "gate": {"picture": "valley-gate-angled", "arriveHeading": "left", "closed": true, "doorway": [[17, 185], [155, 112]]},
  "hollow": {"picture": "entrance-firefly-hollow-angled", "arriveHeading": "right", "front": "entrance-firefly-hollow-front", "doorway": [[66, 197], [126, 203]]},
- "lake": {"picture": "entrance-royal-lake-angled", "arriveHeading": "down right", "doorway": [[49, 232], [113, 182]], "note": "The opening is see-through. The faerie passes under the arch, steps down on the near side and fades out in the mist."}
+ "lake": {"picture": "entrance-royal-lake-angled", "front": "entrance-royal-lake-front", "arriveHeading": "right, then up", "doorway": [[74, 208], [122, 224]], "note": "The big lily pad in front of the doorway is walkable, even over water."}
 }

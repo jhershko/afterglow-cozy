@@ -13,7 +13,7 @@ The great blossom tree and the waterfall stay with Claude: the waterfall moves, 
 
 **Block size:** the rules say 4 by 4, which is right for sheets 1, 3 and 8. For sheets 4, 5, 6 and 7 change it to 3 by 3. Gemini drew sheet 1 with 4 by 4 blocks when the draft had 8 by 8, so its flowers came out twice as big as asked.
 
-**Order:** 1, 8, 3, 6, 7, 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
+**Order:** sheets 1, 8, 3, 6 and 7 are done. Left: 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
 
 ## The rules
 
@@ -72,11 +72,9 @@ This sheet has one big item on a 341 by 341 pixel grid: the way in to a misty fo
 
 Redrawing our draft kept too much of it. What worked: first a picture with four very different ideas (no draft attached, only `village-day.png` and `palette.png`), then a finished version that combined the favorites. Do the same for other big places. Gemini's blocks came out 2.909 wide instead of 4, which was fine; `tools/gemini_hollow.py` handles it.
 
-## Sheet 7: royal lake entrance (`7-royal-lake.png`)
+## Sheet 7: royal lake entrance, done
 
-```
-This sheet has one big item on a 341 by 341 pixel grid, about 176 pixels wide and 259 tall: the way in to a royal lake. A pale stone archway with two pillars, turned at an angle, with a pink water lily crown and a teal gem at the top, teal gems on the pillars, hanging vines, moss and small white flowers. Its bottom step slopes up to the right, and pale mist spreads along the ground in front of it. Keep the angle, the slope and both pillars exactly where they are. The opening is empty and must show the flat blue background, because players walk through it. Where my draft looks jagged from being slanted, draw it clean. Draw only the archway, not the lake.
-```
+Made by `tools/gemini_lotus.py` straight from the page of four ideas (`art/source/gemini/7-royal-lake-ideas.png`), which had more detail than the game needs. No finished version from Gemini was needed.
 
 ## Sheet 8: lamp post (`8-lamp.png`)
 

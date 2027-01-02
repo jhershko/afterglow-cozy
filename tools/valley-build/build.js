@@ -15,7 +15,7 @@ function size(name) {                                                      // wi
 
 /* Big one-of-a-kind things first, so nothing else lands on them. Boxes: left, top, right, ground line. */
 const boxes = [];
-function big(name, x, y) { put(name, x, y); const [w, h] = size(name); boxes.push([x - w / 2, y - h, x + w / 2, y, name]); }
+function big(name, x, y) { put(name, x, y); const [w, h] = size(name); boxes.push([x - w / 2, y - h, x + w / 2 - (INFO.things[name]?.treesMayCover || 0), y, name]); }
 for (const b of V.bigThings) {
   const [w, h] = size(b.picture);
   if (b.at) big(b.picture, b.at[0] * T, b.at[1] * T);

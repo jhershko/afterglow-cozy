@@ -1,5 +1,5 @@
 {
- "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries; backLine and frontLine say how far down each of the two stands. enter: walking over its line (or the picture's own line) goes inside. opens: how many pictures it takes to open at dusk. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
+ "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. treesMayCover: how much of the right side the woods may grow over. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries; backLine and frontLine say how far down each of the two stands (frontLine can be a slanted line). enter: walking over its line (or the picture's own line) goes inside. opens: how many pictures it takes to open at dusk. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
  "folders": {
   "valley": ["waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "valley-gate-angled", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp"],
   "forest": ["tree-mature-1", "tree-mature-1-hollow", "tree-forked-1", "tree-young-1", "tree-young-2"],
@@ -28,18 +28,18 @@
   "entrance-misty-forest": {"line": [[92, 222], [196, 222]], "shadow": 130,
    "solid": [{"area": [[10, 10], [274, 10], [274, 222], [10, 222]]}, {"area": [[10, 200], [90, 200], [90, 242], [10, 242]]}, {"area": [[198, 200], [274, 200], [274, 242], [198, 242]]}],
    "enter": {"walkIn": [0, -1], "beginAt": -12}},
-  "entrance-firefly-hollow-angled": {"front": "entrance-firefly-hollow-front", "backLine": 179, "frontLine": 202,
+  "entrance-firefly-hollow-angled": {"treesMayCover": 88, "front": "entrance-firefly-hollow-front", "backLine": 179, "frontLine": 202,
    "solid": [{"area": [[5, 136], [29, 98], [229, 94], [291, 91], [332, 177], [318, 196], [225, 205], [203, 208], [132, 213], [122, 206], [122, 184], [122, 178], [72, 178], [72, 196], [60, 201], [40, 202], [5, 192]]}],
    "enter": {"line": [[66, 197], [126, 203]], "walkIn": [0.3, -0.95], "beginAt": 1, "walkOut": 78}},
-  "entrance-royal-lake-angled": {"line": [[49, 232], [113, 182]],
-   "walk": [[36, 226], [104, 172], [135, 188], [170, 206], [90, 262], [58, 250]],
-   "solid": [{"oval": [31, 236, 22, 15]}, {"oval": [131, 180, 20, 12]}],
-   "enter": {"walkIn": [0.62, 0.78], "beginAt": 12, "walkOut": 172}}
+  "entrance-royal-lake-angled": {"front": "entrance-royal-lake-front", "backLine": 186, "frontLine": [[60, 205], [130, 227]],
+   "walk": [[49, 210], [59, 234], [74, 242], [104, 243], [133, 230], [134, 188], [70, 188]],
+   "solid": [{"area": [[0, 150], [30, 110], [250, 105], [282, 190], [260, 225], [205, 245], [160, 238], [125, 229], [124, 210], [130, 184], [70, 184], [72, 206], [50, 209], [22, 214], [0, 190]]}],
+   "enter": {"line": [[74, 208], [122, 224]], "walkIn": [0.32, -0.95], "beginAt": 1, "walkOut": 84}}
  },
  "entering": {"fadeOutSeconds": 0.7, "awaySeconds": 0.45, "fadeInSeconds": 0.6, "walkOut": 84},
  "mist": [
   {"over": "entrance-misty-forest", "wisps": 4, "spread": [110, 26], "center": [144, 214], "strength": 0.5, "secondsAcross": 16},
-  {"over": "entrance-royal-lake-angled", "wisps": 5, "spread": [170, 60], "center": [150, 236], "strength": 0.55, "secondsAcross": 22}
+  {"over": "entrance-royal-lake-angled", "wisps": 5, "spread": [95, 14], "center": [215, 238], "strength": 0.4, "secondsAcross": 22}
  ],
  "shadowColor": "#3c1e46", "shadowStrength": 0.34
 }

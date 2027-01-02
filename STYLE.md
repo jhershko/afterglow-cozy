@@ -29,7 +29,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Great blossom tree | 503 by 437 |
 | Misty forest entrance | 284 by 248 |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
-| Royal lake entrance | 176 by 259 |
+| Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
 | Waterfall | 244 by 208, 12 pictures that repeat |
 | Valley gate | 157 by 187 |
 | Bridge, left to right | 184 by 128, walk on 4,33 to 180,97; draw the -front picture over the faeries |

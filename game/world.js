@@ -36,7 +36,8 @@ class World {
     if (info.line) { t.line = info.line.map(([a, b]) => [a + t.left, b + t.top]); t.sort = (t.line[0][1] + t.line[1][1]) / 2; }
     if (info.front) {
       t.sort = t.top + info.backLine;
-      this.add({name: info.front, info: {}, pic: this.pictures[info.front], w, h, x, y, left: t.left, top: t.top, sort: t.top + info.frontLine});
+      const F = info.frontLine, slant = Array.isArray(F) ? F.map(([a, b]) => [a + t.left, b + t.top]) : null;
+      this.add({name: info.front, info: {}, pic: this.pictures[info.front], w, h, x, y, left: t.left, top: t.top, line: slant, sort: slant ? (slant[0][1] + slant[1][1]) / 2 : t.top + F});
     }
     if (info.frames) t.pics = Array.from({length: info.frames}, (_, i) => this.pictures[name + '-' + String(i + 1).padStart(2, '0')]);
     if (info.opens) { t.pics = Array.from({length: info.opens}, (_, i) => this.pictures[name.slice(0, -2) + String(i + 1).padStart(2, '0')]); t.open = 0; this.lamps.push(t); }

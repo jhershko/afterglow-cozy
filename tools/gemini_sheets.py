@@ -8,8 +8,7 @@ SHEETS={ # name: (screen pixels per game pixel, columns, pictures)
  '3-gate':(4,1,['valley/valley-gate-angled']),
  '4-bridges':(3,2,['valley/bridge-across','valley/bridge-updown']),
  '5-misty-forest':(3,1,['valley/entrance-misty-forest']),
- '8-lamp':(4,4,['village/lamp/lamp-01','village/lamp/lamp-05','village/lamp/lamp-08','village/lamp/lamp-12']),
- '7-royal-lake':(3,1,['valley/entrance-royal-lake-angled'])}
+ '8-lamp':(4,4,['village/lamp/lamp-01','village/lamp/lamp-05','village/lamp/lamp-08','village/lamp/lamp-12'])}
 for n,(z,c,P) in SHEETS.items():
     if not all(os.path.exists(R+p+'.png') for p in P):print('waiting for pictures:',n);continue
     im=[Image.open(R+p+'.png').convert('RGBA') for p in P];rows=-(-len(P)//c);S=1024//z;o=Image.new('RGBA',(S,S),'#0000ff')
