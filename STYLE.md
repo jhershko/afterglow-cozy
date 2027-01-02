@@ -108,8 +108,8 @@ The fourth shade is the main color. New colors can be added; build their shades 
 | Lamp light | #713c4c | #9b6a55 | #cda160 | #ffd76a | #ffe18a | #ffeaa6 |
 
 ## Ground
-- Paths are soft, warm dirt with drifting pink petals, patches of grass and mossy rocks along the edges. Pebbles are warm like the dirt, never blue gray
-- Only the town square is stone: small fitted stones in rose, cream and lilac with moss between them, crumbling into the dirt at the edge
+- Paths are soft, warm dirt with drifting pink petals and a few patches of grass. No stones on the dirt: mossy rocks sit in the grass beside it. No grass clumps around the town square
+- Only the town square is stone: small fitted stones in rose, cream and lilac with moss between them, with an uneven edge
 - Stepping stones join each building's door to the path: wide, flat, pale slabs with clear strips of grass between them, set a little left and right like footsteps, with tiny purple flowers around them
 - Grass is made of little fans of blades, with clover and tiny flowers. Light and dark patches are round and gentle
 - All of it is painted by code from `game-parts/ground.json` and `map/valley.json`

@@ -10,7 +10,7 @@ const sm=t=>t*t*(3-2*t);
 const noise=(x,y,s=0)=>{const a=Math.floor(x),b=Math.floor(y),u=sm(x-a),v=sm(y-b);return(hash(a,b,s)*(1-u)+hash(a+1,b,s)*u)*(1-v)+(hash(a,b+1,s)*(1-u)+hash(a+1,b+1,s)*u)*v};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 function painter(C){
- const cols=a=>a.map(hex),T=cols(C.grass),W=cols(C.water),B=cols(C.bank),E=cols(C.earth),K=cols(C.rock),Q=cols(C.pebble),R=cols(C.petals),F=cols(C.blooms),V=C.paving.map(cols),SL=cols(C.slab),TINY=cols(C.slabFlowers),GOLD=hex('#ffd76a'),none=()=>1e3;
+ const cols=a=>a.map(hex),T=cols(C.grass),W=cols(C.water),B=cols(C.bank),E=cols(C.earth),K=cols(C.rock),R=cols(C.petals),F=cols(C.blooms),V=C.paving.map(cols),SL=cols(C.slab),TINY=cols(C.slabFlowers),GOLD=hex('#ffd76a'),none=()=>1e3;
  const pick=(a,k)=>a[Math.min(a.length-1,Math.floor(k*a.length))],top=T.length-2;
  /* turned noise: patches come out round instead of lined up with the screen */
  const patch=(x,y,size,s)=>noise((x+y*.6)/size,(y*1.5-x*.4)/size,s);
@@ -48,13 +48,12 @@ function painter(C){
     /* paler where more feet have walked. Neighboring tones are mixed like a checkerboard, so they melt together */
     const n=patch(x,y,66,7)*.7+patch(x,y,21,8)*.3,v=1.35+cl(-d/20,0,1)*1.35+(n-.5)*2,f=v-Math.floor(v),b=[[0,2],[3,1]][y&1][x&1]/4+.12;put(x,y,E[cl(Math.floor(v)+(f>.3&&f<.7?((f-.3)/.4>b?1:0):f>=.7?1:0),1,E.length-1)])}
    if(o.square)square();
-   const dirt=(x,y)=>pd(x,y)<-3&&sq(x,y)>5,isle=(x,y)=>patch(x,y,42,234)*.8+patch(x,y,15,235)*.2+cl(1+pd(x,y)/30,0,1)*.15;
-   each(13,10,231,(x,y,k)=>{if(!dirt(x,y)||patch(x,y,34,232)<.68||k(0)>.6)return;rock(x,y,1.5+k(1)*2,1.1+k(1)*1.2,Q,false,k)});
+   const dirt=(x,y)=>pd(x,y)<-3&&sq(x,y)>80,isle=(x,y)=>patch(x,y,42,234)*.8+patch(x,y,15,235)*.2+cl(1+pd(x,y)/30,0,1)*.15;
    each(4,4,233,(x,y,k)=>{const g=isle(x,y);if(!dirt(x,y)||g<C.grassInPath||k(0)>(g-C.grassInPath+.03)*10)return;fan(x,y,k,Math.round(2.6+(g-C.grassInPath)*8+k(1)*.9),g>C.grassInPath+.09&&k(2)<.2)});
    each(11,9,242,(x,y,k)=>{if(!dirt(x,y)||isle(x,y)<C.grassInPath+.05||k(0)>.45)return;bloom(x,y-3,F[k(1)<.6?0:1])});
-   /* grass leaning over the edge, and mossy rocks along it */
+   /* grass leaning over the edge, and mossy rocks beside it, always on the grass */
    each(4,4,171,(x,y,k)=>{const d=pd(x,y);if(d<-3.5||d>3||k(0)>.9)return;fan(x,y,k,Math.round(shade(x,y)+(k(1)-.35)*1.4),k(2)<.14)});
-   each(12,9,238,(x,y,k)=>{const d=pd(x,y);if(d<-4||d>3||k(0)>.55||patch(x,y,44,239)<.52||stepped(x,y,8))return;rock(x,y,4+k(1)*4.5,2.9+k(1)*2.7,K,k(3)<.75,k)});
+   each(12,9,238,(x,y,k)=>{const d=pd(x,y);const rx=4+k(1)*4.5,ry=2.9+k(1)*2.7;if(d<3||d>14||k(0)>.55||patch(x,y,44,239)<.52||stepped(x,y,8)||pd(x-rx-1,y)<2||pd(x+rx+1,y)<2||pd(x,y-ry-1)<2||pd(x,y+ry+2)<2)return;rock(x,y,rx,ry,K,k(3)<.75,k)});
    /* petals, lying in drifts */
    const SH=[[".bc","abb",".a."],["bcc.","abbb",".aa."],[".cb","bba","a.."],["cb.","bba",".ab"]];
    each(7,6,235,(x,y,k)=>{const n=patch(x,y,58,236)*.72+patch(x,y,17,237)*.28,stone=sq(x,y)<0?.55:1;if(pd(x,y)>18||wd(x,y)<4||k(0)>cl((n-.54)*5,.018,.85)*C.petalAmount*stone)return;
@@ -76,7 +75,7 @@ function painter(C){
   /* ---------- The town square: small fitted stones with moss between ---------- */
   function square(){
    const cw=C.pavingSize,ch=cw*.68,m=3,W2=w+m*2,H2=h+m*2,near=new Int32Array(W2*H2),gap=new Uint8Array(W2*H2).fill(1),seen=new Map(),all=[null];let any=false;
-   const cell=(i,j)=>{const key=i*65536+j;let c=seen.get(key);if(!c){const X=(i+.5+(j&1?.25:-.25)+(hash(i,j,201)-.5)*.56)*cw,Y=(j+.5+(hash(i,j,202)-.5)*.56)*ch,d=sq(X,Y);c={X,Y,here:d<-cw*.9||(d<cw*.5&&hash(i,j,203)<.55-d/cw*.45),n:hash(i,j,204),id:all.length};all.push(c);seen.set(key,c)}return c};      // near the edge stones go missing, more and more
+   const cell=(i,j)=>{const key=i*65536+j;let c=seen.get(key);if(!c){const X=(i+.5+(j&1?.25:-.25)+(hash(i,j,201)-.5)*.56)*cw,Y=(j+.5+(hash(i,j,202)-.5)*.56)*ch,d=sq(X,Y);c={X,Y,here:d<-cw*.25||(d<cw*.3&&hash(i,j,203)<.5),n:hash(i,j,204),id:all.length};all.push(c);seen.set(key,c)}return c};      // only the outermost ring has missing stones
    for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const X=x0+x-m,Y=y0+y-m;if(sq(X,Y)>cw)continue;any=true;const ci=Math.floor(X/cw),cj=Math.floor(Y/ch),wx=X+(noise(X/6,Y/5,211)-.5)*3,wy=Y+(noise(X/6,Y/5,212)-.5)*2.2;let a=1e9,b=1e9,A=null,N=null;
     for(let j=cj-2;j<=cj+2;j++)for(let i=ci-2;i<=ci+2;i++){const c=cell(i,j),D=(wx-c.X)**2+((wy-c.Y)*1.42)**2;if(D<a){b=a;N=A;a=D;A=c}else if(D<b){b=D;N=c}}
     if(A.here&&(b-a)/(2*Math.hypot(A.X-N.X,(A.Y-N.Y)*1.42))>1.35&&a<(cw*.72)**2&&pd(X,Y)<-3){gap[y*W2+x]=0;near[y*W2+x]=A.id}}

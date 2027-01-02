@@ -11,6 +11,8 @@ If one thing on a sheet is weak, ask Gemini: "Redo only the daisy. Keep everythi
 
 The great blossom tree and the waterfall stay with Claude: the waterfall moves, and the tree is too big for Gemini's pixels. The lamp moves too, so Gemini draws four stages of it opening and Claude makes the steps in between.
 
+**Block size:** the rules say 4 by 4, which is right for sheets 1, 3 and 8. For sheets 4, 5, 6 and 7 change it to 3 by 3. Gemini drew sheet 1 with 4 by 4 blocks when the draft had 8 by 8, so its flowers came out twice as big as asked.
+
 **Order:** 1, 8, 3, 6, 7, 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
 
 ## The rules
@@ -21,8 +23,8 @@ I'm making a cozy pixel art game about small faeries in an enchanted valley. The
 Redraw every item on the sheet as finished art. Same number of items, each in the same spot, at the same size, facing the same way, standing on the same ground line. Make each one prettier and more detailed than my draft, with its own personality. Don't just copy the draft.
 
 Rules for the whole sheet:
-- Real pixel art. Use the same square pixels as the draft, all one size, on one grid, for every item. No blur, no smooth edges, no half pixels.
-- A complete dark outline, one pixel thick, around every item, with no gaps, tinted to match what it surrounds (dark berry on pink, dark teal green on leaves, plum brown on wood). Never black.
+- Real pixel art. My draft is made of square blocks, each 4 by 4 in a 1024 by 1024 picture. Use blocks of exactly that size, on that same grid, everywhere. Never use smaller blocks to add detail. No blur, no smooth edges.
+- A complete dark outline, one block thick, around every item, with no gaps, tinted to match what it surrounds (dark berry on pink, dark teal green on leaves, plum brown on wood). Never black.
 - About six shades for each color. Light comes from the upper left. Shadows lean berry, highlights lean warm cream.
 - Plain daylight. No glow, no sparkles, no shadow on the ground.
 - Flat #0000ff background everywhere, also between leaves and through openings. Never use that blue inside an item. Keep a wide blue gap between items so nothing touches.
