@@ -10,13 +10,15 @@ class Clock {
   run(seconds) { if (!this.paused) this.set(this.minute + seconds / 60 * (this.fast ? this.T.fastForwardTimes : 1)); }
   get part() {
     const T = this.T, m = this.minute;
-    return m < T.dayMinutes - T.duskMinutes ? 'day' : m < T.dayMinutes ? 'dusk' : m < this.length - T.dawnMinutes ? 'night' : 'dawn';
+    return m < T.dayMinutes - T.duskMinutes ? 'day' : m < T.dayMinutes ? 'dusk' : m >= this.length - T.dawnMinutes ? 'dawn' : m < this.length - T.deepNightMinutesBeforeEnd ? 'night' : 'deep night';
   }
   /* How dark it is: 0 is full day, 1 is full night. */
   get night() {
     const T = this.T, m = this.minute, p = this.part;
-    return p === 'day' ? 0 : p === 'night' ? 1 : p === 'dusk' ? soft((m - T.dayMinutes + T.duskMinutes) / T.duskMinutes) : 1 - soft((m - this.length + T.dawnMinutes) / T.dawnMinutes);
+    return p === 'day' ? 0 : p === 'night' || p === 'deep night' ? 1 : p === 'dusk' ? soft((m - T.dayMinutes + T.duskMinutes) / T.duskMinutes) : 1 - soft((m - this.length + T.dawnMinutes) / T.dawnMinutes);
   }
+  /* How far into the darkest stretch: 0 is ordinary night, 1 is deep night. It stays 1 through dawn, which fades it away. */
+  get deep() { const T = this.T; return soft(Math.max(0, Math.min(1, (this.minute - this.length + T.deepNightMinutesBeforeEnd) / T.deepNightFadeMinutes))); }
 }
 window.AfterglowClock = Clock;
 })();

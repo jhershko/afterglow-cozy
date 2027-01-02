@@ -122,7 +122,7 @@ function draw(F, time) {
   for (const t of list) if (t.info.shadow) drawShadow(t.info.shadow, t.x, t.y);
   for (let i = 0; i <= list.length; i++) { if (i === at) drawFaerie(); if (i < list.length) { const t = list[i]; pen.drawImage(world.pictureOf(t, time), t.left - cam.x, t.top - cam.y); } }
   drawMist(time);
-  light.draw(pen, F.vw, F.vh, day.night);
+  light.draw(pen, F.vw, F.vh, day.night, day.deep);
   // Put it on the real screen: first grow by a whole number so pixels stay square, then shrink softly to fit exactly.
   bigPen.imageSmoothingEnabled = false; bigPen.drawImage(frame, 0, 0, big.width, big.height);
   out.imageSmoothingEnabled = big.width !== F.w; out.imageSmoothingQuality = 'high'; out.drawImage(big, 0, 0, F.vw * F.s, F.vh * F.s);
