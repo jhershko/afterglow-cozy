@@ -25,7 +25,7 @@ def trunk(w,h,top,waist,foot,seed=1,limbs=(),toes=5,lines=4):
     u=(xx-cx+.5)/np.maximum(half,1);wob=N.gaussian_filter1d(g.normal(size=h),5)[:,None]*.45
     f=np.where(u+wob<-.5,5.,np.where(u+wob<.22,4.,np.where(u+wob<.66,3.,2.)));k[body]=f[body]
     for m,s in T:
-        p=m&~N.binary_erosion(m,iterations=1);d=N.distance_transform_edt(m);hi=np.roll(np.roll(m,2,0),2,1);lo=np.roll(np.roll(m,-3,0),-2,1);b=4-(s>.3)-(s>.75)+(s<-.6)*.5;q=np.full((h,w),b);q[m&~hi&(yy>h-toe*1.25)]=min(5.6,b+1.2);q[m&~lo]=b-1;new=m&(yy>h-toe*1.3-3*np.sin(xx*1.1));k[new]=q[new];edge=p&(yy>h-toe*1.35)&(yy>h-toe*.9-abs(s)*3);k[edge]=1
+        p=m&~N.binary_erosion(m,iterations=1);d=N.distance_transform_edt(m);hi=np.roll(np.roll(m,2,0),2,1);lo=np.roll(np.roll(m,-3,0),-2,1);b=4-(s>.3)-(s>.75)+(s<-.6)*.5;q=np.full((h,w),b);q[m&~hi&(yy>h-toe*1.25)]=min(5.6,b+1.2);q[m&~lo]=b-1;new=m&((yy>h-toe*1.3-3*np.sin(xx*1.1))|~body);k[new]=q[new];edge=p&(yy>h-toe*1.35)&(yy>h-toe*.9-abs(s)*3);k[edge]=1
     ln=[(-.62,.1,.72),(-.2,.3,.95),(.18,.05,.6),(.5,.28,.9),(.02,.62,.98),(-.42,.5,.9)][:lines]   # a few long lines, each with a lighter edge on its left
     for o_,a,b in ln:
         for y in range(int(a*(h-toe)),int(b*(h-toe))):
