@@ -21,6 +21,7 @@ GO='''async([x,y,px,py])=>{const A=afterglow,{near:from,gw,C}=T;let best=-1,bd=1
   for(const c of all)key(c,false);if(X<-3)key(all[0],true);if(X>3)key(all[1],true);if(Y<-3)key(all[2],true);if(Y>3)key(all[3],true);A.step(1/60);seconds+=1/60;stuck++}
  for(const c of all)key(c,false);const at=n>=way.length;if(px||py){key(px>.3?all[1]:px<-.3?all[0]:'',true);key(py>.3?all[3]:py<-.3?all[2]:'',true);for(let i=0;i<60&&!A.trip;i++){A.step(1/60);seconds+=1/60}for(const c of all)key(c,false)}
  return{closest:Math.round(bd),arrived:at,through:A.trip?A.trip.door.name:null,seconds:Math.round(seconds),tile:[+(A.me.x/32).toFixed(1),+(A.me.y/32).toFixed(1)]}}'''
+subprocess.run(['python3',R+'/tools/stamp.py','--check'])
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport=dict(width=960,height=540));errs=[];g.on('pageerror',lambda e:errs.append(str(e)));g.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
     g.goto('http://localhost:8124/');g.wait_for_selector('#loading',state='detached',timeout=90000)

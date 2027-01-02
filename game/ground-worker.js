@@ -1,6 +1,6 @@
 /* A helper that paints pieces of ground in the background, so walking never has to wait for it.
    The game sends it a piece of the map; it sends back the picture, and later the moving water for that piece. */
-importScripts('../game-parts/ground.js', 'land.js');
+importScripts('../game-parts/ground.js' + self.location.search, 'land.js' + self.location.search);      // same version number as the helper itself
 let land, painter, colors, settings;
 onmessage = ({data: m}) => {
   if (m.type === 'start') {

@@ -6,6 +6,7 @@ A cozy two-player faerie village game. Playable so far: walking the whole valley
 - `HANDOFF.md`: instructions for making the art
 - `map/`: the approved valley layout. `valley-map.png` is the picture, `valley.json` holds the positions, `scenery.json` lists every tree and flower (made by `tools/valley-build/build.js`, so change `valley.json` and run that again)
 - `index.html`: the game's page
+- `version.json`: made by `tools/stamp.py`. Run that before every push, so browsers never mix old and new files
 - `game/`: the game's code and settings
   - `settings.json`: zoom, walking speed, camera. `things.json`: for each picture, where feet can't go, its shadow, and how entrances and the see-through tree behave
   - `main.js`: loading, keys, moving, camera, drawing. `world.js`: what stands where and what blocks you. `land.js`: the shape of paths, water and woods. `ground-view.js` and `ground-worker.js`: paint the ground in the background. `debug.js`: the debug menu

@@ -9,7 +9,7 @@ class GroundView {
     this.colors = Uint32Array.from(ground.water.map(h => { const n = parseInt(h.slice(1), 16); return (255 << 24 | (n & 255) << 16 | (n >> 8 & 255) << 8 | n >> 16) >>> 0; }));
     for (let j = 0; j < this.down; j++) for (let i = 0; i < this.across; i++) this.pieces.set(i + ',' + j, {i, j, state: 'empty'});
     this.helpers = Array.from({length: settings.painters}, () => {
-      const w = new Worker('game/ground-worker.js'); w.postMessage({type: 'start', valley, ground, settings});
+      const w = new Worker(`game/ground-worker.js?v=${AfterglowVersion.code}`); w.postMessage({type: 'start', valley, ground, settings});
       w.onmessage = e => { this.receive(e.data); this.next(w); }; return w;
     });
   }

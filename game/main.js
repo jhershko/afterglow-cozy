@@ -3,8 +3,8 @@
 (async function () {
 'use strict';
 const $ = s => document.querySelector(s), clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const json = async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return r.json(); };
-const picture = async f => { const i = new Image(); i.src = f; await i.decode(); return i; };
+const json = async f => { const r = await fetch(`${f}?v=${AfterglowVersion.code}`); if (!r.ok) throw Error(f); return r.json(); };
+const picture = async f => { const i = new Image(); i.src = `${f}?v=${AfterglowVersion.art}`; await i.decode(); return i; };
 const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 
 /* ---------- 1. Loading ---------- */

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-version="e22f349540">
 <head>
 <meta charset="utf-8">
 <title>Afterglow</title>
@@ -36,12 +36,21 @@ button:focus-visible,input:focus-visible{outline:3px solid #d92f63;outline-offse
   <p id="numbers">Arrow keys or WASD to walk. Space swaps faeries. The ` key opens and closes this menu.</p>
 </section>
 <div id="loading"><div><h1>Afterglow</h1><p>Loading the valley</p></div></div>
-<script src="game-parts/ground.js"></script>
-<script src="game/land.js"></script>
-<script src="game/faerie-rig.js"></script>
-<script src="game/ground-view.js"></script>
-<script src="game/world.js"></script>
-<script src="game/debug.js"></script>
-<script src="game/main.js"></script>
+<script>
+/* Loads the game's code. First it asks the site for the newest version number (never from saved files), then asks for
+   every file by that number, so all the files always match. tools/stamp.py makes the number. */
+(async () => {
+  const mine = document.documentElement.dataset.version; let v = {code: mine, art: mine};
+  try { v = await (await fetch('version.json', {cache: 'no-store'})).json(); } catch {}
+  try {
+    // This page itself is an old saved copy: get the new one, once.
+    if (v.code !== mine && sessionStorage.getItem('reloaded for') !== v.code) { sessionStorage.setItem('reloaded for', v.code); await fetch(location.href, {cache: 'reload'}); location.reload(); return; }
+  } catch {}
+  window.AfterglowVersion = v;
+  for (const f of ['game-parts/ground', 'game/land', 'game/faerie-rig', 'game/ground-view', 'game/world', 'game/debug', 'game/main']) {
+    const s = document.createElement('script'); s.src = `${f}.js?v=${v.code}`; s.async = false; document.body.append(s);      // async false keeps them in order
+  }
+})();
+</script>
 </body>
 </html>
