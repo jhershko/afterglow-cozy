@@ -4,6 +4,8 @@
    AfterglowLand.make(valley) gives back questions you can ask about any spot, in game pixels:
      path(x,y)   how far to the edge of a path. Below zero means on it.
      water(x,y)  the same for the river and the lake.
+     square(x,y) the same for the stones of the town square.
+     steps       the stepping stones that join each cottage to the path: where each one is and how big.
      woods(x,y)  true inside the thick border woods. */
 (function (root) {
 'use strict';
@@ -54,11 +56,23 @@ function make(V) {
     return d > 60 || d < -60 ? d : d + (noise(x / 58, y / 46, seed) - .5) * wobble;
   };
 
-  const P = grid(), Q = grid();
+  const P = grid(), Q = grid(), S = grid();
   for (const name in V.paths) drawCurve(P, V.paths[name], V.pathHalfWidth * TILE);
   drawOval(P, V.green);
   drawCurve(Q, V.river, V.riverHalfWidth * TILE); drawCurve(Q, V.riverAboveFall, V.riverHalfWidth * TILE); drawOval(Q, V.lakeWater);
-  const path = ask(P, 71, 16), water = ask(Q, 72, 12);
+  drawOval(S, V.square);;
+  const path = ask(P, 71, 16), water = ask(Q, 72, 12), square = ask(S, 73, 14);
+
+  /* One stepping stone about every 21 pixels, a little left and right of the line, like footsteps. The last one sits on the edge of the path. */
+  const steps = [];
+  V.steppingStones.forEach((line, n) => {
+    const C = curve(line, 40).map(p => [p[0] * TILE, p[1] * TILE]); let gone = 21, side = 1;
+    for (let i = 1; i < C.length; i++) {
+      const [ax, ay] = C[i - 1], [bx, by] = C[i], len = Math.hypot(bx - ax, by - ay) || 1e-6; gone += len * (1 + Math.abs(by - ay) / len * .25); if (gone < 21) continue;
+      const k = noise(n * 7.3 + i * 1.7, n * 3.1, 91), x = bx - (by - ay) / len * side * 3.5, y = by + (bx - ax) / len * side * 2.5; if (path(x, y) < -5) break;
+      steps.push({x, y, r: 9.5 + k * 3, k: noise(i * 2.3, n * 5.9, 92)}); gone = 0; side = -side;
+    }
+  })
 
   const F = V.woods, misty = V.places.misty;
   function woods(x, y) {
@@ -69,7 +83,7 @@ function make(V) {
     if (Math.hypot((tx - misty[0]) / 9, (ty - misty[1] + 1) / 6) < 1 + n * .03) return false;       // the clearing in front of the misty forest
     return path(x, y) > 56 && water(x, y) > 34;
   }
-  return {width: W, height: H, tile: TILE, path, water, woods};
+  return {width: W, height: H, tile: TILE, path, water, square, steps, woods};
 }
 root.AfterglowLand = {make, curve, TILE};
 })(typeof module !== 'undefined' ? module.exports : self);

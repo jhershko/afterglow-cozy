@@ -107,5 +107,12 @@ The fourth shade is the main color. New colors can be added; build their shades 
 | Wings | #713e68 | #9b7091 | #cda9c2 | #ffe3f2 | #ffe9e4 | #ffefd7 |
 | Lamp light | #713c4c | #9b6a55 | #cda160 | #ffd76a | #ffe18a | #ffeaa6 |
 
+## Ground
+- Paths are soft, warm dirt with drifting pink petals, patches of grass and mossy rocks along the edges. Pebbles are warm like the dirt, never blue gray
+- Only the town square is stone: small fitted stones in rose, cream and lilac with moss between them, crumbling into the dirt at the edge
+- Stepping stones join each building's door to the path
+- Grass is made of little fans of blades, with clover and tiny flowers. Light and dark patches are round and gentle
+- All of it is painted by code from `game-parts/ground.json` and `map/valley.json`
+
 ## Entrances: which way they face
 Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The gate, the hollow and the lake use the `-angled` pictures. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The angled ones are rough.
