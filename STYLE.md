@@ -121,6 +121,12 @@ An entrance never stands in the open. Dense trees close in right behind it, abov
 ## Entrances: which way they face
 Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The hollow and the lake use the `-angled` pictures, and the gate is built in layers (tools/gemini_valley_gate.py) so its stone shows the sides you would see coming from the right. An entrance must always look like part of something bigger (a cliff, a forest, the river), never like a door leaned on the trees. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.
 
+## One style: the cottages (Jan 1, this comes before the calm art rules below)
+
+`STYLE-RECIPE.md` has the measured recipe with exact colors. In short: parts 12 to 22 pixels wide, each a small finished object (dark tinted line, darker root, plain middle, a few soft streaks along the form, pale edge), light from the upper left, plum or blue-green shadows, peach and butter lights.
+
+New big things come from Gemini with the cottage recipe: one thing per picture, a 256 grid, about 1.25 times bigger than the game needs, described with warmth and one or two charming touches, `cottage-finish.png` attached as the quality to match, then shrunk with `tools/resize_lines.py`. The leafy puff trees (`tools/puff_trees.py`) are the example. Other colors of the same thing are made by code. Put every new picture beside a cottage and a faerie on real grass before it goes in.
+
 ## Calm art: how to avoid the AI look
 
 The cottages are the standard. What sets them apart from art that looks like AI, measured and read up on Jan 1:
@@ -132,7 +138,7 @@ The cottages are the standard. What sets them apart from art that looks like AI,
 5. **Clear light.** One light side, one dark side, bright highlights, warm color. Not an even gray-green haze.
 6. **A clear outline** and a shape you'd recognize filled in with one color.
 7. **Big things come from Gemini at 256 by 256, or from our own pieces.** The royal lake lotus (243 by 212) is the example for entrances.
-8. **Trunks are a few bold patches** in five browns, never fine bark lines (`tools/simple_trunks.py`).
+8. **(Older rule, for the old trees) Trunks are a few bold patches** in five browns, never fine bark lines (`tools/simple_trunks.py`).
 9. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture. The great blossom tree is the example: one trunk and four clumps of blossoms, overlapped (`tools/great_tree.py`).
 
 `tools/art_check.py` finds speckle and mush. `tools/declutter.py` cleans leaves and plants well, but it can't rescue a crowded design: that needs a new, simpler drawing.

@@ -51,12 +51,12 @@
       {"name": "Opening, picture 8", "file": "art/village/lamp/lamp-08.png"},
       {"name": "Night, picture 12", "file": "art/village/lamp/lamp-12.png", "glow": "art/village/lamp/lamp-12-glow.png"}]},
     {"title": "Blossom trees", "note": "Pink versions of the forest trees, for the valley.", "items": [
-      {"name": "Mature", "file": "art/valley/tree-blossom-1.png"},
+      {"name": "Leafy puff", "file": "art/valley/tree-puff-pink-1.png"},
       {"name": "Forked", "file": "art/valley/tree-blossom-forked-1.png"},
       {"name": "Young", "file": "art/valley/tree-blossom-young-1.png"}]},
     {"title": "Trees", "note": "Made for the misty forest. She is here to show the scale.", "items": [
       {"name": "Her, for scale", "file": "art/faerie-1/front.png", "scale_only": true},
-      {"name": "Mature tree", "file": "art/forest/tree-mature-1.png"},
+      {"name": "Leafy puff tree", "file": "art/forest/tree-puff-1.png"},
       {"name": "Mature tree with a hollow", "file": "art/forest/tree-mature-1-hollow.png"},
       {"name": "Forked tree", "file": "art/forest/tree-forked-1.png"},
       {"name": "Young tree 1", "file": "art/forest/tree-young-1.png"},

@@ -17,6 +17,9 @@ function painter(C){
  const sunny=(x,y)=>patch(x,y,125,1)*.55+patch(x,y,40,2)*.32+patch(x,y,13,3)*.13;
  const shade=(x,y)=>2.3+cl((sunny(x,y)-.28)/.46,0,1)*(top-2.7);                       // which green the grass is here
  const rough=(D,a,s)=>(x,y)=>{const d=D(x,y);return d>40||d<-60?d:d+(noise(x/9,y/7,s)-.5)*a+(noise(x/3.1,y/2.6,s+1)-.5)*a*.42};
+ /* slow patches in the water, drawn out along the way the river runs: the same noise, averaged along a short line that keeps its distance from the bank */
+ let kept=null;
+ const stream=(x,y,D)=>{const g=14;let a=D(x,y+g)-D(x,y-g),b=D(x-g,y)-D(x+g,y),l=Math.hypot(a,b);if(l<1.5){a=1;b=0;l=1}a/=l;b/=l;let s=0;for(let k=-3;k<=3;k++)s+=noise((x+a*k*9)/15,(y+b*k*9)/9,12)*(4-Math.abs(k));return cl((s/16-.5)*1.7+.5,0,1)};
  return{
  /* still ground. returns {data: RGBA bytes, wet: 1 where water shows}
     o can hold: path, water and square (edge functions), and steps (a list of stepping stones: x, y, half width rx, half depth ry, turn, and k from 0 to 1 for variety) */
@@ -72,26 +75,41 @@ function painter(C){
    for(let n=0;n<16;n++){const a=k(n+200)*6.283,m=1.12+k(n+220)*.7,x=Math.round(p.x+Math.cos(a)*(p.rx*m+2)),y=Math.round(p.y+Math.sin(a)*(p.ry*m+4)+1);if(pd(x,y)<3||stepped(x,y,1))continue;const c=TINY[k(n+280)<.6?0:1];put(x,y+1,T[1]);put(x,y,c);if(k(n+240)<.6)put(x+1,y,TINY[1]);if(k(n+260)<.4)put(x,y-1,c)}
   }
 
-  /* ---------- The town square: small fitted stones with moss between ---------- */
+  /* ---------- The town square: big round stones, drawn like the ones at the foot of the Blossom cottage ----------
+     Each stone is one finished object: a pale crescent on its upper left, a plain middle, a darker crescent on its lower right, and a soft line around it.
+     All shades are close together, so whoever stands on the square is easy to see. */
   function square(){
-   const cw=C.pavingSize,ch=cw*.68,m=3,W2=w+m*2,H2=h+m*2,near=new Int32Array(W2*H2),gap=new Uint8Array(W2*H2).fill(1),seen=new Map(),all=[null];let any=false;
-   const cell=(i,j)=>{const key=i*65536+j;let c=seen.get(key);if(!c){const X=(i+.5+(j&1?.25:-.25)+(hash(i,j,201)-.5)*.56)*cw,Y=(j+.5+(hash(i,j,202)-.5)*.56)*ch,d=sq(X,Y);c={X,Y,here:d<-cw*.25||(d<cw*.3&&hash(i,j,203)<.5),n:hash(i,j,204),id:all.length};all.push(c);seen.set(key,c)}return c};      // only the outermost ring has missing stones
-   for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const X=x0+x-m,Y=y0+y-m;if(sq(X,Y)>cw)continue;any=true;const ci=Math.floor(X/cw),cj=Math.floor(Y/ch),wx=X+(noise(X/6,Y/5,211)-.5)*3,wy=Y+(noise(X/6,Y/5,212)-.5)*2.2;let a=1e9,b=1e9,A=null,N=null;
-    for(let j=cj-2;j<=cj+2;j++)for(let i=ci-2;i<=ci+2;i++){const c=cell(i,j),D=(wx-c.X)**2+((wy-c.Y)*1.42)**2;if(D<a){b=a;N=A;a=D;A=c}else if(D<b){b=D;N=c}}
-    if(A.here&&(b-a)/(2*Math.hypot(A.X-N.X,(A.Y-N.Y)*1.42))>1.35&&a<(cw*.72)**2&&pd(X,Y)<-3){gap[y*W2+x]=0;near[y*W2+x]=A.id}}
-   if(!any)return;
-   for(let y=m;y<h+m;y++)for(let x=m;x<w+m;x++){const i=y*W2+x,X=x0+x-m,Y=y0+y-m;
-    if(gap[i]){if(sq(X,Y)>cw)continue;const by=!gap[i-1]||!gap[i+1]||!gap[i+W2]||!gap[i-W2]||!gap[i-W2*2],above=!gap[i-W2];if(!by)continue;const g=patch(X,Y,30,213)*.7+noise(X/4,Y/3,214)*.3;put(X,Y,g>1-C.pavingMoss?T[above?1:g>1.16-C.pavingMoss?4:3]:E[above?0:1]);continue}
-    const c=all[near[i]],c5=V[Math.floor(c.n*V.length)];let t=2+(noise(X/6+c.n*50,Y/4,215)>.68?1:0)-(noise(X/5+c.n*90,Y/3.4,216)>.76?1:0);
-    if(gap[i+W2])t=0;else if(gap[i+1])t=1;else if(gap[i-W2]||gap[i-1])t=c.n*7%1>.25?4:3;
-    put(X,Y,c.n*13%1<C.pavingMossy&&noise(X/5,Y/4,217)+(c.Y-Y)/ch*.5>.72?T[gap[i+W2]?2:noise(X/3,Y/3,218)>.5?4:3]:c5[t])}
+   const cw=C.pavingSize,squash=C.pavingTilt,round=C.pavingRound,[mx,my]=C.pavingMiddle,BIN=48;
+   /* The stones lie in rings around the middle, like a real village square. Each stone gets its own width, so big and small ones mix. */
+   const key=(x,y)=>Math.floor(x/BIN)*65536+Math.floor(y/BIN);
+   if(!this.stones){const all=this.stones=new Map(),add=(X,Y,n,j,small)=>{const d=sq(X,Y),c={X,Y,small,here:small||d<-cw*.3||(d<cw*.12&&hash(n,j,203)<.8),n:hash(n,j,204),q:V[Math.floor(hash(n,j,205)*V.length)]},k=key(X,Y);if(d>cw*1.2)return;if(!all.has(k))all.set(k,[]);all.get(k).push(c)};
+    add(mx,my,0,0);
+    for(let ring=1;ring<60;ring++){const R=ring*cw*C.pavingRing,many=Math.max(5,Math.round(2*Math.PI*R/cw)),wide=Array.from({length:many},(_,j)=>.62+hash(ring,j,206)*.9+(hash(ring,j,207)<.14?.55:0)),sum=wide.reduce((a,b)=>a+b,0);let at=hash(ring,1,208)*6.28;
+     wide.forEach((v,j)=>{const a=at+v/sum*Math.PI,r=R+(hash(ring,j,209)-.5)*cw*.3;at+=v/sum*2*Math.PI;add(mx+Math.cos(a)*r,my+Math.sin(a)*r/squash,ring,j)})}}
+   const near=(X,Y)=>{const L=[],i=Math.floor(X/BIN),j=Math.floor(Y/BIN);for(let b=j-1;b<=j+1;b++)for(let a=i-1;a<=i+1;a++){const q=this.stones.get(a*65536+b);if(q)L.push(...q)}return L};
+   /* how deep inside its stone a spot is, in pixels. Below zero is the gap between stones. Corners come out round because every neighbor pushes a little. */
+   const look=(X,Y)=>{const wx=X+(noise(X/9,Y/8,211)-.5)*3,wy=(Y+(noise(X/9,Y/8,212)-.5)*2.4)*squash;let A=null,a=1e9;const L=[];
+    for(const c of near(X,Y)){const D=(wx-c.X)**2+(wy-c.Y*squash)**2;L.push([c,D]);if(D<a){a=D;A=c}}
+    if(!A)return[{here:false},-9,0,0];
+    let s=1e-9;for(const[c,D]of L)if(c!==A)s+=Math.exp(-(D-a)/(2*Math.hypot(A.X-c.X,(A.Y-c.Y)*squash))/round);return[A,Math.min(-Math.log(s)*round-C.pavingGap,cw*(.5+A.n*.16)-Math.sqrt(a)),wx-A.X,wy-A.Y*squash]};
+   for(let Y=y0;Y<y0+h;Y++)for(let X=x0;X<x0+w;X++){const edge=sq(X,Y);if(edge>cw||pd(X,Y)>-3)continue;const[A,e,u,v]=look(X,Y);
+    if(!A.here)continue;const c=A.q,r=Math.hypot(u,v)||1,lit=(-u*.62-v*.78)/r;      // lit: 1 on the side that faces the upper left, -1 on the far side
+    if(e<0){if(e<-3)continue;      // the gap: a soft line hugging the stone, a little darker on the shaded side, with moss or packed earth farther out
+     if(e>-1.15)put(X,Y,c[lit<-.25?0:1]);else put(X,Y,patch(X,Y,34,213)*.75+noise(X/5,Y/4,214)*.25>1-C.pavingMoss?T[lit>0?2:1]:c[1]);continue}
+    const wob=(noise(X/4,Y/4,215)-.5)*1.5,far=e+wob;let t=3;
+    if(lit<-.1&&far<1.2+2.6*-lit)t=2;else if(lit>.15&&far>.9&&far<2+3.2*lit)t=4;
+    if(lit>.55&&far>1.2&&far<2.9&&A.n>.35)t=5;
+    if(t===3&&noise(X/4.2+A.n*50,Y/2.1,216)>.86)t=2;      // a worn mark or two
+    put(X,Y,c[t])}
+   /* little tufts of grass in a few of the gaps */
+   each(13,11,243,(x,y,k)=>{if(sq(x,y)>2||k(0)>C.pavingTufts||patch(x,y,60,213)<.5)return;const[A,e]=look(x,y);if(e>-.4||!A.here)return;fan(x,y+1,k,2.4+k(1)|0,false)});
   }
 
   /* ---------- Water: earth bank on the far side, then the water on top ---------- */
   if(o.water){
    const H=C.bankHeight,dark=T[1];
    for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){const d=wd(x,y);
-    if(d<=0){wet[(y-y0)*w+x-x0]=1;put(x,y,this.waterColor(x,y,d,0,wd));continue}
+    if(d<=0){wet[(y-y0)*w+x-x0]=1;put(x,y,this.waterColor(x,y,d,0,wd,stream(x,y,o.water)));continue}
     if(d>H+3)continue;let k=0;for(let j=1;j<=H;j++)if(wd(x,y+j)<=0){k=j;break}
     if(k){const r=noise(x/4,y/3,9);put(x,y,k===1?B[0]:k===H?dark:r>.6?B[3]:r<.32?B[1]:B[2])}
     else if(d<1.5)put(x,y,B[0]);else if(d<2.6)put(x,y,dark)}
@@ -101,18 +119,19 @@ function painter(C){
    for(let i=0;i<w*h;i++)if(wet[i]){const x=x0+i%w,y=y0+(i/w|0);if(wd(x,y)>0)wet[i]=0}
   }
   return{data:q,wet}},
- /* color of one water pixel. t runs 0 to 1 and then repeats smoothly */
- waterColor(x,y,d,t,wd){
-  const n=noise(x/19,y/8,12)*.65+noise(x/7,y/3,13)*.35,z=-d+(n-.5)*11;let c=z<3.5?3:z<15?2:z<34?1:(n<.42?0:1);
-  const top=wd&&(wd(x,y-1)>0?1:wd(x,y-2)>0?2:wd(x,y-4)>0?3:0);if(top===1||top===2)return W[0];if(top===3)c=Math.max(0,c-2);
-  else if(d>-1.25+.9*Math.sin(6.283*(t+noise(x/13,y/9,14)*2)))return W[noise(x/4,y/3,15)>.45?5:4];
+ /* color of one water pixel. t runs 0 to 1 and then repeats smoothly. n: the slow patches, from stream() */
+ waterColor(x,y,d,t,wd,n){
+  const z=-d+(n-.5)*16;let c=z<3.5?4:z<13?3:n<.36&&z>20?1:2;
+  const top=wd&&(wd(x,y-1)>0?1:wd(x,y-2)>0?2:wd(x,y-4)>0?3:0);if(top===1||top===2)return W[0];if(top===3)c=Math.max(1,c-2);
+  else if(d>-1.25+.9*Math.sin(6.283*(t+noise(x/13,y/9,14)*2)))return W[noise(x/4,y/3,15)>.45?6:5];
   /* ripples: short curved lines that open, slide and close */
   const cw=27,ch=8,j=Math.floor(y/ch);for(const J of[j-1,j,j+1])for(let i=Math.floor(x/cw)-1;i<=Math.floor(x/cw)+1;i++){const a=hash(i,J,16);if(a>C.ripples)continue;
    const ph=(t+hash(i,J,17))%1,L=(4+hash(i,J,18)*8)*Math.sin(Math.PI*ph),cx=(i+hash(i,J,19))*cw+(ph-.5)*5,cy=Math.floor((J+hash(i,J,20)*.8)*ch),u=Math.abs(x+.5-cx);if(u>L||L<1.5)continue;
-   const Y=cy+(u>L*.62?1:0);if(y===Y)return W[cl(c+(u<L*.35?2:1),0,5)];if(y===Y+1&&u<L*.7)return W[Math.max(0,c-1)]}
+   const Y=cy+(u>L*.62?1:0);if(y===Y)return W[cl(c+(u<L*.35?2:1),0,6)];if(y===Y+1&&u<L*.7)return W[Math.max(1,c-1)]}
   return W[c]},
  /* repaints only the water, for the next moment. wet comes from paint() */
- ripple(x0,y0,w,h,wet,D,t,out){const wd=rough(D,5,21);for(let i=0;i<w*h;i++)if(wet[i]){const x=x0+i%w,y=y0+(i/w|0),c=this.waterColor(x,y,wd(x,y),t,wd);out[i*4]=c[0];out[i*4+1]=c[1];out[i*4+2]=c[2];out[i*4+3]=255}return out}
+ ripple(x0,y0,w,h,wet,D,t,out){const wd=rough(D,5,21),key=[x0,y0,w,h].join();if(!kept||kept.key!==key){kept={key,n:new Float32Array(w*h)};for(let i=0;i<w*h;i++)if(wet[i])kept.n[i]=stream(x0+i%w,y0+(i/w|0),D)}      // the patches stay put, so they are worked out once
+  for(let i=0;i<w*h;i++)if(wet[i]){const x=x0+i%w,y=y0+(i/w|0),c=this.waterColor(x,y,wd(x,y),t,wd,kept.n[i]);out[i*4]=c[0];out[i*4+1]=c[1];out[i*4+2]=c[2];out[i*4+3]=255}return out}
  }}
 /* turns a tile map (list of strings) into an edge function. kind: which letters count as inside */
 function tiles(rows,kind,size=32){

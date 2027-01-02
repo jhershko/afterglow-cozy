@@ -20,7 +20,7 @@ def ramp(l,colors,lo,hi):
     return np.array(colors,float)[np.clip(((l-lo)/(hi-lo)*len(colors)).astype(int),0,len(colors)-1)]
 def misty(o,t,dim=1.):
     """Colors a tree for the misty forest. t: 1 all the way, 0 not at all."""
-    c=o[...,:3];l=c@LUM;leaf=c[...,1]>c[...,0]-2;m=np.where(leaf[...,None],ramp(l,LEAF,42,150),ramp(l,BARK,34,138))*dim;q=o.copy();q[...,:3]=(c*(1-t)+m*t).round();return q
+    c=o[...,:3];l=c@LUM;leaf=c[...,1]>c[...,0]-26;m=np.where(leaf[...,None],ramp(l,LEAF,46,196),ramp(l,BARK,34,138))*dim;q=o.copy();q[...,:3]=(c*(1-t)+m*t).round();return q
 def taller(o,a,b,times):
     """An older tree: the trunk between rows a and b is repeated, so the crown stands higher."""
     return np.concatenate([o[:a],np.repeat(o[a:b],times,0),o[b:]])
@@ -39,9 +39,9 @@ def mushroom(w,colors,tall=1.05,lean=0):
     al=o[...,3]>0;p=np.pad(al,1);rim=al&~(p[:-2,1:-1]&p[2:,1:-1]&p[1:-1,:-2]&p[1:-1,2:]);o[rim,:3]=np.where((stem&~cap)[rim][:,None],(104,66,80),np.array(colors[0])*.72);glow=np.zeros_like(o);k=cap&~gill&~rim;glow[k,:3]=255-(255-o[k,:3])*.9;glow[k,3]=255;return o,glow
 RED=[(132,34,66),(178,50,78),(222,80,90),(244,122,112),(255,170,142)];GOLD=[(150,84,44),(196,120,52),(232,164,68),(250,204,104),(255,232,158)]
 
-T=[load('forest/tree-mature-1'),load('forest/tree-mature-1-hollow'),load('forest/tree-forked-1')]
-OLD=[taller(T[0],118,146,2),taller(T[1],118,146,2),taller(T[2],96,150,1)];YOUNG=load('forest/tree-young-1')
-crown=T[0][:112].copy();crown[(crown[...,1]<=crown[...,0]-2)]=0       # only the leaves, used for bushes
+T=[load('forest/tree-puff-1')]*3
+OLD=[taller(t,126,138,k) for t,k in zip(T,(4,3,5))];YOUNG=load('forest/tree-young-1')
+crown=T[0][:98].copy();crown[(crown[...,1]<=crown[...,0]-26)]=0       # only the leaves, used for bushes
 lab,n=N.label(crown[...,3]>0);crown[lab!=1+np.argmax(N.sum(crown[...,3]>0,lab,range(1,n+1)))]=0
 c=np.zeros((H,W,4));gl=np.zeros((H,W,4));much=lambda x:float(np.clip(1-(abs(x-MID)-FULL)/FADE,0,1))
 

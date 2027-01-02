@@ -38,7 +38,7 @@ function bumps(name, x, y, room) {
 
 /* The border woods: staggered rows, close enough that no gaps show. Trees on the south side stand far enough in that
    their crowns never hang over ground you can walk on. */
-const GREEN = ['tree-mature-1', 'tree-mature-1', 'tree-mature-1', 'tree-forked-1', 'tree-mature-1-hollow'], PINK = ['tree-blossom-1', 'tree-blossom-1', 'tree-blossom-forked-1'];
+const GREEN = ['tree-puff-1'], PINK = ['tree-puff-pink-1'], WOODS = ['tree-puff-1', 'tree-puff-shade-1', 'tree-puff-shade-1', 'tree-puff-deep-1', 'tree-puff-deep-1'];      // add tree-puff-2 and so on here when there are more of them
 /* Where the water plants may grow: the bank above the lotus, right up to the river and a little way into it, so the river vanishes among them. */
 const lush = (x, y) => ['bank', 'front'].some(area => { const P = V.waterPlants[area], X = x / T, Y = y / T; let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [d, e] = P[j]; if (b > Y !== e > Y && X < (d - a) * (Y - b) / (e - b) + a) c = !c; } return c && L.water(x, y) > -26; });
 /* Around the royal lake the wall is giant water plants instead of trees. The edge of that area is ragged, so the two mix. */
@@ -56,7 +56,7 @@ const WP = V.waterPlants, wet = (x, y) => Math.hypot((x / T - WP.center[0]) / WP
 for (const [name, x, y] of V.standingTrees) put(name, x * T, y * T);
 let row = 0;
 for (let y = 24; y < L.height + 175; y += 46, row++) for (let x = -50 + (row % 2) * 41; x < L.width + 60; x += 82) {
-  const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 26, name = r() < .2 ? pick(PINK) : pick(GREEN);
+  const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 42, name = r() < .16 ? pick(PINK) : pick(WOODS);
   if ((wet(X, Y) && lush(X, Y)) || !L.woods(X, Math.min(Y, L.height)) || !L.woods(X, Math.max(0, Y - 125)) || bumps(name, X, Y, 0)) continue;
   put(name, X, Y);
 }
