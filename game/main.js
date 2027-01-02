@@ -111,6 +111,14 @@ function drawFaerie() {
 function drawMist(time) {
   for (const m of info.mist) {
     const t = world.named[m.over], im = pictures['mist-wisp']; if (!t) continue;
+    // Fog banks: rows of big puffs side by side, drifting slowly. Each row goes its own way, and they thin out toward both ends.
+    for (const [r, b] of (m.banks || []).entries()) {
+      const gone = time * b.speed / b.space, first = Math.floor(gone), half = b.width / 2;
+      for (let i = -Math.ceil(half / b.space) - 1; i <= half / b.space + 1; i++) {
+        const k = i - first, x = i * b.space + (gone - first) * b.space, pic = pictures['fog-' + (1 + (((k * 7 + r * 3) % 4) + 4) % 4)], a = b.strength * Math.min(1, Math.max(0, (half - Math.abs(x)) / 160)); if (a <= 0) continue;
+        pen.globalAlpha = a; pen.drawImage(pic, Math.round(t.left + m.center[0] + x - pic.width / 2) - cam.x, Math.round(t.top + b.y + Math.sin(k * 2.1 + r) * 7 + Math.sin(time * .35 + k) * 2 - pic.height / 2) - cam.y);
+      }
+    }
     for (let i = 0; i < m.wisps; i++) {
       const p = (time / m.secondsAcross + i / m.wisps) % 1, x = t.left + m.center[0] + (p - .5) * m.spread[0] * 1.5, y = t.top + m.center[1] + Math.sin(i * 2.4) * m.spread[1] / 2 + Math.sin(time * .5 + i) * 3;
       pen.globalAlpha = m.strength * Math.sin(Math.PI * p); pen.drawImage(im, Math.round(x - im.width / 2) - cam.x, Math.round(y - im.height / 2) - cam.y);

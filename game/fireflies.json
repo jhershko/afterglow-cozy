@@ -6,7 +6,7 @@
   {"place": "firefly hollow", "center": [144.5, 47.5], "radius": [9, 5.5], "count": 44},
   {"place": "flower meadow", "center": [24, 76], "radius": [16, 11], "count": 52},
   {"place": "great tree", "center": [80, 34], "radius": [9, 5], "count": 16},
-  {"place": "royal lake", "center": [143, 93], "radius": [7, 4], "count": 14},
+  {"place": "royal lake", "center": [147, 92], "radius": [7, 4], "count": 14},
   {"place": "misty forest", "center": [126, 13], "radius": [7, 3.5], "count": 10},
   {"place": "town square", "center": [83, 58], "radius": [14, 9], "count": 14}
  ],

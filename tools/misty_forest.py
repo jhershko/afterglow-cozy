@@ -12,8 +12,8 @@ W,H=1500,330;MID=W//2                                 # the picture starts at th
 FULL,FADE=430,250                                     # fully misty this far from the path, ordinary again this much farther out
 LEAF=[(24,26,52),(28,44,70),(34,68,88),(46,98,106),(74,134,126),(122,172,148)]
 BARK=[(38,24,48),(62,38,62),(92,58,76),(124,84,92),(158,118,112)]
-FLOOR=[(22,22,42),(28,32,54),(34,44,64),(42,58,72),(50,72,76)]  # from far to near
-TRAIL=[(52,44,68),(78,62,80),(108,84,92)];MIST=((58,84,98),(88,122,130));GRASS=(70,110,70)
+FLOOR=[(30,34,56),(44,58,80),(66,88,106),(94,122,132),(128,156,158)]  # from far to near
+TRAIL=[(66,66,88),(98,94,108),(140,128,132)];MIST=((110,140,146),(150,178,178));GRASS=(112,148,112)
 g=np.random.default_rng(12)
 load=lambda f:np.asarray(Image.open(f'{R}/art/{f}.png').convert('RGBA')).astype(float)
 def ramp(l,colors,lo,hi):

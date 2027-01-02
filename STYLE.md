@@ -27,7 +27,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lamp post | 43 by 105, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
-| Misty forest entrance | 1500 by 330, starting at the top edge of the map: our own trees grown taller and recolored, a dark empty floor, simple mushrooms that glow at night; both ends fade into ordinary trees |
+| Misty forest entrance | 1500 by 330, starting at the top edge of the map: our own trees grown taller and recolored, a dark empty floor, simple mushrooms that glow at night; both ends fade into ordinary trees. Banks of fog (`tools/fog.py`, "banks" in `game/things.json`) drift over the line where its floor meets the grass |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
 | Waterfall | 244 by 208, 12 pictures that repeat |
@@ -131,6 +131,6 @@ The cottages are the standard. What sets them apart from art that looks like AI,
 4. **Patches, not specks.** Few colors, in patches big enough to see. No stray single pixels.
 5. **Clear light.** One light side, one dark side, bright highlights, warm color. Not an even gray-green haze.
 6. **A clear outline** and a shape you'd recognize filled in with one color.
-7. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture.
+7. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture. The great blossom tree is the example: one trunk and four clumps of blossoms, overlapped (`tools/great_tree.py`).
 
 `tools/art_check.py` finds speckle and mush. `tools/declutter.py` cleans leaves and plants well, but it can't rescue a crowded design: that needs a new, simpler drawing.

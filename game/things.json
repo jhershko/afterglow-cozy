@@ -2,13 +2,19 @@
  "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. treesMayCover: how far the woods may grow over the left and the right side. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries; backLine and frontLine say how far down each of the two stands (frontLine can be a slanted line). enter: walking over its line (or the picture's own line) goes inside. opens: how many pictures it takes to open at dusk. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
  "folders": {
   "lake": ["lake-leaves-1", "lake-leaves-2", "lake-reeds-1", "lake-reeds-2", "lake-vines-1", "lake-vines-2", "lake-pads-1", "lake-pads-2"],
-  "valley": ["valley-gate-left", "valley-gate-door", "valley-gate-right", "valley-gate-crag", "valley-cliff-boulder", "valley-cliff-north", "valley-cliff-south", "waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp"],
+  "valley": ["valley-gate-left", "valley-gate-door", "valley-gate-right", "valley-gate-crag", "valley-cliff-boulder", "valley-cliff-north", "valley-cliff-south", "waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp", "fog-1", "fog-2", "fog-3", "fog-4"],
   "forest": ["tree-mature-1", "tree-mature-1-hollow", "tree-forked-1", "tree-young-1", "tree-young-2"],
   "village": ["cottage-blossom", "cottage-toadstool", "cottage-acorn"],
   "village/lamp": ["lamp-01"],
   "flowers": ["bell-butter", "bell-pink", "daisy-pink", "daisy-white", "meadow-coral", "meadow-gold", "meadow-pink", "meadow-white", "peony-blush", "peony-coral", "spire-gold", "spire-mint", "spire-pink", "tulip-pink", "tulip-white", "tulip-yellow"]
  },
  "things": {
+  "lake-leaves-1": {"solid": [{"oval": [71, 146, 62, 18]}]},
+  "lake-leaves-2": {"solid": [{"oval": [71, 146, 62, 18]}]},
+  "lake-reeds-1": {"solid": [{"oval": [70, 146, 58, 16]}]},
+  "lake-reeds-2": {"solid": [{"oval": [70, 146, 58, 16]}]},
+  "lake-pads-1": {"solid": [{"oval": [83, 60, 76, 30]}]},
+  "lake-pads-2": {"solid": [{"oval": [83, 60, 76, 30]}]},
   "tree-mature-1": {"solid": [{"oval": [68, 166, 26, 9]}], "shadow": 40},
   "tree-mature-1-hollow": {"solid": [{"oval": [68, 166, 26, 9]}], "shadow": 40},
   "tree-blossom-1": {"solid": [{"oval": [68, 166, 26, 9]}], "shadow": 40},
@@ -17,7 +23,7 @@
   "tree-young-1": {"solid": [{"oval": [31, 92, 12, 5]}], "shadow": 20},
   "tree-young-2": {"solid": [{"oval": [31, 90, 12, 5]}], "shadow": 20},
   "tree-blossom-young-1": {"solid": [{"oval": [31, 92, 12, 5]}], "shadow": 20},
-  "blossom-tree-great": {"solid": [{"oval": [252, 412, 100, 20]}], "shadow": 150, "seeThrough": {"strength": 0.5, "leavesDownTo": 285, "softEdge": 50, "fadeSeconds": 0.25}},
+  "blossom-tree-great": {"solid": [{"oval": [252, 410, 92, 20]}], "shadow": 150, "seeThrough": {"strength": 0.5, "leavesDownTo": 282, "softEdge": 30, "fadeSeconds": 0.25}},
   "cottage-blossom": {"solid": [{"area": [[10, 128], [139, 128], [139, 164], [10, 164]]}], "shadow": 75},
   "cottage-toadstool": {"solid": [{"area": [[22, 117], [139, 117], [139, 153], [22, 153]]}], "shadow": 72},
   "cottage-acorn": {"solid": [{"area": [[10, 125], [132, 125], [132, 161], [10, 161]]}], "shadow": 71},
@@ -43,7 +49,14 @@
  },
  "entering": {"fadeOutSeconds": 0.7, "awaySeconds": 0.45, "fadeInSeconds": 0.6, "walkOut": 84},
  "mist": [
-  {"over": "entrance-misty-forest", "wisps": 5, "spread": [170, 16], "center": [750, 284], "strength": 0.34, "secondsAcross": 18}
+  {"over": "entrance-misty-forest", "wisps": 0, "spread": [170, 16], "center": [750, 284], "strength": 0.34, "secondsAcross": 18, "banks": [
+   {"y": 226, "width": 1180, "space": 190, "speed": 5, "strength": 0.5},
+   {"y": 262, "width": 1380, "space": 150, "speed": -7, "strength": 0.7},
+   {"y": 292, "width": 1490, "space": 120, "speed": 6, "strength": 0.9},
+   {"y": 308, "width": 1500, "space": 125, "speed": -6, "strength": 1},
+   {"y": 326, "width": 1490, "space": 130, "speed": 7, "strength": 0.9},
+   {"y": 348, "width": 1440, "space": 160, "speed": -5, "strength": 0.7},
+   {"y": 374, "width": 1340, "space": 230, "speed": 8, "strength": 0.45}]}
  ],
  "shadowColor": "#3c1e46", "shadowStrength": 0.34
 }

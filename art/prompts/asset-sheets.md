@@ -61,7 +61,7 @@ Made by `tools/gemini_valley_gate.py` from a page of four ideas (`art/source/gem
 
 Built from the game's own trees, stones and log by `tools/misty_forest.py`. Gemini's forest scenes (`art/source/gemini/5-misty-forest-walls.png`) were tried first and looked too much like AI art.
 
-## Great blossom tree (Jan 1)
+## Great blossom tree, done (Jan 1)
 
 The first prompts written with the "calm art" rules in `STYLE.md`. Two pictures, because a whole tree of this size would need pixels smaller than the game's, and that is where the speckle came from. Claude builds the tree from the parts. For both: a new Gemini chat, attach `calm-style.png`, then `palette.png`. Check what comes back with `tools/art_check.py`.
 
@@ -118,7 +118,68 @@ THE PIXELS
 - No branches, leaves, separate flowers, sparkles, glow, falling petals, shadow or text.
 ```
 
-If the trunk and blossoms come out well, redo the royal lake lotus, the firefly hollow and the valley gate the same way.
+Both came back exactly on the grid and passed the check. `tools/great_tree.py` builds the tree. The blossom clumps are the template for redoing the mature trees later: the same kind of clumps in green, on a simple trunk.
+
+## Royal lake lotus, calm version
+
+Same setup: a new chat, `calm-style.png`, then `palette.png`.
+
+```
+You're making pixel art for a cozy game about small faeries. The first picture shows finished art from the game. Match that style exactly: one bold, simple idea for each thing, a clear outline, big calm surfaces, and just a few well-placed details. The second picture is the game's color palette: use these colors, and don't draw the palette or its labels.
+
+Draw one thing: a giant pink lotus flower that is the doorway to the royal lake.
+
+THE IDEA: one huge open lotus with a round doorway in its heart.
+
+THE SHAPE
+- Eight or nine very large, plain petals in two layers around a tall, rounded opening. The petals are as thick and simple as the petal roof of the first cottage.
+- The flower is turned so the opening faces the lower left, because players walk up to it from the left.
+- The opening is about 50 squares wide and 75 tall. Inside is only soft, pale blue-green mist, in three flat shades.
+- In front of the opening, at its foot, lies one big round lily pad, flat and plain, to step onto.
+- Behind the flower, three large, plain lily pads at different heights. Nothing else.
+
+THE SURFACE
+- Pink petals in six flat shades: pale warm pink at the upper left, deep berry pink at the lower right. One or two long curved lines on each petal. The rest stays plain.
+- Lily pads in five flat greens, each with one notch and four or five simple veins.
+- Light comes from the upper left: a broad light side, a broad dark side, clean edges between them.
+
+THE PIXELS
+- A square picture on a grid of 256 by 256 squares. Every square is one flat color and the same size. Draw directly on that grid, as if placing each square by hand.
+- The whole thing is about 240 squares wide and 215 tall, centered.
+- Put colors down in chunky patches of at least six squares. No single stray squares, no speckle, no fine texture.
+- An outline one square wide all the way around, and between petals, in dark berry or dark green.
+- Plain flat #0000ff background, never used inside the drawing.
+- No curly vines, water drops, buds, small flowers, sparkles, glow, water, ground, shadow or text.
+```
+
+## Firefly hollow, calm version
+
+```
+You're making pixel art for a cozy game about small faeries. The first picture shows finished art from the game. Match that style exactly: one bold, simple idea for each thing, a clear outline, big calm surfaces, and just a few well-placed details. The second picture is the game's color palette: use these colors, and don't draw the palette or its labels.
+
+Draw one thing: a giant fallen hollow log that is the doorway to the firefly hollow.
+
+THE IDEA: a huge, mossy hollow log you can walk into, with one big flower beside the opening.
+
+THE SHAPE
+- A short, very thick log lying on the ground. Its round open end faces us and slightly to the left, because players walk up to it from the left. The rest of the log runs back to the right and ends in a chunky broken stump.
+- The opening is a wide, friendly circle with a thick, smooth rim of pale wood, about 75 squares wide and 80 tall. Its bottom is level with the ground, so it's easy to walk in. Inside it is plain dark plum, in three flat shades.
+- One thick blanket of moss over the top of the log, with a soft, scalloped lower edge.
+- One very large pink flower with five plain petals at the upper left of the rim. Two big, plain leaves under it. Nothing else.
+
+THE SURFACE
+- Warm brown bark in six flat shades. Big, smooth areas of plain color, with about ten long, curved bark lines along the log. Leave the space between the lines empty.
+- Moss in four flat greens: one big light area and one big dark area.
+- Light comes from the upper left: a broad light side, a broad dark side, clean edges between them.
+
+THE PIXELS
+- A square picture on a grid of 256 by 256 squares. Every square is one flat color and the same size. Draw directly on that grid, as if placing each square by hand.
+- The whole log is about 240 squares wide and 170 tall, centered.
+- Put colors down in chunky patches of at least six squares. No single stray squares, no speckle, no fine texture.
+- An outline one square wide all the way around, in dark plum brown.
+- Plain flat #0000ff background, never used inside the drawing.
+- No vines, ferns, ivy, mushrooms, small flowers, fireflies, sparkles, glow, ground, shadow or text.
+```
 
 ## Sheet 4: bridges (`4-bridges.png`)
 
