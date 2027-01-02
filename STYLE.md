@@ -129,6 +129,8 @@ New big things come from Gemini with the cottage recipe: one thing per picture, 
 
 ## Calm art: how to avoid the AI look
 
+**Newer rule (Jan 2), which wins where the two disagree:** calm means few ideas, not flat shading. Rules 2, 3 and 4 below made Gemini's art too flat. Big things are now drawn about 1.25 times bigger than the game needs, shaded as richly as the cottages, and shrunk with `tools/resize_lines.py`. See "Back to the cottage recipe" in `art/prompts/asset-sheets.md`.
+
 The cottages are the standard. What sets them apart from art that looks like AI, measured and read up on Jan 1:
 
 1. **One idea each.** A flower roof. A mushroom cap. An acorn. Say it in five words. If a thing needs a list, take things off the list.

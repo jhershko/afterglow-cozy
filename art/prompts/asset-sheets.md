@@ -1,5 +1,7 @@
 # Gemini requests: asset sheets
 
+**Read this first (Jan 2).** The prompts that work are from "Back to the cottage recipe" down. Everything above that is history: those prompts gave us flat art or art that looked like AI. What we still want from Gemini, the prompt rules, and how much fits in one picture are in the project notes (`claude/afterglow-notes.md`, "Gemini: what we still want" and "Gemini: prompt rules"). The misty forest no longer needs an entrance picture; the path walks off the map (`tools/misty_trees.py`).
+
 Several things in one picture, so more art gets done for each Gemini picture. Small things go six to a sheet, medium things two, and big things get a picture of their own, because Gemini has only so much detail to spread around.
 
 How it works:
