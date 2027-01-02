@@ -54,12 +54,12 @@ Inside the valley, plants and trees are to a faerie what they are to a human. An
 The code does all lighting: day and night, glow, sunrays and shadows on the ground. So the art itself is drawn in plain daylight.
 
 - Day light `#d6c3cc`, sun patches `#fff3c9`, sunrays `#fff0b8`
-- Night light in the valley `#6a4482`, even across the screen, with a faint touch of moonlight `#8d4c86` in the middle. It matches `art/reference/valley-night.png`. The older test pages used a darker `#542a68` with strong moonlight, which turned wide paths hot pink
+- Night light in the valley `#54366c`, even across the screen, with a faint touch of moonlight `#8d4c86` in the middle. It started as the color of `art/reference/valley-night.png` and was then made a step darker. The older test pages used a darker `#542a68` with strong moonlight, which turned wide paths hot pink
 - A day is 15 minutes and a night is 7, with 30 seconds of dusk and 30 seconds of dawn inside them. The last 3 minutes of the night, until dawn, are much darker: `#2c1a42`. Timing and night colors are in `game/time.json`
 - Flower glow: pink `#ff5fa8`, gold `#ffd84a`, mint `#7dffb4`
 - Faerie wings glow softly at night and light their owner and the ground nearby: `#ffc6ee`, reaching about 58 game pixels
 - Glow strengths are in `game/glow.json`. Each thing's light takes the color of its own glowing parts. Lamps open one after another around the village green halfway through dusk, and close the same way at dawn
-- Small flowers glow softly, at about half strength. Mature trees (green and pink) have small baby blue dots `#7cc4f2` in their leaves that take 2 seconds to brighten and 2 to dim, each tree at its own moment. Young trees never glow. The great blossom tree keeps its own pink lights
+- Small flowers glow softly, at about half strength. Mature trees (green and pink) have small baby blue dots `#7cc4f2` floating around them. Each dot circles the tree slowly, some out past the leaves, passes behind it and comes back around, and takes 2 seconds to brighten and 2 to dim at its own moment. Young trees never glow. The great blossom tree keeps its own pink lights
 - The Blossom cottage glows only from under its lowest petals, down onto the wall, never on the roof. `tools/blossom_underglow.py` makes that picture
 - Lamps `#ffd76a`, fireflies `#fff27a`, drifting petals `#ffb3d0`
 

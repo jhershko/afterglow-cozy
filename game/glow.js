@@ -2,7 +2,7 @@
    1. light(): the light that glowing things throw on the ground and on whatever stands near them. It goes into light.js's map.
    2. draw(): the glowing parts themselves, drawn on top of the dark picture, plus a soft halo around them.
    Flowers, cottages and entrances never move, so both jobs are painted once for each 512 by 512 piece of the valley and kept.
-   Only the lamps, the faeries' wings and the dots in the trees are worked out again for every picture. */
+   Only the lamps, the faeries' wings and the dots around the trees are worked out again for every picture. */
 (function () {
 'use strict';
 const SIZE = 512, HALO = 8;                                         // HALO: the blur comes from a copy this many times smaller
@@ -15,6 +15,7 @@ class Glow {
     this.sheet = canvas(1, 1); this.pen = this.sheet.getContext('2d'); this.small = [2, 4, 8].map(() => canvas(1, 1));
     this.body = canvas(160, 140); this.wings = canvas(160, 140);
     this.flowers = new Set(world.info.folders.flowers); this.dotPic = this.dotPicture();
+    this.trees = [...world.bins.values()].flat().concat(world.large).filter(t => settings.treeLights.leavesDownTo[t.name]);
     this.lampSpot = this.softSpot(rgb(lamp.lightColor), settings.lamp.reach); this.wingSpot = this.softSpot(rgb(settings.wings.color), settings.wings.reach);
     // The lamps open one after another around the green, like the hands of a clock.
     const L = world.lamps, mx = L.reduce((a, t) => a + t.x, 0) / L.length, my = L.reduce((a, t) => a + t.y, 0) / L.length;
@@ -75,39 +76,57 @@ class Glow {
     }
   }
 
-  /* ---------- Blue dots in the mature trees ---------- */
+  /* ---------- Blue dots floating around the mature trees ---------- */
   dotPicture() {
     const D = this.S.treeLights, r = D.halo, c = canvas(r * 2, r * 2), g = c.getContext('2d'); g.globalAlpha = D.haloStrength; g.drawImage(this.softSpot(rgb(D.color), r), 0, 0); g.globalAlpha = 1;
     g.fillStyle = D.color; g.fillRect(r - 1, r - 2, 2, 4); g.fillRect(r - 2, r - 1, 4, 2); g.fillStyle = D.middle; g.fillRect(r - 1, r - 1, 2, 2); return c;      // a tiny round dot, palest in the middle
   }
-  /* Picks spots on this tree's leaves, the same ones every time but different from its neighbors, and leaves out any that something in front covers. */
+  /* Gives each tree its dots. Every dot rides its own slow ring around the leaves, tilted so we see it a little from above, and bobs as it goes.
+     All the dots on one tree go the same way around. The numbers are random, but a tree gets the same ones every time. */
   dotsOn(t) {
     if (t.dots) return t.dots;
-    const D = this.S.treeLights, low = D.leavesDownTo[t.name], list = this.world.onScreen(t.left, t.top, t.w, t.h), me = list.indexOf(t), all = [];
-    let s = (Math.round(t.x) * 7919 + Math.round(t.y) * 104729) % 2147483646 + 1; const r = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < 4; i++) r();
-    t.startsAt = r();
-    for (let n = 0; n < 400 && all.length < D.dots; n++) {
-      const x = 4 + Math.floor(r() * (t.w - 8)), y = 4 + Math.floor(r() * (low - 4)); if (!this.solidAt(t, x, y) || !this.leafAt(t, x, y) || all.some(([a, b]) => Math.hypot(a - x, b - y) < D.apart)) continue;
-      all.push([x, y]);
-    }
-    t.dots = all.filter(([x, y]) => !list.some((o, i) => i > me && o.w >= 40 && x + t.left >= o.left && y + t.top >= o.top && x + t.left < o.left + o.w && y + t.top < o.top + o.h && this.solidAt(o, x + t.left - o.left, y + t.top - o.top)));
+    const D = this.S.treeLights, low = D.leavesDownTo[t.name], way = D.rings;
+    let s = (Math.round(t.x) * 7919 + Math.round(t.y) * 104729) % 2147483646 + 1; const r = () => (s = s * 16807 % 2147483647) / 2147483647, from = ([a, b]) => a + (b - a) * r(); for (let i = 0; i < 4; i++) r();
+    const turn = r() < .5 ? -1 : 1;
+    t.dots = Array.from({length: D.dots}, (_, i) => {
+      const wide = i < D.dots * way.shareOutside, size = t.w / 2 * from(wide ? way.outside : way.inside);      // the first few ride wide rings, out past the leaves
+      return {y: low * (.12 + .8 * (i * .618 % 1)), size, tilt: size * way.tilt, turn: turn * Math.PI * 2 / from(way.secondsAround), start: r() * Math.PI * 2, bob: from(way.bob), bobTurn: Math.PI * 2 / from(way.secondsPerBob), glow: r(), big: from(way.dotSize), seen: 0};
+    });
+    // Everything near enough to hide one of this tree's dots, and the tree itself.
+    const m = way.outside[1] * t.w / 2 - t.w / 2 + 12; t.hiders = this.world.onScreen(t.left - m, t.top - 12, t.w + m * 2, t.h + 24).filter(o => o.w >= 40 && o.y > t.y - 30);
     return t.dots;
   }
-  /* Leaves are higher than a faerie is tall, so a faerie in front of a tree never covers a dot. */
-  drawDots(target, x, y, w, h, n, time, list) {
-    const D = this.S.treeLights, turn = D.secondsBrighter + D.secondsDimmer, r = D.halo;
-    target.save(); target.globalCompositeOperation = 'screen';
-    for (const t of list) {
-      if (!D.leavesDownTo[t.name]) continue;
-      const dots = this.dotsOn(t), p = (time + t.startsAt * turn) % turn, up = p < D.secondsBrighter ? p / D.secondsBrighter : 1 - (p - D.secondsBrighter) / D.secondsDimmer;
-      const k = n * (D.dimmest + (D.brightest - D.dimmest) * up * up * (3 - 2 * up)); target.globalAlpha = k;
-      for (const [a, b] of dots) {
-        const X = a + t.left - x, Y = b + t.top - y; if (X > -r && Y > -r && X < w + r && Y < h + r) target.drawImage(this.dotPic, X - r, Y - r);
-      }
+  /* Where a dot is at this moment, in the valley. near goes from -1, at the back of its ring, to 1, at the front. */
+  dotAt(t, d, time) {
+    const a = d.start + time * d.turn, near = Math.sin(a);
+    return {x: t.left + t.w / 2 + Math.cos(a) * d.size, y: t.top + d.y + near * d.tilt + Math.sin(time * d.bobTurn + d.glow * 9) * d.bob, near, ground: t.y + near * d.tilt};
+  }
+  dotGlow(d, time) {
+    const D = this.S.treeLights, all = D.secondsBrighter + D.secondsDimmer, p = (time + d.glow * all) % all, up = p < D.secondsBrighter ? p / D.secondsBrighter : 1 - (p - D.secondsBrighter) / D.secondsDimmer;
+    return D.dimmest + (D.brightest - D.dimmest) * up * up * (3 - 2 * up);
+  }
+  dotHidden(t, q, faeries) {
+    for (const o of t.hiders) {
+      if (o === t ? q.near > 0 : o.y <= q.ground) continue;            // its own tree hides it only on the far side of the ring
+      const x = Math.round(q.x - o.left), y = Math.round(q.y - o.top); if (x >= 0 && y >= 0 && x < o.w && y < o.h && this.solidAt(o, x, y)) return true;
+    }
+    return faeries.some(f => f.y > q.ground && Math.abs(q.x - f.x) < 15 && q.y < f.y && q.y > f.y - 56);
+  }
+  drawDots(target, x, y, w, h, n, time, faeries) {
+    const D = this.S.treeLights, step = time - this.dotTime, jump = !(step >= 0 && step < .5), ease = jump ? 1 : Math.min(1, step * 7), m = 60; this.dotTime = time; this.dotTurn = (this.dotTurn || 0) + 1;
+    target.save(); target.globalCompositeOperation = 'screen'; target.imageSmoothingEnabled = true;
+    for (const t of this.trees) {
+      if (t.left > x + w + m || t.left + t.w < x - m || t.top - m > y + h || t.y < y) continue;
+      this.dotsOn(t).forEach((d, i) => {
+        const q = this.dotAt(t, d, time), r = D.halo * d.big; if (q.x < x - r || q.y < y - r || q.x > x + w + r || q.y > y + h + r) { d.goal = undefined; return; }
+        // Each dot checks whether it is hidden on every third picture, then fades in or out instead of blinking.
+        const fresh = d.goal === undefined; if (fresh || jump || (this.dotTurn + i) % 3 === 0) d.goal = this.dotHidden(t, q, faeries) ? 0 : 1;
+        d.seen = fresh ? d.goal : d.seen + (d.goal - d.seen) * ease; if (d.seen < .02) return;
+        target.globalAlpha = n * this.dotGlow(d, time) * d.seen; target.drawImage(this.dotPic, q.x - x - r, q.y - y - r, r * 2, r * 2);
+      });
     }
     target.restore();
   }
-  leafAt(o, x, y) { const c = this.colors.get(o.pic), i = (y * o.w + x) * 4; return c[i + 1] > c[i] || (c[i] > 190 && c[i + 2] > 120 && c[i + 2] > c[i + 1]); }      // green, or bright pink; never bark
 
   /* ---------- Pieces of the valley that never change ---------- */
   piece(i, j) {
@@ -192,7 +211,7 @@ class Glow {
     });
     target.save(); target.globalCompositeOperation = 'screen'; target.globalAlpha = n * this.S.shine; target.drawImage(s, 0, 0);
     target.imageSmoothingEnabled = true; target.globalAlpha = n * this.S.halo; target.drawImage(this.small[2], ox, oy, W, H); target.restore();
-    this.drawDots(target, x, y, w, h, n, time, list);
+    this.drawDots(target, x, y, w, h, n, time, faeries);
   }
   addFaerie(g, f, x, y) {
     const b = this.body.getContext('2d'), v = this.wings.getContext('2d'), a = f.x - x - 80, c = f.y - y - 110; b.clearRect(0, 0, 160, 140); v.clearRect(0, 0, 160, 140);

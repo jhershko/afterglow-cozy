@@ -3,7 +3,7 @@
 Several things in one picture, so more art gets done for each Gemini picture. Small things go six to a sheet, medium things two, and big things get a picture of their own, because Gemini has only so much detail to spread around.
 
 How it works:
-1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/valley-day.png` for the look.
+1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/village-day.png` for the look.
 2. Paste "The rules" and then that sheet's list, in one message.
 3. Give the result to Claude. Claude cuts it apart with `tools/split_sheet.py`, cleans each piece, and makes the night glow.
 
@@ -11,7 +11,7 @@ If one thing on a sheet is weak, ask Gemini: "Redo only the daisy. Keep everythi
 
 The lamp post, the great blossom tree and the waterfall stay with Claude: the lamp and the waterfall move, and the tree is too big for Gemini's pixels.
 
-**All sheets are on hold.** The owner will say when he is ready and will ask Claude for the prompt. Sheets 3, 6 and 7 show the old front-facing gate, hollow and lake, so remake those pictures and requests from the `-angled` versions first.
+**Order:** 1, 3, 6, 7, 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
 
 ## The rules
 
@@ -25,7 +25,7 @@ Rules for the whole sheet:
 - A complete dark outline, one pixel thick, around every item, with no gaps, tinted to match what it surrounds (dark berry on pink, dark teal green on leaves, plum brown on wood). Never black.
 - About six shades for each color. Light comes from the upper left. Shadows lean berry, highlights lean warm cream.
 - Plain daylight. No glow, no sparkles, no shadow on the ground.
-- Flat #0000ff background everywhere, also between leaves and through openings. Keep a wide blue gap between items so nothing touches.
+- Flat #0000ff background everywhere, also between leaves and through openings. Never use that blue inside an item. Keep a wide blue gap between items so nothing touches.
 - No text, labels, borders, grid lines or extra items.
 ```
 
@@ -37,7 +37,7 @@ Top row, left to right: 1. a pink tulip. 2. a little clump of three white daisie
 Bottom row: 4. a round, ruffled coral peony. 5. an arching stem with three butter yellow bellflowers. 6. a low patch of tiny pink meadow flowers in grass.
 ```
 
-## Sheet 2: pond plants (`2-pond.png`)
+## Sheet 2: pond plants (`2-pond.png`), not needed yet
 
 ```
 This sheet has four pond plants on a 128 by 128 pixel grid, seen from above at an angle.
@@ -48,7 +48,7 @@ Bottom row: 3. a stand of cattails. 4. a small lily pad with a notch.
 ## Sheet 3: valley gate (`3-gate.png`)
 
 ```
-This sheet has one big item on a 256 by 256 pixel grid: the closed gate of the valley. Two old, living trees curve together into an arch with leaves and pink blossoms, around tall wooden double doors with a big heart-shaped leaf carved across both. Small plain black hinges. Welcoming, not scary.
+This sheet has one big item on a 256 by 256 pixel grid, about 157 pixels wide and 187 tall: the closed gate of the valley. It is turned at an angle, because players walk up to it from the right. The right edge is nearer the back and the bottom edge slopes up to the right. Keep that angle and slope exactly. Two old, living trees curve together into an arch with leaves and pink blossoms, around tall wooden double doors with a big heart-shaped leaf carved across both. Small plain black hinges. Welcoming, not scary. Where my draft looks jagged from being slanted, draw it clean.
 ```
 
 ## Sheet 4: bridges (`4-bridges.png`)
@@ -69,11 +69,11 @@ This sheet has one big item on a 341 by 341 pixel grid: the way in to a misty fo
 ## Sheet 6: firefly hollow entrance (`6-firefly-hollow.png`)
 
 ```
-This sheet has one big item on a 341 by 341 pixel grid: the way in to a firefly hollow. An old tree grows on top of a mound, and its thick roots frame a round, very dark opening big enough to walk into. A few fireflies float in the dark. Golden mushrooms and moss at the roots. Draw only the entrance, not the hollow inside it.
+This sheet has one big item on a 341 by 341 pixel grid, about 272 pixels wide and 285 tall: the way in to a firefly hollow. An old tree grows on top of a mound. Thick roots frame a round, very dark opening on the left side of the mound, turned toward the left, because players walk into it from the left. Keep the opening in that exact spot, at that angle, and big enough to walk into. A few tiny yellow fireflies in the dark. Golden mushrooms and moss at the roots. Draw only the entrance, not the hollow inside it.
 ```
 
 ## Sheet 7: royal lake entrance (`7-royal-lake.png`)
 
 ```
-This sheet has one big item on a 256 by 256 pixel grid: the way in to a royal lake. A pale stone archway with two pillars, a pink water lily crown with a teal gem at the top, moss and small white flowers, and three low steps. The opening is filled with soft, glowing teal mist. Draw only the archway, not the lake beyond it.
+This sheet has one big item on a 341 by 341 pixel grid, about 176 pixels wide and 259 tall: the way in to a royal lake. A pale stone archway with two pillars, turned at an angle, with a pink water lily crown and a teal gem at the top, teal gems on the pillars, hanging vines, moss and small white flowers. Its bottom step slopes up to the right, and pale mist spreads along the ground in front of it. Keep the angle, the slope and both pillars exactly where they are. The opening is empty and must show the flat blue background, because players walk through it. Where my draft looks jagged from being slanted, draw it clean. Draw only the archway, not the lake.
 ```
