@@ -208,3 +208,72 @@ Made by `tools/gemini_lotus.py` straight from the page of four ideas (`art/sourc
 This sheet has the same lamp post four times on a 256 by 256 pixel grid, each about 43 pixels wide and 105 tall. It is a pink flower bud on a tall stem, and it opens at dusk to show a light bulb inside. The four pictures are steps of one animation, left to right: 1. the bud fully closed, no bulb showing. 2. the petals just starting to loosen. 3. the bud half open, with the top of the bulb showing. 4. the flower wide open, like a water lily, with the whole round bulb in the middle.
 The stem, the two leaves, the green leaves under the bud and the stones at the bottom must be exactly the same in all four, pixel for pixel, at the same height. Only the petals and the bulb change. Keep the same number of petals in every step, each with its own clear outline, so each petal can be followed from step to step. The bulb is a plain warm cream yellow, switched off, with no glow and no rays.
 ```
+
+## Back to the cottage recipe (Jan 1)
+
+Why the calm prompts came out flat: they asked for "flat shades", "big plain areas" and patches of at least six squares, and were drawn exactly at game size. The cottages were made differently. They were drawn one per picture, about 1.28 times bigger than the game needs, described with warmth and little touches, and then shrunk with `tools/resize_lines.py`, which protects the outlines. That gives them their richness. Do the same for everything big: one thing per picture, 256 grid, about 1.28 times too big, `cottage-finish.png` attached as the quality to match.
+
+### Tree, leafy puffs
+
+Attach `cottage-finish.png`, `tree-shape.png`, `palette.png`.
+
+```
+You're the pixel artist for a cozy game about small faeries in an enchanted valley. You already drew these three cottages and this character for it (first picture), and they are the best art in the game. Now draw a tree that stands right beside them and was clearly made by the same artist, with the same care, warmth and richness.
+
+ATTACHED PICTURES
+- cottage-finish.png: the quality to match. Look at how the petals, roof scales, wood, moss and stones are shaded: small finished shapes, soft steps of light, warm highlights, plum shadows, and little handmade touches.
+- tree-shape.png: my rough sketch. Use it only for the general shape: six soft, round puffs of leaves on a sturdy trunk. It is far too plain. Don't copy its flat shading. Make it beautiful.
+- palette.png: the colors to use. Don't draw the palette or its labels.
+
+THE TREE
+- A friendly old storybook tree, full and round, about as tall as the cottages.
+- The leaves: soft puffs built from overlapping, rounded leaves, in the same warm greens as the moss on the cottages. Each leaf is a small finished shape, like the petals on the pink roof: darker where it tucks under, lighter along its edge. Each puff is clearly round, bright at the upper left and deep blue-green underneath. Let some leaves catch the light and let others melt together in the shade, so the eye can rest.
+- The trunk: short, sturdy and smooth, with the same warm wood and gentle grain as the cottage doors, and five plump, rounded roots. A little moss at the roots. Two short branches disappear up into the leaves.
+- One or two small charming touches, like the ones on the cottages: a tiny knot hole, a few pale blossoms tucked among the leaves.
+
+RULES
+1. One tree, whole and centered. No ground, grass, people, text or border.
+2. Flat, solid pure blue background, #0000ff. Never use that blue in the tree.
+3. Make a square picture on a grid 256 squares wide and 256 squares tall. Every square is a crisp block of one flat color, and all blocks are the same size. No blur.
+4. The whole tree is about 190 squares wide and 225 squares tall.
+5. Seen from the front and slightly from above, like the cottages.
+6. Plain, even daylight from the upper left. No glow, light beams, or shadow on the ground.
+7. Outlines are one square wide, in a dark shade of the color beside them. Never black.
+8. About 5 to 7 shades per color. Shadows lean toward plum or blue-green, and highlights lean toward butter yellow.
+9. No twisted, muscle-like bark, no claw-like roots, no spiky leaves, no speckled noise.
+10. An original design. Don't copy art from other games.
+```
+
+### Royal lake entrance, four new ideas (the lotus is dropped)
+
+Attach `cottage-finish.png`, `lake-spot.png`, `palette.png`. After a favorite is picked, ask for it alone, at 256, like the tree.
+
+```
+You're the pixel artist for a cozy game about small faeries in an enchanted valley. You already drew these three cottages and this character for it (first picture), and they are the best art in the game. Everything new must look like it was made by the same artist, with the same care, warmth and richness.
+
+ATTACHED PICTURES
+- cottage-finish.png: the style and quality to match.
+- lake-spot.png: where this goes. The river flows in from the left and ends at the right edge. A path runs beside it. The pink flower there now will be taken away. Don't draw anything like it.
+- palette.png: the colors to use. Don't draw the palette or its labels.
+
+WHAT I NEED
+The way to the Royal Lake, a hidden and magical place. Players walk along the river from the left and leave the valley here. It has to make sense at the end of a river, and feel a little royal, but humble and handmade like the cottages. Each cottage is one simple idea from nature (a flower, a mushroom, an acorn), and this should be too.
+
+Draw four very different ideas in one picture, in a 2 by 2 arrangement:
+1. Top left: a giant seashell. A big, pearly spiral shell lying on the bank, with its round opening as the doorway.
+2. Top right: a willow curtain. A grand old weeping willow whose long, soft, leafy branches hang down like a curtain, parted in the middle.
+3. Bottom left: a little boat landing. A short wooden dock with a small canopy and a boat made from a curled leaf, waiting to carry someone down the river.
+4. Bottom right: a river gate. A low, round stone arch over the water with moss on top, and small open wooden gates below it.
+
+RULES
+1. Four separate drawings with a wide blue gap between them. Nothing touches the edge of the picture.
+2. Flat, solid pure blue background, #0000ff. Never use that blue in the drawings.
+3. Each one is about as big as a cottage, and its opening is a bit taller and wider than the character, so she can walk in.
+4. Seen from the front and slightly from above, like the cottages. The opening faces us, turned a little to the left.
+5. Crisp pixel blocks, all the same size. No blur.
+6. Plain, even daylight from the upper left. No glow, sparkles, or shadow on the ground.
+7. Outlines are one block wide, in a dark shade of the color beside them. Never black.
+8. About 5 to 7 shades per color. Shadows lean toward plum, and highlights lean toward butter yellow.
+9. No people, animals, text or borders.
+10. Original designs. Don't copy art from other games.
+```
