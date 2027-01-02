@@ -3,20 +3,20 @@
 Several things in one picture, so more art gets done for each Gemini picture. Small things go six to a sheet, medium things two, and big things get a picture of their own, because Gemini has only so much detail to spread around.
 
 How it works:
-1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/village-day.png` for the look.
+1. Start a new Gemini chat. Attach the sheet's picture from `art/reference/gemini-sheets/`, plus `art/reference/village-day.png` for the look and `art/reference/palette.png` for the colors.
 2. Paste "The rules" and then that sheet's list, in one message.
 3. Give the result to Claude. Claude cuts it apart with `tools/split_sheet.py`, cleans each piece, and makes the night glow.
 
 If one thing on a sheet is weak, ask Gemini: "Redo only the daisy. Keep everything else exactly the same."
 
-The lamp post, the great blossom tree and the waterfall stay with Claude: the lamp and the waterfall move, and the tree is too big for Gemini's pixels.
+The great blossom tree and the waterfall stay with Claude: the waterfall moves, and the tree is too big for Gemini's pixels. The lamp moves too, so Gemini draws four stages of it opening and Claude makes the steps in between.
 
-**Order:** 1, 3, 6, 7, 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
+**Order:** 1, 8, 3, 6, 7, 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
 
 ## The rules
 
 ```
-I'm making a cozy pixel art game about small faeries in an enchanted valley. The first picture is a sheet of rough drafts on a flat blue background. The second shows the game's look.
+I'm making a cozy pixel art game about small faeries in an enchanted valley. The first picture is a sheet of rough drafts on a flat blue background. The second shows the game's look. The third is the game's color palette: use these colors, and don't draw the palette or its labels.
 
 Redraw every item on the sheet as finished art. Same number of items, each in the same spot, at the same size, facing the same way, standing on the same ground line. Make each one prettier and more detailed than my draft, with its own personality. Don't just copy the draft.
 
@@ -76,4 +76,11 @@ This sheet has one big item on a 341 by 341 pixel grid, about 272 pixels wide an
 
 ```
 This sheet has one big item on a 341 by 341 pixel grid, about 176 pixels wide and 259 tall: the way in to a royal lake. A pale stone archway with two pillars, turned at an angle, with a pink water lily crown and a teal gem at the top, teal gems on the pillars, hanging vines, moss and small white flowers. Its bottom step slopes up to the right, and pale mist spreads along the ground in front of it. Keep the angle, the slope and both pillars exactly where they are. The opening is empty and must show the flat blue background, because players walk through it. Where my draft looks jagged from being slanted, draw it clean. Draw only the archway, not the lake.
+```
+
+## Sheet 8: lamp post (`8-lamp.png`)
+
+```
+This sheet has the same lamp post four times on a 256 by 256 pixel grid, each about 43 pixels wide and 105 tall. It is a pink flower bud on a tall stem, and it opens at dusk to show a light bulb inside. The four pictures are steps of one animation, left to right: 1. the bud fully closed, no bulb showing. 2. the petals just starting to loosen. 3. the bud half open, with the top of the bulb showing. 4. the flower wide open, like a water lily, with the whole round bulb in the middle.
+The stem, the two leaves, the green leaves under the bud and the stones at the bottom must be exactly the same in all four, pixel for pixel, at the same height. Only the petals and the bulb change. Keep the same number of petals in every step, each with its own clear outline, so each petal can be followed from step to step. The bulb is a plain warm cream yellow, switched off, with no glow and no rays.
 ```
