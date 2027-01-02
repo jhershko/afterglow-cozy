@@ -58,7 +58,7 @@ for (let n = 0; n < 9000 && lone.length < 52; n++) {
 const spots = new Map(), key = (x, y) => Math.floor(x / 32) + ',' + Math.floor(y / 32);
 function flower(name, x, y, gap) {
   for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const [a, b] of spots.get(key(x + i * 32, y + j * 32)) || []) if (Math.hypot(a - x, (b - y) * 1.5) < gap) return;
-  if (!open(x, y, 15, 24) || L.steps.some(s => Math.hypot(s.x - x, (s.y - y) * 1.3) < 21) || boxes.some(([a, t, b, g]) => x > a - 4 && x < b + 4 && y > g - Math.min(60, (g - t) * .4) && y < g + 9) || lone.some(([a, b]) => Math.abs(a - x) < 34 && Math.abs(b - 6 - y) < 16)) return;
+  if (!open(x, y, 15, 24) || L.steps.some(s => Math.hypot((s.x - x) / (s.rx + 13), (s.y + 4 - y) / (s.ry + 13)) < 1) || boxes.some(([a, t, b, g]) => x > a - 4 && x < b + 4 && y > g - Math.min(60, (g - t) * .4) && y < g + 9) || lone.some(([a, b]) => Math.abs(a - x) < 34 && Math.abs(b - 6 - y) < 16)) return;
   const k = key(x, y); if (!spots.has(k)) spots.set(k, []); spots.get(k).push([x, y]); put(name, x, y);
 }
 const patch = (kinds, cx, cy, n, rx, ry) => { const main = pick(kinds), other = pick(kinds); for (let i = 0; i < n; i++) { const a = r() * 6.283, d = Math.sqrt(r()); flower(r() < .75 ? main : other, cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 21); } };

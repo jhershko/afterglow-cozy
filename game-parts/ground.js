@@ -10,7 +10,7 @@ const sm=t=>t*t*(3-2*t);
 const noise=(x,y,s=0)=>{const a=Math.floor(x),b=Math.floor(y),u=sm(x-a),v=sm(y-b);return(hash(a,b,s)*(1-u)+hash(a+1,b,s)*u)*(1-v)+(hash(a,b+1,s)*(1-u)+hash(a+1,b+1,s)*u)*v};
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 function painter(C){
- const cols=a=>a.map(hex),T=cols(C.grass),W=cols(C.water),B=cols(C.bank),E=cols(C.earth),K=cols(C.rock),Q=cols(C.pebble),R=cols(C.petals),F=cols(C.blooms),V=C.paving.map(cols),GOLD=hex('#ffd76a'),none=()=>1e3;
+ const cols=a=>a.map(hex),T=cols(C.grass),W=cols(C.water),B=cols(C.bank),E=cols(C.earth),K=cols(C.rock),Q=cols(C.pebble),R=cols(C.petals),F=cols(C.blooms),V=C.paving.map(cols),SL=cols(C.slab),TINY=cols(C.slabFlowers),GOLD=hex('#ffd76a'),none=()=>1e3;
  const pick=(a,k)=>a[Math.min(a.length-1,Math.floor(k*a.length))],top=T.length-2;
  /* turned noise: patches come out round instead of lined up with the screen */
  const patch=(x,y,size,s)=>noise((x+y*.6)/size,(y*1.5-x*.4)/size,s);
@@ -19,12 +19,12 @@ function painter(C){
  const rough=(D,a,s)=>(x,y)=>{const d=D(x,y);return d>40||d<-60?d:d+(noise(x/9,y/7,s)-.5)*a+(noise(x/3.1,y/2.6,s+1)-.5)*a*.42};
  return{
  /* still ground. returns {data: RGBA bytes, wet: 1 where water shows}
-    o can hold: path, water and square (edge functions), and steps (a list of stepping stones: x, y, r for size, k from 0 to 1 for variety) */
+    o can hold: path, water and square (edge functions), and steps (a list of stepping stones: x, y, half width rx, half depth ry, turn, and k from 0 to 1 for variety) */
  paint(x0,y0,w,h,o={}){
-  const pd=rough(o.path||none,5.5,11),wd=rough(o.water||none,5,21),sq=rough(o.square||none,7,31),steps=(o.steps||[]).filter(p=>p.x>x0-24&&p.x<x0+w+24&&p.y>y0-24&&p.y<y0+h+24),M=26,q=new Uint8ClampedArray(w*h*4),wet=new Uint8Array(w*h);
+  const pd=rough(o.path||none,5.5,11),wd=rough(o.water||none,5,21),sq=rough(o.square||none,7,31),steps=(o.steps||[]).filter(p=>p.x>x0-40&&p.x<x0+w+40&&p.y>y0-24&&p.y<y0+h+24),M=26,q=new Uint8ClampedArray(w*h*4),wet=new Uint8Array(w*h);
   const put=(x,y,c)=>{x-=x0;y-=y0;if(x<0||y<0||x>=w||y>=h)return;const i=(y*w+x)*4;q[i]=c[0];q[i+1]=c[1];q[i+2]=c[2];q[i+3]=255};
   const each=(cw,ch,s,f)=>{for(let j=Math.floor((y0-M)/ch);j<=(y0+h+M)/ch;j++)for(let i=Math.floor((x0-M)/cw);i<=(x0+w+M)/cw;i++)f(Math.floor((i+hash(i,j,s))*cw),Math.floor((j+hash(i,j,s+1))*ch),k=>hash(i,j,s+2+k))};
-  const grass=(x,y,m)=>pd(x,y)>m&&wd(x,y)>m,stepped=(x,y,m)=>steps.some(p=>Math.hypot((x-p.x)/(p.r+m),(y-p.y)/(p.r*.64+m))<1);
+  const grass=(x,y,m)=>pd(x,y)>m&&wd(x,y)>m,stepped=(x,y,m)=>steps.some(p=>Math.hypot((x-p.x)/(p.rx+m),(y-p.y)/(p.ry+m))<1);
 
   /* a little fan of grass blades: dark at the root, light at the tips */
   const fan=(x,y,k,t,big)=>{const n=3+Math.floor(k(5)*3)+(big?2:0);for(let b=0;b<n;b++){const s=n>1?(b/(n-1)-.5)*2:0,H=(big?6:3.2)+k(6+b)*(big?5:3),lean=s*(big?3.4:2);for(let j=0;j<H;j++){const f=j/H;put(Math.round(x+s*(big?2.4:1.5)+lean*f*f),y-j,T[cl(t+(f>.72?1:f>.3?0:-1),0,T.length-1)])}}};
@@ -61,12 +61,17 @@ function painter(C){
     const m=SH[Math.floor(k(2)*4)],under=pd(x,y)<-2?E[sq(x,y)<0?1:0]:T[1];for(let j=0;j<3;j++)for(let i=0;i<m[j].length;i++)if(m[j][i]!=='.'){put(x+i,y+j,R['abc'.indexOf(m[j][i])]);if(j===2||!m[j+1][i]||m[j+1][i]==='.')put(x+i,y+j+1,under)}});
   }
 
-  /* ---------- Stepping stones in the grass ---------- */
-  for(const p of steps){const r=p.r,ry=r*.64,k=n=>(Math.sin((p.k+1)*(n+3)*127.1)*43758.5453%1+1)%1,c5=V[Math.floor(p.k*V.length)%V.length],X=Math.round(p.x),Y=Math.round(p.y);
-   for(let j=-Math.ceil(ry)-2;j<=ry+5;j++)for(let i=-Math.ceil(r)-2;i<=r+2;i++){const a=Math.atan2(j/ry,i/r),u=1+.07*Math.sin(a*2+k(1)*6)+.06*Math.sin(a*3+k(2)*6)+.03*Math.sin(a*5+k(3)*6),e=Math.hypot(i/r,j/ry)/u,low=Math.hypot(i/r,(j-2)/ry)/u,x=X+i,y=Y+j;
-    if(e>1){if(low<=1)put(x,y,c5[0]);else if(Math.hypot(i/(r+2),(j-2)/(ry+2))/u<=1)put(x,y,T[1]);continue}
-    const n=noise(x/5+p.k*40,y/3.6,217);let t=2+(n>.64?1:0)-(n<.26?1:0);if(e>.84)t=(-i/r*.5-j/ry*.9)>.12?4:1;let c=c5[t];if(k(4)<.55&&noise(x/5,y/4,218)+e*.34>.92)c=T[noise(x/2.5,y/2.5,219)>.5?4:3];put(x,y,c)}
-   for(let n=0;n<7;n++){const a=k(10+n)*6.283;if(Math.sin(a)<-.5)continue;const x=Math.round(p.x+Math.cos(a)*(r+1)),y=Math.round(p.y+Math.sin(a)*(ry+2)+2);fan(x,y,m=>k(20+n*13+m),Math.round(shade(x,y)+(k(n+60)-.3)),false)}}
+  /* ---------- Stepping stones: flat slabs with uneven, broken edges ---------- */
+  for(const p of steps){const k=n=>{const v=Math.sin((p.k+1)*(n+3)*127.1)*43758.5453;return v-Math.floor(v)},X=Math.round(p.x),Y=Math.round(p.y),cs=Math.cos(p.turn),sn=Math.sin(p.turn),N=8,
+    P=Array.from({length:N},(_,n)=>{const a=(n+(k(n)-.5)*.55)/N*6.283+.35,c=Math.cos(a),e=Math.sin(a),m=(.9+k(n+20)*.2)/Math.max(Math.abs(c),Math.abs(e))**.72,u=c*p.rx*m,v=e*p.ry*m;return[u*cs-v*sn*1,u*sn*.6+v*cs]});
+   const inside=(x,y)=>{let c=false;for(let i=0,j=N-1;i<N;j=i++){const[a,b]=P[i],[d,e]=P[j];if(b>y!==e>y&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c},R=Math.ceil(p.rx*1.5)+2,D=Math.ceil(p.ry*1.5)+4;
+   for(let j=-D;j<=D;j++)for(let i=-R;i<=R;i++){const x=X+i,y=Y+j;
+    if(!inside(i,j)){if(inside(i,j-1)||inside(i,j-2))put(x,y,SL[0]);else if(inside(i,j-3)||inside(i-1,j-2)||inside(i-1,j)||inside(i+1,j)||inside(i,j+1))put(x,y,pd(x,y)<0?E[1]:T[1]);continue}
+    const n=noise(x/9+p.k*60,y/2.6,217),g=noise(x/3,y/2.2,220);let t=3+(n>.66?1:0)-(n<.3?1:0);if(g>.86)t--;if(!inside(i,j-1)||!inside(i-1,j))t=4;else if(!inside(i,j+1)||!inside(i+1,j))t=1;put(x,y,SL[t])}
+   /* blades leaning over the front edge, and tiny purple flowers around the slab */
+   for(let n=0;n<9;n++){const x=Math.round(p.x+(k(n+30)-.5)*2.5*p.rx),y=Math.round(p.y+p.ry*1.15+3+k(n+40)*2);if(pd(x,y)<2)continue;fan(x,y,m=>k(60+n*13+m),Math.round(shade(x,y)+(k(n+50)-.4)),false)}
+   for(let n=0;n<16;n++){const a=k(n+200)*6.283,m=1.12+k(n+220)*.7,x=Math.round(p.x+Math.cos(a)*(p.rx*m+2)),y=Math.round(p.y+Math.sin(a)*(p.ry*m+4)+1);if(pd(x,y)<3||stepped(x,y,1))continue;const c=TINY[k(n+280)<.6?0:1];put(x,y+1,T[1]);put(x,y,c);if(k(n+240)<.6)put(x+1,y,TINY[1]);if(k(n+260)<.4)put(x,y-1,c)}
+  }
 
   /* ---------- The town square: small fitted stones with moss between ---------- */
   function square(){

@@ -7,6 +7,8 @@
  "rock": ["#5f4a5f", "#806a80", "#9c8798", "#b8a3ae", "#d2bfc2", "#eadcd4"],
  "pebble": ["#80544f", "#a07a70", "#bb968a", "#d0b0a0", "#e4cab6", "#f3e2cd"],
  "paving": [["#7a5f72", "#a08391", "#bfa2a8", "#d6bdb9", "#efdcce"], ["#846464", "#ab867c", "#cba694", "#e0c2a9", "#f7e3c6"], ["#6c6080", "#9085a0", "#aea2b6", "#c8bdc8", "#e5dadb"]],
+ "slab": ["#756579", "#a293a3", "#c2b4b6", "#d8ccc5", "#eee4d7"],
+ "slabFlowers": ["#9a76d8", "#c3a6f2"],
  "bank": ["#4a3048", "#7a5150", "#98695a", "#b58468"],
  "water": ["#33708f", "#3b90ab", "#45adbf", "#5fc7cb", "#97ddd3", "#dbf6e4"],
  "short": 0.7,

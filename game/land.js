@@ -5,7 +5,7 @@
      path(x,y)   how far to the edge of a path. Below zero means on it.
      water(x,y)  the same for the river and the lake.
      square(x,y) the same for the stones of the town square.
-     steps       the stepping stones that join each cottage to the path: where each one is and how big.
+     steps       the stepping stones that join each cottage to the path: where each one is, half its width and depth, and its tilt.
      woods(x,y)  true inside the thick border woods. */
 (function (root) {
 'use strict';
@@ -63,16 +63,19 @@ function make(V) {
   drawOval(S, V.square);;
   const path = ask(P, 71, 16), water = ask(Q, 72, 12), square = ask(S, 73, 14);
 
-  /* One stepping stone about every 21 pixels, a little left and right of the line, like footsteps. The last one sits on the edge of the path. */
-  const steps = [];
+  /* Stepping stones: wide flat slabs with grass between them, set a little left and right of the line like footsteps.
+     A new slab goes down once there is a clear gap after the last one. The final slab sits on the edge of the path. */
+  const steps = [], G = V.slabs;
   V.steppingStones.forEach((line, n) => {
-    const C = curve(line, 40).map(p => [p[0] * TILE, p[1] * TILE]); let gone = 21, side = 1;
-    for (let i = 1; i < C.length; i++) {
-      const [ax, ay] = C[i - 1], [bx, by] = C[i], len = Math.hypot(bx - ax, by - ay) || 1e-6; gone += len * (1 + Math.abs(by - ay) / len * .25); if (gone < 21) continue;
-      const k = noise(n * 7.3 + i * 1.7, n * 3.1, 91), x = bx - (by - ay) / len * side * 3.5, y = by + (bx - ax) / len * side * 2.5; if (path(x, y) < -5) break;
-      steps.push({x, y, r: 9.5 + k * 3, k: noise(i * 2.3, n * 5.9, 92)}); gone = 0; side = -side;
+    const C = curve(line, 60).map(p => [p[0] * TILE, p[1] * TILE]); let last = null, side = n % 2 ? 1 : -1;
+    for (let i = 0; i < C.length; i++) {
+      const at = steps.length, k = s => { const v = Math.sin((at + 1) * 78.233 + n * 37.7 + s * 12.9898) * 43758.5453; return v - Math.floor(v); };
+      const rx = G.width / 2 * (.86 + k(1) * .28), ry = G.depth / 2 * (.9 + k(2) * .25), x = C[i][0] + (last ? side * G.sideways * (.6 + k(3) * .6) : 0), y = C[i][1];
+      if (last && Math.hypot((x - last.x) / (rx + last.rx + G.gap), (y - last.y) / (ry + last.ry + G.gap)) < 1) continue;
+      if (path(x, y) < -ry - 2) break;
+      last = {x, y, rx, ry, turn: (k(4) - .5) * .2, k: k(5)}; steps.push(last); side = -side;
     }
-  })
+  });
 
   const F = V.woods, misty = V.places.misty;
   function woods(x, y) {
