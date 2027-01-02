@@ -3,7 +3,7 @@
 
    AfterglowLand.make(valley) gives back questions you can ask about any spot, in game pixels:
      path(x,y)   how far to the edge of a path. Below zero means on it.
-     water(x,y)  the same for the river and the lake.
+     water(x,y)  the same for the river.
      square(x,y) the same for the stones of the town square.
      steps       the stepping stones that join each cottage to the path: where each one is, half its width and depth, and its tilt.
      woods(x,y)  true inside the thick border woods. */
@@ -59,32 +59,37 @@ function make(V) {
   const P = grid(), Q = grid(), S = grid();
   for (const name in V.paths) drawCurve(P, V.paths[name], V.pathHalfWidth * TILE);
   drawOval(P, V.green);
-  drawCurve(Q, V.river, V.riverHalfWidth * TILE); drawCurve(Q, V.riverAboveFall, V.riverHalfWidth * TILE); drawOval(Q, V.lakeWater);
+  drawCurve(Q, V.river, V.riverHalfWidth * TILE); drawCurve(Q, V.riverAboveFall, V.riverHalfWidth * TILE);
   drawOval(S, V.square);;
   const path = ask(P, 71, 16), water = ask(Q, 72, 12), square = ask(S, 73, 14);
 
   /* Stepping stones: wide flat slabs with grass between them, set a little left and right of the line like footsteps.
-     A new slab goes down once there is a clear gap after the last one. The final slab sits on the edge of the path. */
+     A new slab goes down once there is a clear gap after the last one. No slab ever touches the dirt: near the path it slides over
+     until it is fully on grass, and if it can't, the trail ends there. */
+  const onGrass = (x, y, rx, ry) => [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [.75, .8], [-.75, .8], [.75, -.8], [-.75, -.8]].every(([a, b]) => path(x + a * rx * 1.12, y + b * (ry * 1.15 + 3)) > 5);
   const steps = [], G = V.slabs;
   V.steppingStones.forEach((line, n) => {
     const C = curve(line, 60).map(p => [p[0] * TILE, p[1] * TILE]); let last = null, side = n % 2 ? 1 : -1;
     for (let i = 0; i < C.length; i++) {
       const at = steps.length, k = s => { const v = Math.sin((at + 1) * 78.233 + n * 37.7 + s * 12.9898) * 43758.5453; return v - Math.floor(v); };
-      const rx = G.width / 2 * (.86 + k(1) * .28), ry = G.depth / 2 * (.9 + k(2) * .25), x = C[i][0] + (last ? side * G.sideways * (.6 + k(3) * .6) : 0), y = C[i][1];
+      const rx = G.width / 2 * (.86 + k(1) * .28), ry = G.depth / 2 * (.9 + k(2) * .25), want = C[i][0] + (last ? side * G.sideways * (.6 + k(3) * .6) : 0), y = C[i][1];
+      let x = want;
       if (last && Math.hypot((x - last.x) / (rx + last.rx + G.gap), (y - last.y) / (ry + last.ry + G.gap)) < 1) continue;
-      if (path(x, y) < -ry - 2) break;
+      for (let s = 1; s <= 16 && !onGrass(x, y, rx, ry); s++) x = want + (s % 2 ? -1 : 1) * Math.ceil(s / 2) * 2;
+      if (!onGrass(x, y, rx, ry)) break;
       last = {x, y, rx, ry, turn: (k(4) - .5) * .2, k: k(5)}; steps.push(last); side = -side;
     }
   });
 
-  const F = V.woods, misty = V.places.misty;
+  const F = V.woods, misty = V.places.misty, walls = Object.values(V.forestWalls).flat();
+  const within = (w, x, y) => { let c = false; for (let i = 0, j = w.length - 1; i < w.length; j = i++) { const [a, b] = w[i], [d, e] = w[j]; if (b > y !== e > y && x < (d - a) * (y - b) / (e - b) + a) c = !c; } return c; };
   function woods(x, y) {
     const tx = x / TILE, ty = y / TILE, n = (noise(tx / 9, ty / 9, 81) - .5) * F.wobble + (noise(tx / 4, ty / 4, 82) - .5) * 3;
     const edge = Math.min(tx, V.size[0] - tx, ty, V.size[1] - ty);
     const inside = edge < F.depth + n || (tx - F.northeastCorner[0]) * .62 + (F.northeastCorner[1] - ty) > 9 + n;
-    const extra = V.moreWoods.some(o => Math.hypot((tx - o.center[0]) / o.radius[0], (ty - o.center[1]) / o.radius[1]) < 1 + (n - 0) * .01);      // woods added by hand, to close gaps around an entrance
-    if (!inside && !extra) return false;
-    if (Math.hypot((tx - misty[0]) / 9, (ty - misty[1] + 1) / 6) < 1 + n * .03) return false;       // the clearing in front of the misty forest
+    const wall = walls.some(w => within(w, tx + (noise(tx / 2.2, ty / 2.2, 83) - .5) * .9, ty + (noise(tx / 2.2, ty / 2.2, 84) - .5) * .9));      // the forest drawn by hand around each entrance, so an entrance is always a gap in a wall of trees
+    if (!inside && !wall) return false;
+    if (!wall && Math.hypot((tx - misty[0]) / F.mistyClearing[0], (ty - misty[1] - 2) / F.mistyClearing[1]) < 1 + n * .03) return false;      // the clearing in front of the misty forest
     return path(x, y) > 56 && water(x, y) > 34;
   }
   return {width: W, height: H, tile: TILE, path, water, square, steps, woods};

@@ -27,3 +27,15 @@ def calm(o,n):
     al=o[...,3]>0;p=Image.fromarray(o[al][:,:3].round().astype('uint8').reshape(1,-1,3)).quantize(n,kmeans=4).convert('RGB');b=o.copy();b[al,:3]=np.asarray(p).reshape(-1,3);return b
 def trim(o):
     ys,xs=np.nonzero(o[...,3]);return o[ys.min():ys.max()+1,xs.min():xs.max()+1],(int(xs.min()),int(ys.min()))
+def shrink(a,scale):
+    """For art drawn finer than game pixels. Removes the blue, then shrinks it: each new pixel copies one real pixel under it, and dark lines win."""
+    L=a@np.array([.3,.59,.11]);sky=(a[...,2]>140)&(a[...,2]-np.maximum(a[...,0],a[...,1])>95);lab,n=N.label(~sky);big=1+np.argmax(N.sum(~sky,lab,range(1,n+1)));keep=N.binary_dilation(lab==big,iterations=1)&~sky
+    H,W=int(a.shape[0]/scale),int(a.shape[1]/scale);o=np.zeros((H,W,4))
+    for y in range(H):
+        for x in range(W):
+            ys=np.arange(int(y*scale),min(a.shape[0],int(np.ceil((y+1)*scale))));xs=np.arange(int(x*scale),min(a.shape[1],int(np.ceil((x+1)*scale))))
+            wy=np.minimum(ys+1,(y+1)*scale)-np.maximum(ys,y*scale);wx=np.minimum(xs+1,(x+1)*scale)-np.maximum(xs,x*scale);w=np.outer(wy,wx).ravel();k=keep[np.ix_(ys,xs)].ravel()
+            if w[k].sum()<.5*w.sum():continue
+            c=a[np.ix_(ys,xs)].reshape(-1,3)[k];v=w[k];l=c@np.array([.3,.59,.11]);m=(c*v[:,None]).sum(0)/v.sum();dark=v[l<m@np.array([.3,.59,.11])-20].sum()/v.sum()
+            o[y,x,:3]=c[l.argmin()] if dark>.42 else c[((c-m)**2).sum(1).argmin()];o[y,x,3]=255
+    return o

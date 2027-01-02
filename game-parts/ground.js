@@ -53,7 +53,7 @@ function painter(C){
    each(11,9,242,(x,y,k)=>{if(!dirt(x,y)||isle(x,y)<C.grassInPath+.05||k(0)>.45)return;bloom(x,y-3,F[k(1)<.6?0:1])});
    /* grass leaning over the edge, and mossy rocks beside it, always on the grass */
    each(4,4,171,(x,y,k)=>{const d=pd(x,y);if(d<-3.5||d>3||k(0)>.9)return;fan(x,y,k,Math.round(shade(x,y)+(k(1)-.35)*1.4),k(2)<.14)});
-   each(12,9,238,(x,y,k)=>{const d=pd(x,y);const rx=4+k(1)*4.5,ry=2.9+k(1)*2.7;if(d<3||d>14||k(0)>.55||patch(x,y,44,239)<.52||stepped(x,y,8)||pd(x-rx-1,y)<2||pd(x+rx+1,y)<2||pd(x,y-ry-1)<2||pd(x,y+ry+2)<2)return;rock(x,y,rx,ry,K,k(3)<.75,k)});
+   each(12,9,238,(x,y,k)=>{const d=pd(x,y);const rx=4+k(1)*4.5,ry=2.9+k(1)*2.7;if(d<3||d>14||k(0)>.55||patch(x,y,44,239)<.52||stepped(x,y,24)||pd(x-rx-1,y)<2||pd(x+rx+1,y)<2||pd(x,y-ry-1)<2||pd(x,y+ry+2)<2)return;rock(x,y,rx,ry,K,k(3)<.75,k)});
    /* petals, lying in drifts */
    const SH=[[".bc","abb",".a."],["bcc.","abbb",".aa."],[".cb","bba","a.."],["cb.","bba",".ab"]];
    each(7,6,235,(x,y,k)=>{const n=patch(x,y,58,236)*.72+patch(x,y,17,237)*.28,stone=sq(x,y)<0?.55:1;if(pd(x,y)>18||wd(x,y)<4||k(0)>cl((n-.54)*5,.018,.85)*C.petalAmount*stone)return;

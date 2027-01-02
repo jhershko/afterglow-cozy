@@ -5,18 +5,10 @@ import numpy as np
 from PIL import Image,ImageDraw
 from scipy import ndimage as N
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,R+'/tools')
-from gemini_grid import unfringe,calm
+from gemini_grid import unfringe,calm,shrink
 SCALE=1.55;X0,Y0,X1,Y1=66,22,512,418;LUM=np.array([.3,.59,.11])
 a=np.asarray(Image.open(R+'/art/source/gemini/7-royal-lake-ideas.png').convert('RGB')).astype(float)[Y0:Y1,X0:X1]
-sky=(a[...,2]>140)&(a[...,2]-np.maximum(a[...,0],a[...,1])>95);lab,n=N.label(~sky);big=1+np.argmax(N.sum(~sky,lab,range(1,n+1)));keep=N.binary_dilation(lab==big,iterations=1)&~sky
-H,W=int((Y1-Y0)/SCALE),int((X1-X0)/SCALE);o=np.zeros((H,W,4));L=a@LUM
-for y in range(H):
-    for x in range(W):
-        ys=np.arange(int(y*SCALE),min(a.shape[0],int(np.ceil((y+1)*SCALE))));xs=np.arange(int(x*SCALE),min(a.shape[1],int(np.ceil((x+1)*SCALE))))
-        wy=np.minimum(ys+1,(y+1)*SCALE)-np.maximum(ys,y*SCALE);wx=np.minimum(xs+1,(x+1)*SCALE)-np.maximum(xs,x*SCALE);w=np.outer(wy,wx).ravel();k=keep[np.ix_(ys,xs)].ravel()
-        if w[k].sum()<.5*w.sum():continue
-        c=a[np.ix_(ys,xs)].reshape(-1,3)[k];v=w[k];l=c@LUM;m=(c*v[:,None]).sum(0)/v.sum();dark=v[l<m@LUM-20].sum()/v.sum()
-        o[y,x,:3]=c[l.argmin()] if dark>.42 else c[((c-m)**2).sum(1).argmin()];o[y,x,3]=255
+o=shrink(a,SCALE)
 o,k=unfringe(o,[(lambda n:n[1]>n[0]+2 and n[1]>n[2]-16,(28,60,62)),(lambda n:n[0]>n[1]+35 and n[2]>n[1]-6,(104,34,78)),(lambda n:n[0]>n[2]+40,(108,62,44)),(lambda n:True,(44,44,66))]);o=calm(o,128)
 ys,xs=np.nonzero(o[...,3]);x0,y0=xs.min(),ys.min();t=o[y0:ys.max()+1,x0:xs.max()+1];h,w=t.shape[:2];print('size',w,h,'fringe',k)
 P=lambda Q:[((120+x/5-X0)/SCALE-x0,(140+y/5-Y0)/SCALE-y0) for x,y in Q]       # points were read off a picture enlarged five times

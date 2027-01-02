@@ -13,7 +13,7 @@ The great blossom tree and the waterfall stay with Claude: the waterfall moves, 
 
 **Block size:** the rules say 4 by 4, which is right for sheets 1, 3 and 8. For sheets 4, 5, 6 and 7 change it to 3 by 3. Gemini drew sheet 1 with 4 by 4 blocks when the draft had 8 by 8, so its flowers came out twice as big as asked.
 
-**Order:** sheets 1, 8, 3, 6 and 7 are done. Left: 5, 4. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
+**Order:** everything is done except sheet 4, the bridges. Skip sheet 2 for now, because the valley has no pond. The flowers come first because they are everywhere in the game, then the gate, hollow and lake, which are the roughest. Sheets 3, 6 and 7 now show the angled versions the game uses.
 
 ## The rules
 
@@ -62,11 +62,9 @@ Right: 2. a bridge that is walked from bottom to top, with railings of twisted l
 Keep the walking surface of each one clear and flat.
 ```
 
-## Sheet 5: misty forest entrance (`5-misty-forest.png`)
+## Sheet 5: misty forest entrance, done
 
-```
-This sheet has one big item on a 341 by 341 pixel grid: the way in to a misty forest. Two ancient trees lean together into an archway. Through it you only see darkness, faint tree trunks and bands of pale mist. Moss, hanging vines, tiny mint mushrooms and periwinkle flowers at the roots. Draw only the entrance, not the forest beyond it.
-```
+Made by `tools/gemini_mushrooms.py` straight from the page of four ideas (`art/source/gemini/5-misty-forest-ideas.png`).
 
 ## Sheet 6: firefly hollow entrance, done
 

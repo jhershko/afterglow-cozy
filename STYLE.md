@@ -27,7 +27,7 @@ The art is drawn at these sizes no matter how far the camera is zoomed out. The 
 | Lamp post | 43 by 105, a flower that opens at dusk in 12 pictures; timing is in art/village/lamp/lamp.json |
 | Lily pads | 23 by 12 and 15 by 8; water lily 25 by 20; cattails 34 by 48 |
 | Great blossom tree | 503 by 437 |
-| Misty forest entrance | 284 by 248 |
+| Misty forest entrance | 318 by 228, a mossy tunnel under giant mushrooms; the caps glow at night |
 | Firefly hollow entrance | 333 by 214, a hollow log overgrown with giant flowers; faeries walk in under its front layer |
 | Royal lake entrance | 282 by 250, a giant lotus among lily pads at the water's edge; faeries walk in over its front lily pad |
 | Waterfall | 244 by 208, 12 pictures that repeat |
@@ -110,9 +110,12 @@ The fourth shade is the main color. New colors can be added; build their shades 
 ## Ground
 - Paths are soft, warm dirt with drifting pink petals and a few patches of grass. No stones on the dirt: mossy rocks sit in the grass beside it. No grass clumps around the town square
 - Only the town square is stone: small fitted stones in rose, cream and lilac with moss between them, with an uneven edge
-- Stepping stones join each building's door to the path: wide, flat, pale slabs with clear strips of grass between them, set a little left and right like footsteps, with tiny purple flowers around them
+- Stepping stones join each building's door to the path: wide, flat, pale slabs with clear strips of grass between them, set a little left and right like footsteps, with tiny purple flowers around them. They only ever sit on grass, never touching the dirt
 - Grass is made of little fans of blades, with clover and tiny flowers. Light and dark patches are round and gentle
 - All of it is painted by code from `game-parts/ground.json` and `map/valley.json`
 
+## Entrances are gaps in a wall of forest
+An entrance never stands in the open. Dense trees close in right behind it, above it and on both sides, so it is clear where you are going. The path ends at its doorway and never shows behind it. The shapes are `forestWalls` in `map/valley.json`. There is no lake in the valley; it is only found through the lotus.
+
 ## Entrances: which way they face
-Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The gate, the hollow and the lake use the `-angled` pictures. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The angled ones are rough.
+Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The gate, the hollow and the lake use the `-angled` pictures. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.
