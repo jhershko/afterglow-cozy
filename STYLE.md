@@ -143,4 +143,6 @@ The cottages are the standard. What sets them apart from art that looks like AI,
 8. **(Older rule, for the old trees) Trunks are a few bold patches** in five browns, never fine bark lines (`tools/simple_trunks.py`).
 9. **Build big things from our own pieces** (trees, clumps, stones) before asking for a new picture. The great blossom tree is the example: one trunk and four clumps of blossoms, overlapped (`tools/great_tree.py`).
 
+10. **The foot of a tree stays quiet.** The trunk widens and grows out of the ground, with one low root on one side at most, then uneven moss and a few grass tufts. Never a row of separate, equal roots: they look like toes (`planted` in `tools/puff_trees.py`).
+
 `tools/art_check.py` finds speckle and mush. `tools/declutter.py` cleans leaves and plants well, but it can't rescue a crowded design: that needs a new, simpler drawing.

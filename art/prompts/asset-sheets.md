@@ -282,6 +282,8 @@ RULES
 
 ### Three more puff trees
 
+**Old: use "Four trees in one picture" at the bottom.** If you come back to this one, take its roots from there. These roots looked like toes.
+
 Attach `puff-tree.png`, `cottage-finish.png`, `palette.png`. Save them as `11-puff-tree-2.png`, `-3` and `-4` in `art/source/gemini/` and run `tools/puff_trees.py`; it also makes the pink and the shaded ones.
 
 ```
@@ -379,16 +381,19 @@ Downloads come out 1024 wide, so to fit more in, these are drawn at the exact si
 You're the pixel artist for a cozy game about small faeries in an enchanted valley. You drew everything in these pictures. The tree in the first picture is approved and perfect. Now the forest needs four more trees from the same family, all in one picture.
 
 ATTACHED PICTURES
-- puff-tree-small.png: the approved tree at the exact size the game uses. Match its style: the same rounded leaves, greens, wood, moss, light and outlines. Also match its pixels: your squares, leaves and outlines must be exactly as big as they are here. Don't copy its shape or its position.
+- puff-tree-small.png: the approved tree at the exact size the game uses. Match its style: the same rounded leaves, greens, wood, light and outlines, and the same quiet foot where the trunk meets the grass. Also match its pixels: your squares, leaves and outlines must be exactly as big as they are here. Don't copy its shape or its position.
 - cottage-finish.png: the cottages and character the trees stand beside. Match their care and richness, not their size.
 - palette.png: the colors to use. Don't draw the palette or its labels.
 
 THE FOUR TREES
-Arrange them 2 by 2. Each needs its own shape, easy to tell apart even as a plain silhouette. Sizes are in squares; the approved tree is 135 wide and 165 tall.
+Arrange them 2 by 2. Each needs its own shape, easy to tell apart even as a plain silhouette. Sizes are in squares; the approved tree is 135 wide and 158 tall.
 1. Top left, the tall one: about 114 wide and 178 tall. Five puffs of different sizes stacked like a soft tower, slightly off center. A longer, slimmer trunk with a gentle lean to the right. No knot hole.
-2. Top right, the wide one: about 164 wide and 156 tall. Seven puffs spread out like an umbrella, the largest in the middle. A short, thick trunk that divides into three strong branches. Three small mushrooms on one root.
-3. Bottom left, the young one: about 62 wide and 90 tall. Clearly a child, not a small copy of the others: a thin, straight, smooth trunk, two small puffs, and three tiny roots. No moss, no knot hole.
-4. Bottom right, the round one: about 100 wide and 112 tall. Three big puffs close together in one cozy ball. A short, smooth trunk with three plump roots, and one tiny branch with a single leaf sticking out of the side.
+2. Top right, the wide one: about 164 wide and 156 tall. Seven puffs spread out like an umbrella, the largest in the middle. A short, thick trunk that divides into three strong branches. Two small mushrooms in the grass at its foot.
+3. Bottom left, the young one: about 62 wide and 90 tall. Clearly a child, not a small copy of the others: a thin, straight, smooth trunk, and two small puffs. It goes straight into the grass with no roots showing. No moss, no knot hole.
+4. Bottom right, the round one: about 100 wide and 112 tall. Three big puffs close together in one cozy ball. A short, smooth trunk, and one tiny branch with a single leaf sticking out of the side.
+
+THE FOOT OF EACH TREE (very important)
+The trunk widens gently and grows out of the ground. It does not stand on top of it. Show very little root: one low, soft root on one side at most, a different side on each tree, and nothing matching on the other side. Never a row or fan of separate roots, never roots of equal size or spacing, never tips that look like toes, fingers or claws. An uneven bit of moss and two or three small tufts of grass hide the rest.
 
 Put a few pale blossoms in different places on trees 1, 2 and 4. Leave some puffs without any.
 
@@ -399,7 +404,7 @@ RULES
 4. All four come from the same hand: the same leaf size, outline and light. Give the small trees as much care as the big ones. A smaller tree has fewer leaves, not smaller leaves.
 5. Seen from the front and slightly from above. Plain daylight from the upper left. No glow, and no shadow on the ground.
 6. Outlines are one square wide, in a dark shade of the color beside them. Never black.
-7. No ground, grass, people, text, labels or borders.
+7. No ground or grass except the small tufts at each foot. No people, text, labels or borders.
 8. No twisted bark, claw-like roots, spiky leaves or speckled noise.
 
 BEFORE YOU DRAW ANYTHING
@@ -411,7 +416,7 @@ Study the approved tree and the cottages closely. Then answer in a short list, a
 Don't make a picture yet. I'll read your answers and say "go".
 
 WHEN YOU DRAW
-- If something isn't in my description, leave it out. Don't fill empty areas with extra vines, ferns, flowers, grass or sparkles.
+- If something isn't in my description, leave it out. Don't fill empty areas with extra vines, ferns, flowers or sparkles.
 - Draw it like a person placing each square on purpose: every leaf is a whole shape with a beginning and an end. Nothing melts into the thing beside it.
 - Repeated parts vary a little in size and tilt. Nothing is perfectly mirrored.
 - Not a painting, not a realistic picture, not concept art. A game sprite.
