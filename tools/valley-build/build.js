@@ -19,7 +19,10 @@ function big(name, x, y) { put(name, x, y); const [w, h] = size(name); const [cl
 for (const b of V.bigThings) {
   const [w, h] = size(b.picture);
   if (b.at) big(b.picture, b.at[0] * T, b.at[1] * T);
-  else { const [[a, c], [d, e]] = INFO.things[b.picture].enter?.line || INFO.things[b.picture].line; big(b.picture, b.doorwayAt[0] * T - (a + d) / 2 + w / 2, b.doorwayAt[1] * T - (c + e) / 2 + h); }
+  else {
+    const [[a, c], [d, e]] = INFO.things[b.picture].enter?.line || INFO.things[b.picture].line, left = b.doorwayAt[0] * T - (a + d) / 2, top = b.doorwayAt[1] * T - (c + e) / 2; big(b.picture, left + w / 2, top + h);
+    for (const [part, x, y] of INFO.things[b.picture].parts || []) { const [pw, ph] = size(part); big(part, left + x + pw / 2, top + y + ph); }      // pieces of wall that always stand beside it
+  }
 }
 for (const b of V.bridges) { const [w, h] = size(b.picture), I = INFO.things[b.picture], m = b.picture === 'bridge-across' ? 65 : 94; big(b.picture, b.at[0] * T, b.at[1] * T - m + h); }
 V.cottages.forEach(([x, y], i) => big(V.cottagePictures[i], x * T, y * T));
@@ -44,6 +47,8 @@ const WP = V.waterPlants, wet = (x, y) => Math.hypot((x / T - WP.center[0]) / WP
     const name = L.woods(X, Y - 116) ? tall : L.woods(X, Y - 62) ? low : null; if (name && !bumps(name, X, Y, 0)) put(name, X, Y);
   }
 }
+/* Trees placed by hand, where a gap needed filling. */
+for (const [name, x, y] of V.standingTrees) put(name, x * T, y * T);
 let row = 0;
 for (let y = 24; y < L.height + 175; y += 46, row++) for (let x = -50 + (row % 2) * 41; x < L.width + 60; x += 82) {
   const X = x + (r() - .5) * 34, Y = y + (r() - .5) * 26, name = r() < .2 ? pick(PINK) : pick(GREEN);

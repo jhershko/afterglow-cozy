@@ -34,8 +34,8 @@ class World {
     const info = this.info.things[name] || {}, pic = this.pictures[info.frames ? name + '-01' : name], w = pic.width, h = pic.height;
     const t = {name, info, pic, w, h, x, y, left: Math.round(x - w / 2), top: y - h, sort: y};
     if (info.line) { t.line = info.line.map(([a, b]) => [a + t.left, b + t.top]); t.sort = (t.line[0][1] + t.line[1][1]) / 2; }
+    if (info.backLine !== undefined) t.sort = t.top + info.backLine;
     if (info.front) {
-      t.sort = t.top + info.backLine;
       const F = info.frontLine, slant = Array.isArray(F) ? F.map(([a, b]) => [a + t.left, b + t.top]) : null;
       this.add({name: info.front, info: {}, pic: this.pictures[info.front], w, h, x, y, left: t.left, top: t.top, line: slant, sort: slant ? (slant[0][1] + slant[1][1]) / 2 : t.top + F});
     }

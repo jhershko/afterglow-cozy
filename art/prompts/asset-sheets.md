@@ -53,57 +53,13 @@ Bottom row: 3. a stand of cattails. 4. a small lily pad with a notch.
 This sheet has one big item on a 256 by 256 pixel grid, about 157 pixels wide and 187 tall: the closed gate of the valley. It is turned at an angle, because players walk up to it from the right. The right edge is nearer the back and the bottom edge slopes up to the right. Keep that angle and slope exactly. Two old, living trees curve together into an arch with leaves and pink blossoms, around tall wooden double doors with a big heart-shaped leaf carved across both. Small plain black hinges. Welcoming, not scary. Where my draft looks jagged from being slanted, draw it clean.
 ```
 
-## Valley gate and the barrier it is part of, four ideas (Jan 1)
+## Valley gate, done (Jan 1)
 
-The finished gate looks wrong standing against trees, so the barrier and the gate get designed together. Attach `village-day.png`, then `palette.png`. Don't attach the old gate. After a favorite is picked, ask for its finished version plus wall pieces to repeat.
+Made by `tools/gemini_valley_gate.py` from a page of four ideas (`art/source/gemini/3-valley-gate-ideas.png`): a gate built into roots, a cliff, a rose hedge or a stone wall. The prompt asked for a front view by mistake, and the road reaches the gate from the right, so the tool slants the picture to face the road. That worked well enough to skip another Gemini picture. Run it with `cliff` or `roots`.
 
-```
-I'm making a cozy pixel art game about small faeries who live in an enchanted valley. The first picture is a screenshot of the game, for its look and its camera angle. The second is the game's color palette: use these colors, and don't draw the palette or its labels.
+## Misty forest edge, done (Jan 1)
 
-I need the gate at the edge of the valley. It is the only way out into the huge outside world, and it is closed. It must make sense as part of a tall natural barrier that goes all the way around the valley, so the barrier matters as much as the gate. A gate standing alone, or stuck onto some trees, is exactly what I don't want.
-
-Draw four very different ideas in one picture, in a 2 by 2 arrangement. In every one, the barrier runs straight across from left to right, is clearly taller and thicker than the gate, and the gate is built right into it, so you can see what holds it up. The barrier keeps going past both sides, so end it raggedly there, with no finished end.
-1. Top left: two colossal ancient trees whose roots have grown together into a high living wall. The gate fills the gap between two huge roots.
-2. Top right: a mossy rock cliff with ivy, ferns and small ledges. The gate is set deep into an arch carved in the rock.
-3. Bottom left: a towering old hedge of woven thorny branches as thick as tree trunks, covered in wild pink roses. The gate closes a tunnel through it.
-4. Bottom right: a very old wall of giant round mossy stones, half swallowed by roots and flowers, with a heavy carved stone arch around the gate.
-
-The gate in all four: tall wooden double doors, shut, with a big heart-shaped leaf carved across both. Seen from the front, slightly from above, like the cottages in the screenshot. Old, grand and a little mysterious, but welcoming, not scary.
-
-Rules:
-- Real pixel art made of clean square blocks, all the same size. No blur, no smooth edges.
-- A complete dark outline, one block thick, around each idea, tinted to match what it surrounds. Never black.
-- Light from the upper left. Shadows lean berry, highlights lean warm cream.
-- Plain daylight. No glow, no sparkles, no shadow on the ground.
-- Flat #0000ff background, never used inside a drawing. A wide blue gap between the four, and nothing touching the picture's edge.
-- No text, labels, borders, people or animals.
-```
-
-## Misty forest wall pieces (Jan 1)
-
-Attach `misty-entrance.png`, `misty-view.png`, then `palette.png`.
-
-```
-I'm making a cozy pixel art game about small faeries who live in an enchanted valley. The first picture is the finished entrance to our misty forest. The second shows it in the game: ordinary round trees stand behind it in a row, with grass between their trunks, so the tunnel looks like it leads nowhere. The third is the game's color palette: use these colors, and don't draw the palette or its labels.
-
-I need pieces to build the edge of the misty forest around that entrance. It should look like a different, much older and darker forest than the trees in the screenshot, so thick that the tunnel is clearly the only way in. I will repeat the pieces side by side and in rows to make a solid wall.
-
-Draw four pieces in one picture, in a 2 by 2 arrangement, in exactly the style, colors and block size of the first picture. Don't draw the entrance again.
-1. Top left: a huge gnarled ancient tree with a wide twisted trunk, deep teal leaves that come down low, and shelf mushrooms on its bark.
-2. Top right: another ancient tree, clearly different: leaning, with two trunks wound together and curtains of hanging moss.
-3. Bottom left: a dense thicket as tall as the trees: giant red and amber mushrooms packed between thick roots and ferns.
-4. Bottom right: a low, wide front piece, about half as tall: arching roots, ferns and small mushrooms, to cover the feet of the wall.
-
-Each of the first three fills its whole space from top to ground. Between trunks, roots and leaves show only deep plum and dark teal shadow, never an open gap, so nothing can be seen through the wall.
-
-Rules:
-- Real pixel art made of clean square blocks, all the same size. No blur, no smooth edges.
-- A complete dark outline, one block thick, around each piece, tinted to match what it surrounds. Never black.
-- Light from the upper left. Shadows lean berry, highlights lean warm cream.
-- Plain daylight. No glow, no mist, no sparkles, no shadow on the ground.
-- Flat #0000ff background, never used inside a piece. A wide blue gap between the four, and nothing touching the picture's edge.
-- No text, labels, borders, paths, people or animals.
-```
+Made by `tools/gemini_misty_walls.py` from a page of forest scenes (`art/source/gemini/5-misty-forest-walls.png`). Gemini drew rectangles instead of separate pieces; the tool blends three of them into one wide forest and covers the seams with leaves taken from the same page.
 
 ## Sheet 4: bridges (`4-bridges.png`)
 

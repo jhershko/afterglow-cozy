@@ -15,11 +15,11 @@
       {"name": "Acorn cottage", "file": "art/village/cottage-acorn.png", "glow": "art/village/cottage-acorn-glow.png"}]},
     {"title": "Places in the valley", "zoom": 1, "note": "Landmarks from the approved map. The three entrances lead to separate areas that come later.", "items": [
       {"name": "Great blossom tree", "file": "art/valley/blossom-tree-great.png", "glow": "art/valley/blossom-tree-great-glow.png"},
-      {"name": "Misty forest entrance", "file": "art/valley/entrance-misty-forest.png", "glow": "art/valley/entrance-misty-forest-front-glow.png"},
+      {"name": "Misty forest entrance", "file": "art/valley/entrance-misty-forest.png", "glow": "art/valley/entrance-misty-forest-glow.png"},
       {"name": "Firefly hollow entrance", "file": "art/valley/entrance-firefly-hollow-angled.png", "glow": "art/valley/entrance-firefly-hollow-front-glow.png"},
       {"name": "Royal lake entrance", "file": "art/valley/entrance-royal-lake-angled.png", "glow": "art/valley/entrance-royal-lake-front-glow.png"},
       {"name": "Waterfall, 1 of 12 pictures", "file": "art/valley/waterfall-01.png"},
-      {"name": "Valley gate, closed", "file": "art/valley/valley-gate-angled.png", "glow": "art/valley/valley-gate-angled-glow.png"},
+      {"name": "Valley gate, closed", "file": "art/valley/valley-gate-door.png"},
       {"name": "Bridge, left to right", "file": "art/valley/bridge-across.png"},
       {"name": "Bridge, up and down", "file": "art/valley/bridge-updown.png"}]},
     {"title": "Village and meadow flowers", "note": "Small, like the misty forest flower.", "items": [
