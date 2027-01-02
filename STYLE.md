@@ -115,7 +115,7 @@ The fourth shade is the main color. New colors can be added; build their shades 
 - All of it is painted by code from `game-parts/ground.json` and `map/valley.json`
 
 ## Entrances are gaps in a wall of forest
-An entrance never stands in the open. Dense trees close in right behind it, above it and on both sides, so it is clear where you are going. The path ends at its doorway and never shows behind it. The shapes are `forestWalls` in `map/valley.json`. There is no lake in the valley; it is only found through the lotus.
+An entrance never stands in the open. Dense trees close in right behind it, above it and on both sides, so it is clear where you are going. The path ends at its doorway and never shows behind it. The shapes are `forestWalls` in `map/valley.json`. There is no lake in the valley; it is only found through the lotus. Around the lotus the wall is giant water plants (`art/lake/`) instead of trees, calmer and darker than the lotus so the entrance stands out. Other special places can have their own wall plants too.
 
 ## Entrances: which way they face
 Each entrance is drawn for the direction its path arrives from. The misty forest is walked up into. The gate, the hollow and the lake use the `-angled` pictures. `art/valley/entrances.json` says which picture to use and where each doorway meets the ground. The older front-facing versions are kept in case a path changes. The gate, hollow, lake and misty forest pictures were drawn with Gemini on Jan 1, 2027.

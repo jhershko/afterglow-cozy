@@ -1,6 +1,7 @@
 {
  "about": "What each picture does in the world. Numbers are in the picture's own pixels from its top left corner. solid: shapes a faerie's feet can't enter (oval: center x, center y, half width, half height; area: corner points). shadow: half width of the soft shadow on the ground. treesMayCover: how far the woods may grow over the left and the right side. walk: an area that is walkable even over water. line: where the picture meets the ground when it stands at an angle; feet above the line are behind the picture. front: a second picture drawn over the faeries; backLine and frontLine say how far down each of the two stands (frontLine can be a slanted line). enter: walking over its line (or the picture's own line) goes inside. opens: how many pictures it takes to open at dusk. seeThrough: how the picture fades when a faerie is behind it (strength 1 = solid).",
  "folders": {
+  "lake": ["lake-leaves-1", "lake-leaves-2", "lake-reeds-1", "lake-reeds-2", "lake-vines-1", "lake-vines-2", "lake-pads-1", "lake-pads-2"],
   "valley": ["waterfall", "blossom-tree-great", "tree-blossom-1", "tree-blossom-forked-1", "tree-blossom-young-1", "bridge-across", "bridge-updown", "valley-gate-angled", "entrance-misty-forest", "entrance-firefly-hollow-angled", "entrance-royal-lake-angled", "mist-wisp"],
   "forest": ["tree-mature-1", "tree-mature-1-hollow", "tree-forked-1", "tree-young-1", "tree-young-2"],
   "village": ["cottage-blossom", "cottage-toadstool", "cottage-acorn"],
