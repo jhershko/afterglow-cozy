@@ -10,7 +10,7 @@
  "fastForwardTimes": 60,
  "light": {
   "about": "night: the color everything is dyed after dark. deepNight: the same for the darkest stretch before dawn. moonlight: added on top, brightest in the middle of the screen; moonlightStrength is from 0 to 1, moonlightReach is a share of the screen's width. glowOfDusk: a warm tint halfway through dusk and dawn.",
-  "night": "#54366c",
+  "night": "#412959",
   "deepNight": "#2c1a42",
   "moonlight": "#8d4c86",
   "moonlightStrength": 0.12,
