@@ -14,6 +14,6 @@ Every picture is at true size and stands on its bottom edge. A file ending in `-
 
 - `valley/`: the great blossom tree, blossom trees, waterfall (12 pictures that repeat, about one second in all), bridges, gate and entrances. `entrances.json` says which entrance pictures to use and where each doorway meets the ground. Each bridge has a `-front.png` the same size, drawn over the faeries. `mist-wisp.png` can drift across the misty forest opening.
 - `village/`: the three cottages, and `lamp/`, the lamp flower that opens at dusk (`lamp.json` has the timing). `acorn-options/`, `lamp-options/` and `before-doors/` are earlier versions, not used in the game.
-- `source/`: what the finished pictures were made from. `gemini-flowers/` has Gemini's six flowers at full size, and `flowers-v1/` the earlier flowers whose colors are reused. `tools/gemini_flowers.py` turns them into all sixteen flowers.
+- `source/`: what the finished pictures were made from. `gemini/` has Gemini's original sheets; `tools/gemini_lamp_gate.py` makes the twelve lamp pictures and the gate from them. `gemini-flowers/` has Gemini's six flowers at full size, and `flowers-v1/` the earlier flowers whose colors are reused. `tools/gemini_flowers.py` turns them into all sixteen flowers.
 - `flowers/`, `pond/` and `forest/`: plants, stones, crystals and trees. `forest/` is for the misty forest, but its trees are used in the valley too.
 - There are no pictures for grass, paths or water. `game-parts/ground.js` paints them.
