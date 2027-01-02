@@ -53,7 +53,7 @@ function move(dt) {
     for (let i = 0; i < n; i++) walked += world.walk(me, vx * dt / n, vy * dt / n);
     const door = world.doorway(me.x, me.y, vx, vy);
     if (door) { trip = {door, time: 0, stage: 'in'}; return; }
-    if (walked < n * .2) { a.turn(vx, vy); vx = vy = 0; } else { vx *= walked / n; vy *= walked / n; }
+    if (walked < n * .2) { a.turn(vx, vy, dt); vx = vy = 0; } else { vx *= walked / n; vy *= walked / n; }
   }
   a.update(dt, vx, vy);
 }

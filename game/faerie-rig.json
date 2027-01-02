@@ -25,7 +25,7 @@
   "minimumSpeed": 4,
   "testSpeed": 110
  },
- "facing": {"switchWhenOtherAxisIsTimesBigger": 1.6},
+ "facing": {"sideViewFromSlant": 0.4, "holdAfterDiagonalSeconds": 0.08},
  "flap": {"standingSecondsPerFlap": 1.1, "walkLoopsPerFlap": 2, "stepsAlign": 0.06, "slowestFlapsPerSecond": 0.65, "fastestFlapsPerSecond": 1.15, "catchUpPerSecond": 1.5, "speedEaseSeconds": 0.25},
  "trail": {"fullAtSpeed": 35, "startEaseSeconds": 0.25, "stopEaseSeconds": 0.45},
  "float": {"middle": 2, "swing": 1.1, "speed": 1.5, "landPixelsPerSecond": 45, "waitSeconds": 0.1, "easeInSeconds": 0.9},

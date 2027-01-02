@@ -80,7 +80,7 @@ function load({data, images}) {
 class Actor {
   constructor(D, who, art) {
     this.D = D; this.who = who; this.art = art;
-    this.facing = 'down'; this.lift = 0;
+    this.facing = 'down'; this.sideHold = 0; this.lift = 0;
     this.state = 'stand';                       // stand, land, walk or stop
     this.step = 0;                              // where we are in the 8 walk pictures (0 to 8)
     this.nextContact = 0;                       // which foot goes first next time, so they take turns
@@ -94,19 +94,23 @@ class Actor {
 
   floatHeight() { const F = this.D.float; return this.floatAmount * (F.middle + F.swing * Math.sin(this.floatClock)); }
 
-  /* Keeps facing the same way on a diagonal. Only a clearly stronger pull the other way makes them turn. */
-  turn(vx, vy) {
-    const sideways = this.facing === 'left' || this.facing === 'right';
-    const mine = Math.abs(sideways ? vx : vy), other = Math.abs(sideways ? vy : vx);
-    const useX = other > mine * this.D.facing.switchWhenOtherAxisIsTimesBigger ? !sideways : sideways;
-    this.facing = useX ? (vx < 0 ? 'left' : 'right') : (vy < 0 ? 'up' : 'down');
+  /* Any diagonal uses the side view, so the legs stride the way they travel. Straight up or down uses back or front.
+     Two keys are never let go at exactly the same moment, so after a diagonal the side view holds for a blink.
+     Without that, she would flash to front or back each time you stop. */
+  turn(vx, vy, dt = 0) {
+    const F = this.D.facing, across = Math.abs(vx), along = Math.abs(vy);
+    if (across > along * F.sideViewFromSlant) {
+      this.facing = vx < 0 ? 'left' : 'right'; this.sideHold = along > across * .1 ? F.holdAfterDiagonalSeconds : 0; return;
+    }
+    if (this.sideHold > 0) { this.sideHold -= dt; if (this.sideHold > 0) return; }
+    this.facing = vy < 0 ? 'up' : 'down';
   }
 
   update(dt, vx, vy) {
     const D = this.D, W = D.walk, n = W.frames;
     dt = clamp(dt, 0, .1);                                              // a hidden tab must not cause one giant step
     const speed = Math.hypot(vx, vy), moving = speed > W.minimumSpeed;
-    if (moving) this.turn(vx, vy);
+    if (moving) this.turn(vx, vy, dt); else this.sideHold = 0;
 
     // Legs follow the distance travelled, up to a top step speed. Faster than that, each step simply covers more ground.
     const loops = Math.min(speed / W.groundPixelsPerLoop, W.maxLoopsPerSecond);
