@@ -370,3 +370,49 @@ RULES FOR BOTH
 
 After you've studied and I've said "go", make only picture 1, then stop. I'll say "next" for the boat, or tell you what to change.
 ```
+
+### Four trees in one picture (Jan 2, a test, use this before "Three more puff trees")
+
+Downloads come out 1024 wide, so to fit more in, these are drawn at the exact size the game uses, with squares of 3 pixels instead of 4. Attach `puff-tree-small.png` (our tree at that size and grid), `cottage-finish.png`, `palette.png`. Save the result as `13-four-trees.png` in `art/source/gemini/`. Cut it apart, clean each tree at block size 3, and don't shrink them. If the trees come out poorer than `tree-puff-1`, go back to one per picture. If it works, do the dock, boat and bridges the same way.
+
+```
+You're the pixel artist for a cozy game about small faeries in an enchanted valley. You drew everything in these pictures. The tree in the first picture is approved and perfect. Now the forest needs four more trees from the same family, all in one picture.
+
+ATTACHED PICTURES
+- puff-tree-small.png: the approved tree at the exact size the game uses. Match its style: the same rounded leaves, greens, wood, moss, light and outlines. Also match its pixels: your squares, leaves and outlines must be exactly as big as they are here. Don't copy its shape or its position.
+- cottage-finish.png: the cottages and character the trees stand beside. Match their care and richness, not their size.
+- palette.png: the colors to use. Don't draw the palette or its labels.
+
+THE FOUR TREES
+Arrange them 2 by 2. Each needs its own shape, easy to tell apart even as a plain silhouette. Sizes are in squares; the approved tree is 135 wide and 165 tall.
+1. Top left, the tall one: about 114 wide and 178 tall. Five puffs of different sizes stacked like a soft tower, slightly off center. A longer, slimmer trunk with a gentle lean to the right. No knot hole.
+2. Top right, the wide one: about 164 wide and 156 tall. Seven puffs spread out like an umbrella, the largest in the middle. A short, thick trunk that divides into three strong branches. Three small mushrooms on one root.
+3. Bottom left, the young one: about 62 wide and 90 tall. Clearly a child, not a small copy of the others: a thin, straight, smooth trunk, two small puffs, and three tiny roots. No moss, no knot hole.
+4. Bottom right, the round one: about 100 wide and 112 tall. Three big puffs close together in one cozy ball. A short, smooth trunk with three plump roots, and one tiny branch with a single leaf sticking out of the side.
+
+Put a few pale blossoms in different places on trees 1, 2 and 4. Leave some puffs without any.
+
+RULES
+1. A square picture on a grid 341 squares wide and 341 squares tall, so each square is 3 pixels in a 1024 picture. Every square is a crisp block of one flat color, all the same size. No blur, and no smaller squares for extra detail.
+2. Flat, solid pure blue background, #0000ff, also between the branches. Never use that blue in a tree.
+3. Each tree is whole, with a wide blue gap around it. Nothing touches another tree or the edge of the picture.
+4. All four come from the same hand: the same leaf size, outline and light. Give the small trees as much care as the big ones. A smaller tree has fewer leaves, not smaller leaves.
+5. Seen from the front and slightly from above. Plain daylight from the upper left. No glow, and no shadow on the ground.
+6. Outlines are one square wide, in a dark shade of the color beside them. Never black.
+7. No ground, grass, people, text, labels or borders.
+8. No twisted bark, claw-like roots, spiky leaves or speckled noise.
+
+BEFORE YOU DRAW ANYTHING
+Study the approved tree and the cottages closely. Then answer in a short list, and stop:
+1. How are the leaves, petals, roof scales and wood each shaded, from their dark side to their light edge?
+2. Where did the artist leave surfaces quiet, and where did they put detail?
+3. What one idea makes each of the four new trees different?
+4. What would give away a picture as typical AI art next to these, and how will you avoid it here?
+Don't make a picture yet. I'll read your answers and say "go".
+
+WHEN YOU DRAW
+- If something isn't in my description, leave it out. Don't fill empty areas with extra vines, ferns, flowers, grass or sparkles.
+- Draw it like a person placing each square on purpose: every leaf is a whole shape with a beginning and an end. Nothing melts into the thing beside it.
+- Repeated parts vary a little in size and tilt. Nothing is perfectly mirrored.
+- Not a painting, not a realistic picture, not concept art. A game sprite.
+```
