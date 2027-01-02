@@ -310,44 +310,61 @@ HOW WE'LL WORK
 Make only tree 1 now, then stop. I'll say "next" for the second and the third, or tell you what to change.
 ```
 
-### Royal lake: dock and leaf boat (picked from the four ideas)
-
-Attach `dock-idea.png`, `cottage-finish.png`, `lake-spot.png`, `palette.png`.
+### Study step, added to the end of every prompt (Jan 2)
 
 ```
-You're the pixel artist for a cozy game about small faeries in an enchanted valley. You drew everything in these pictures. Now draw the way to the Royal Lake: a little boat landing where a leaf boat waits to carry two faeries down the river.
+BEFORE YOU DRAW ANYTHING
+Study cottage-finish.png closely. Then answer in a short list, and stop:
+1. How are the petals, roof scales, door wood and stones each shaded, from their dark side to their light edge?
+2. Where did the artist leave surfaces plain, and where did they put detail?
+3. What is the one idea behind each cottage?
+4. What would give away a picture as typical AI art next to these, and how will you avoid it here?
+Don't make a picture yet. I'll read your answers and say "go".
+
+WHEN YOU DRAW
+- One clear idea. If something isn't in my description, leave it out. Don't fill empty areas with extra vines, ferns, flowers, ropes, grass tufts, sparkles or clutter.
+- Detail belongs in one or two places. Everything else stays calm.
+- Draw it like a person placing each square on purpose: every leaf, plank and scale is a whole shape with a beginning and an end. Nothing melts into the thing beside it.
+- Repeated parts vary a little in size and tilt. Nothing is perfectly mirrored.
+- Not a painting, not a realistic picture, not concept art. A game sprite.
+```
+
+### Royal lake: dock and leaf boat, simpler version (Jan 2)
+
+The first version of this prompt asked for too many things (crown, ropes, stepping stones, two lanterns). Attach only `cottage-finish.png` and `palette.png`, then add the study step. `dock-idea.png` stays out: its slant, ropes and string lights would come along.
+
+```
+You're the pixel artist for a cozy game about small faeries in an enchanted valley. You already drew the three cottages and the character in the first picture, and they are the best art in the game. Now draw the way to the Royal Lake: a simple little dock, and a boat made from a leaf.
 
 ATTACHED PICTURES
-- dock-idea.png: your own earlier sketch, which I love. Keep its ideas: the wooden dock, the small scale roof with one big leaf on top, the lanterns, the boat made from a curled leaf.
-- cottage-finish.png: the quality to match. The roof scales, wood and stones should look just like the ones on these cottages, with the same small finished shapes, soft steps of light and little handmade touches.
-- lake-spot.png: where it goes. The path comes from the left, and the river leaves at the right edge. The pink flower is being taken away.
+- cottage-finish.png: the quality to match. Use the same wood as the cottage doors and the same roof scales as the acorn cottage.
 - palette.png: the colors to use. Don't draw the palette or its labels.
 
 WE'LL MAKE TWO PICTURES, ONE AT A TIME
 
 PICTURE 1: THE DOCK
-- It runs straight and level from left to right, because players walk onto it from the path on the left. Seen from the front and slightly from above, like the cottages. Not at a slant.
-- A wide, clear deck of warm planks, about 34 squares deep from its front edge to its back edge, so there is room to walk. Nothing stands in the middle of it.
-- In the middle, a small roof on four rounded posts, two behind the deck and two in front of it. The roof is rows of acorn scales with one big curled leaf over the top. Between the deck and the roof there is open space at least 75 squares tall, so a character fits under it with room to spare.
-- A tiny carved wooden crown at the peak of the roof. This is the Royal Lake, after all.
-- One lantern hanging from the roof on each side, unlit, with pale butter yellow glass.
-- At the right end, two short mooring posts with a loop of rope.
-- Plump, rounded support posts under the front edge, ending cleanly at the bottom. Two or three flat stepping stones at the left end.
-- About 236 squares wide and 190 tall.
+The one idea: a wooden dock with a giant leaf for a roof.
+- It runs straight and level from left to right, because players walk onto it from the left. Seen from the front and slightly from above, like the cottages. Not at a slant.
+- A wide, clear deck of warm planks, about 34 squares deep from its front edge to its back edge. Nothing stands on it.
+- Over the middle, one big, simple green leaf forms a gently curved roof. It rests on four smooth, rounded posts, two behind the deck and two in front. The space between deck and leaf is at least 75 squares tall, so a character can walk under it.
+- One small lantern hangs from the front edge of the leaf, unlit, with pale butter yellow glass.
+- Plump, rounded support posts under the front edge, ending cleanly at the bottom.
+- About 236 squares wide and 170 tall.
 
 PICTURE 2: THE BOAT
-- A boat made from one big curled green leaf. The leaf's middle rib is its keel, its stem curls up at the back, and its pointed tip is the front.
-- It points to the right and is seen from the side and slightly from above, so you can see inside. Two small wooden seats, one for each faerie, and one little paddle resting across it.
-- Empty. About 170 squares wide and 75 tall.
+The one idea: a boat that is one curled green leaf.
+- The leaf's middle rib is its keel, its stem curls up at the back, and its tip is the front.
+- It points to the right, seen from the side and slightly from above, so you can see inside. Two plain wooden seats. Nothing else.
+- About 170 squares wide and 75 tall.
 
 RULES FOR BOTH
-1. One thing per picture, whole and centered. No water, ground, grass, people, text or border. The game adds the water, and it moves.
+1. One thing per picture, whole and centered. No water, ground, grass, people, text or border. The game adds the water.
 2. Flat, solid pure blue background, #0000ff, also between the posts and under the roof. Never use that blue in the drawing.
 3. A square picture on a grid 256 squares wide and 256 squares tall, with every square a crisp block of one flat color and the same size. No blur.
-4. Plain, even daylight from the upper left. No glow, sparkles, or shadow on the ground.
+4. Plain, even daylight from the upper left. No glow or shadow on the ground.
 5. Outlines are one square wide, in a dark shade of the color beside them. Never black.
 6. About 5 to 7 shades per color. Shadows lean toward plum, and highlights lean toward butter yellow.
-7. Round and chunky shapes. No thin twigs, tangled vines, or speckled noise.
+7. Round and chunky shapes.
 
-Make only picture 1 now, then stop. I'll say "next" for the boat, or tell you what to change.
+After you've studied and I've said "go", make only picture 1, then stop. I'll say "next" for the boat, or tell you what to change.
 ```
